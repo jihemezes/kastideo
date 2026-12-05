@@ -3,6 +3,10 @@
 Toutes les évolutions notables de Kastideo sont consignées ici.
 Les notes de chaque version sont reprises automatiquement dans la GitHub Release correspondante.
 
+## [1.19.10] - 2026-12-05
+
+- Correctif de compilation iPhone/iPad/Apple TV (AccentSection.swift ajouté aux cibles iOS et tvOS).
+
 ## [1.19.9] - 2026-12-05
 
 - **Forcer IPv4 sur toutes les versions** (Mac, iPhone/iPad, Apple TV, Windows, Linux, Android et Android TV) : réglage « Forcer IPv4 pour joindre les fournisseurs » dans Lecture.
