@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'net.dart';
+
 import '../l10n.dart';
 
 import 'models.dart';
@@ -22,7 +24,7 @@ class XtreamException implements Exception {
 String get acceptLanguage => L10n.acceptLanguage;
 
 Future<String> httpGetText(Uri url, {Duration timeout = const Duration(seconds: 60)}) async {
-  final client = HttpClient()
+  final client = Net.client()
     ..userAgent = kUserAgent
     ..connectionTimeout = const Duration(seconds: 20);
   try {

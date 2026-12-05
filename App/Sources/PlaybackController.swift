@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import VLCKitSPM
 import KastideoCore
+import Network
 
 /// Réglage de la mémoire tampon réseau (compromis vitesse de zapping / stabilité).
 enum BufferingMode: String, CaseIterable, Identifiable {
@@ -336,6 +337,13 @@ final class PlaybackController {
         bridge.onRecordingStarted = { [weak self] in
             MainActor.assumeIsolated { self?.onRecordingStarted?() }
         }
+        // Changement de réseau (Wi-Fi vers 4G/5G…) : le flux en cours est rompu et le fournisseur garde l'ancienne
+        // connexion ouverte un moment. On rouvre la chaîne en direct après quelques secondes (avec les essais espacés).
+        pathMonitor.pathUpdateHandler = { [weak self] path in
+            let signature = "\(path.status)-" + [NWInterface.InterfaceType.wifi, .cellular, .wiredEthernet].filter { path.usesInterfaceType($0) }.map { "\($0)" }.joined(separator: ",")
+            Task { @MainActor [weak self] in self?.networkPathChanged(signature, satisfied: path.status == .satisfied) }
+        }
+        pathMonitor.start(queue: DispatchQueue(label: "fr.jmezes.kastideo.path"))
         // En quittant Kastideo, on ferme proprement le flux pour que le fournisseur libère la connexion.
         NotificationCenter.default.addObserver(forName: .kastideoWillTerminate, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
@@ -397,6 +405,7 @@ final class PlaybackController {
         }
         fallbacks = item.isReplay ? [] : Self.alternatives(for: url)
         sameURLRetries = 0
+        refusalRetries = 0
         if item.isReplay { PlaybackLog.shared.note("Replay « \(item.name) » : adresse d'archive composée (\(url.host ?? "?"))", topic: .playback) }
         start(url)
     }
@@ -477,6 +486,7 @@ final class PlaybackController {
         }
         fallbacks = item.isReplay ? [] : Self.alternatives(for: url)
         sameURLRetries = 0
+        refusalRetries = 0
         if item.isReplay { PlaybackLog.shared.note("Replay « \(item.name) » : adresse d'archive composée (\(url.host ?? "?"))", topic: .playback) }
         start(url)
     }
@@ -516,6 +526,24 @@ final class PlaybackController {
         current = nil
         play(playing)
         if resumable { pendingResume = resumeAt }
+    }
+
+    private func networkPathChanged(_ signature: String, satisfied: Bool) {
+        defer { lastPathSignature = signature }
+        guard let previous = lastPathSignature, previous != signature, satisfied else { return }
+        guard let item = current, item.kind == .live, !item.isReplay, renderer == nil else { return }
+        let changedAt = Date()
+        networkChangeTask?.cancel()
+        networkChangeTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(5))
+            guard let self, !Task.isCancelled, self.current?.id == item.id, self.pausedAt == nil else { return }
+            // Seulement si le flux a vraiment décroché (coupures, erreur, plus de lecture) : un réseau qui s'ajoute
+            // sans gêner la lecture ne doit pas la relancer.
+            let stalled = !self.isPlaying || self.errorMessage != nil || self.bufferingEvents.contains { $0 > changedAt }
+            guard stalled else { return }
+            PlaybackLog.shared.note("Changement de réseau : le flux a décroché, réouverture de la chaîne", topic: .playback)
+            self.retry()
+        }
     }
 
     func retry() {
@@ -581,6 +609,11 @@ final class PlaybackController {
     @ObservationIgnored private var streamClosedAt: Date?
     @ObservationIgnored private var openTask: Task<Void, Never>?
     @ObservationIgnored private var sameURLRetries = 0
+    /// Nouveaux essais après un refus du fournisseur (connexion précédente pas encore libérée) : 3 essais espacés.
+    @ObservationIgnored private var refusalRetries = 0
+    @ObservationIgnored private let pathMonitor = NWPathMonitor()
+    @ObservationIgnored private var lastPathSignature: String?
+    @ObservationIgnored private var networkChangeTask: Task<Void, Never>?
 
     private func start(_ url: URL, delay extra: TimeInterval = 0) {
         // Une seule connexion autorisée par l'abonnement : on ferme d'abord le flux en cours
@@ -753,11 +786,14 @@ final class PlaybackController {
                 errorMessage = String(localized: "Le fournisseur refuse cette chaîne (HTTP \(status)). Elle est sans doute hors service chez lui ou absente de votre abonnement : essayez une autre version de la chaîne (HD, SD…) ou réessayez plus tard.")
                 return
             }
-            if let url = currentURL, sameURLRetries < 1, Self.isRefusal(detail) {
-                // Refus du serveur : souvent l'ancienne connexion n'est pas encore libérée. On patiente puis on réessaie.
-                sameURLRetries += 1
-                PlaybackLog.shared.note("Flux refusé par le serveur : nouvel essai dans 2 s")
-                start(url, delay: 2.0 * Double(sameURLRetries))
+            if let url = currentURL, sameURLRetries < 1, refusalRetries < 3, Self.isRefusal(detail) {
+                // Refus du serveur : souvent l'ancienne connexion n'est pas encore libérée (changement de réseau, flux
+                // laissé ouvert ailleurs). On patiente de plus en plus longtemps (2, 5 puis 9 s) avant de renoncer.
+                let waits: [Double] = [2, 5, 9]
+                let wait = waits[refusalRetries]
+                refusalRetries += 1
+                PlaybackLog.shared.note("Flux refusé par le serveur : nouvel essai \(refusalRetries)/3 dans \(Int(wait)) s")
+                start(url, delay: wait)
                 return
             }
             if relayStatus != nil {
@@ -771,7 +807,7 @@ final class PlaybackController {
             watchdog?.cancel()
             isLoading = false
             isPlaying = false
-            var message = Self.describe(url: currentURL)
+            var message = Self.describe(url: currentURL, detail: detail, relayStatus: relayStatus)
             if let startedAt, let detail = PlaybackLog.shared.lastError(since: startedAt) {
                 message += String(localized: "\n\nDétail : \(detail)")
             }
@@ -1257,8 +1293,13 @@ final class PlaybackController {
         }
     }
 
-    static func describe(url: URL?) -> String {
-        String(localized: "Lecture impossible : le serveur n'a pas fourni le flux. Votre abonnement n'autorise peut-être qu'une connexion à la fois : vérifiez qu'aucun autre appareil ne regarde, puis réessayez.")
+    static func describe(url: URL?, detail: String? = nil, relayStatus: Int? = nil) -> String {
+        // Erreur 5xx (520 de Cloudflare…) : le serveur du fournisseur a répondu, mais en erreur. Souvent propre à IPv6.
+        let haystack = [relayStatus.map { "HTTP \($0)" }, detail].compactMap { $0 }.joined(separator: " ")
+        if let code = ["520", "521", "522", "523", "524", "502", "503", "504"].first(where: { haystack.contains($0) }) {
+            return String(localized: "Le serveur du fournisseur répond par une erreur (\(code)), alors que la chaîne est correcte. Cela vient souvent du réseau en IPv6 : activez « Forcer IPv4 » dans les Réglages, ou essayez sur un autre réseau. Sinon, le fournisseur est en panne ou une autre connexion est encore ouverte.")
+        }
+        return String(localized: "Lecture impossible : le serveur n'a pas fourni le flux. Votre abonnement n'autorise peut-être qu'une connexion à la fois : vérifiez qu'aucun autre appareil ne regarde, puis réessayez.")
     }
 }
 

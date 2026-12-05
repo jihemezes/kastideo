@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.9-desktop9 / android41] - 2026-12-05
+
+- Réglage **Forcer IPv4 pour joindre les fournisseurs** (Réglages > Lecture, et menu Réglages d'Android TV) : listes, relais, téléchargements, enregistrements et guide se connectent uniquement en IPv4 (erreur 520 en IPv6, réseau mobile). La lecture directe d'un film sans relais n'est pas concernée.
+
 ## [1.19.8-desktop8] - 2026-11-25
 
 - **Réglages** (Windows, Linux, Android, Mac compatible) : les titres de rubriques (Langue, Lecture, Thème, Taille des éléments, Page de départ, Replay…) s'affichent en **couleur d'accent** et en gras.

@@ -2,6 +2,12 @@
 
 Versions envoyées à TestFlight avec les tags `vX.Y.Z-iosN` (le numéro X.Y.Z est celui de la version de référence).
 
+## [1.19.9-ios42] - 2026-12-05
+
+- Réglage **Forcer IPv4 pour joindre les fournisseurs** (Réglages > Application > Lecture).
+- Chaîne refusée : 3 essais espacés (2, 5, 9 s). Message précis pour une erreur 520/5xx du fournisseur.
+- Changement de réseau (Wi-Fi vers 4G/5G) qui coupe le direct : la chaîne est rouverte automatiquement.
+
 ## [1.19.6-ios41] - 2026-11-24
 
 - **Fermeture de l'application** : le flux est fermé à l'arrêt de Kastideo (déjà le cas) et maintenant aussi dès qu'on quitte l'application avec une **chaîne en pause**, pour que le fournisseur libère la connexion même si l'application est ensuite fermée depuis le sélecteur d'apps (iOS n'exécute alors plus aucun code).

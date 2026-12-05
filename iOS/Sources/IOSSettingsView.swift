@@ -36,6 +36,7 @@ struct IOSSettingsView: View {
     @AppStorage(PlaybackKeys.resume) private var resume = true
     @AppStorage("adult.show") private var showAdult = false
     @AppStorage("relay.enabled") private var relay = true
+    @AppStorage(IPv4Proxy.defaultsKey) private var forceIPv4 = false
     @AppStorage("ios.autonext") private var autoNext = true
     @State private var importing = false
     @State private var exporting = false
@@ -120,6 +121,9 @@ struct IOSSettingsView: View {
                         Toggle("Reprendre les films et épisodes là où on s'est arrêté", isOn: $resume)
                         Toggle("Enchaîner les épisodes automatiquement", isOn: $autoNext)
                         Toggle("Relais de flux (si un fournisseur refuse la connexion)", isOn: $relay)
+                        Toggle("Forcer IPv4 pour joindre les fournisseurs", isOn: $forceIPv4)
+                        Text("À activer si des chaînes ou la liste échouent avec une erreur 520 (ou « serveur inaccessible ») alors que le même fournisseur fonctionne ailleurs, sur iPhone par exemple. Certains serveurs répondent mal en IPv6. Kastideo se connecte alors uniquement en IPv4, sans toucher aux réglages réseau. S'applique aux prochaines connexions : relancez la chaîne ou actualisez la liste.")
+                            .font(.caption).foregroundStyle(.secondary)
                     }
 
                     IOSMultiViewSettingsSection()

@@ -2,6 +2,10 @@
 
 Versions envoyées à TestFlight avec les tags `vX.Y.Z-tvosN` (même app « fr.jmezes.kastideo » que l'iPhone, plateforme tvOS).
 
+## [1.19.9-tvos26] - 2026-12-05
+
+- Réglage **Forcer IPv4 pour joindre les fournisseurs** (Réglages > Lecture). 3 essais espacés si une chaîne est refusée ; message précis pour une erreur 520/5xx.
+
 ## [1.19.7-tvos25] - 2026-11-24
 
 - **Titres trop longs** : dans les listes de choix, les boutons de catégorie/affichage, les épisodes et les cases du guide TV, le texte **défile** dans le bouton quand celui-ci est sélectionné, au lieu d'être coupé. La taille des boutons ne change pas.

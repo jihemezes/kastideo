@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'net.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -233,7 +235,7 @@ class DownloadManager extends ChangeNotifier {
       ..speed = 0;
     notifyListeners();
     final part = File('${t.path}.part');
-    final client = HttpClient()
+    final client = Net.client()
       ..userAgent = kUserAgent
       ..connectionTimeout = const Duration(seconds: 20);
     _client = client;

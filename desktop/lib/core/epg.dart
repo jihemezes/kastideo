@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'net.dart';
+
 import 'text.dart';
 import 'themes.dart';
 
@@ -408,7 +410,7 @@ class XmltvParser {
 /// et le début du texte reçu (pour le journal).
 Future<XmltvGuide> downloadGuide(String url,
     {Duration timeout = const Duration(seconds: 180), Set<String>? channels, Set<String>? retainChannels, int? retainFromS}) async {
-  final client = HttpClient()
+  final client = Net.client()
     ..connectionTimeout = const Duration(seconds: 20)
     ..userAgent = 'VLC/3.0.20 LibVLC/3.0.20';
   final started = DateTime.now();

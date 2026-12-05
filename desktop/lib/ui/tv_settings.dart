@@ -359,6 +359,7 @@ void _openPlayback(BuildContext context) {
           TvEntry(tr('Revenir au direct à la fin d\'un replay'), (c) => c.settings.setBool('replay.returnToLive', !s.replayReturnToLive), detail: _yes(s.replayReturnToLive)),
           TvEntry(tr('Toujours en décodage logiciel'), (c) => c.settings.setSoftwareAlways(!s.softwareAlways), detail: _yes(s.softwareAlways)),
           TvEntry(tr('Relais de flux'), (c) => c.settings.setRelay(!s.relayEnabled), detail: _yes(s.relayEnabled)),
+          TvEntry(tr('Forcer IPv4'), (c) => c.settings.setForceIPv4(!s.forceIPv4), detail: _yes(s.forceIPv4)),
           TvEntry(tr('Mise à jour automatique des catalogues'), (c) => c.settings.setAutoRefresh(!s.autoRefresh), detail: _yes(s.autoRefresh)),
         ];
       },

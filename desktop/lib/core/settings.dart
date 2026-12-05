@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../theme.dart';
 import 'device.dart';
 import 'models.dart';
+import 'net.dart';
 import 'secrets.dart';
 
 /// Interface d'affichage d'une section (mêmes valeurs que sur Mac : classic, cinema, tv).
@@ -32,6 +33,9 @@ class AppSettings extends ChangeNotifier {
   String tmdbKey = '';
   bool resumePlayback = true;
   bool relayEnabled = true;
+
+  /// Joindre les fournisseurs en IPv4 uniquement (erreur 520 en IPv6).
+  bool forceIPv4 = false;
   bool autoRefresh = true;
 
   /// Masquer les boutons discrets « Offrir un café » (accueil, nouveautés).
@@ -44,6 +48,8 @@ class AppSettings extends ChangeNotifier {
     _prefs = await SharedPreferences.getInstance();
     resumePlayback = _prefs.getBool('resumePlayback') ?? true;
     relayEnabled = _prefs.getBool('relay.enabled') ?? true;
+    forceIPv4 = _prefs.getBool('network.forceIPv4') ?? false;
+    Net.forceIPv4 = forceIPv4;
     autoRefresh = _prefs.getBool('autoRefresh') ?? true;
     hideSupport = _prefs.getBool('support.hide') ?? false;
     language = _prefs.getString('language') ?? 'system';
@@ -368,6 +374,13 @@ class AppSettings extends ChangeNotifier {
 
   void clearSoftware() {
     _prefs.remove('decode.software');
+    notifyListeners();
+  }
+
+  void setForceIPv4(bool value) {
+    forceIPv4 = value;
+    Net.forceIPv4 = value;
+    _prefs.setBool('network.forceIPv4', value);
     notifyListeners();
   }
 

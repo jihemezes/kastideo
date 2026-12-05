@@ -3,6 +3,13 @@
 Toutes les évolutions notables de Kastideo sont consignées ici.
 Les notes de chaque version sont reprises automatiquement dans la GitHub Release correspondante.
 
+## [1.19.9] - 2026-12-05
+
+- **Forcer IPv4 sur toutes les versions** (Mac, iPhone/iPad, Apple TV, Windows, Linux, Android et Android TV) : réglage « Forcer IPv4 pour joindre les fournisseurs » dans Lecture.
+- **Refus du fournisseur** : jusqu'à 3 nouveaux essais espacés (2, 5 puis 9 s) au lieu d'un seul.
+- **Message d'erreur plus précis** : une erreur 5xx du fournisseur (520…) est annoncée comme telle, avec le conseil « Forcer IPv4 », au lieu du message générique sur la connexion unique.
+- **Changement de réseau** (Wi-Fi vers 4G/5G) : si le flux d'une chaîne en direct décroche, la chaîne est rouverte automatiquement après 5 s.
+
 ## [1.19.8] - 2026-11-25
 
 - **Réglages (Mac)** : les titres de rubriques (Langue, Page de départ, Lecture, Thème, Affichage, Replay, Cast, Enregistrement…) s'affichent en **couleur d'accent** et en gras pour les repérer plus facilement.

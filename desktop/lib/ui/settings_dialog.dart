@@ -211,6 +211,13 @@ class _GeneralTabState extends State<_GeneralTab> {
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
+            title: Text(tr('Forcer IPv4 pour joindre les fournisseurs'), style: kText(14)),
+            subtitle: Text(tr('À activer si des chaînes ou la liste échouent avec une erreur 520 (ou « serveur inaccessible ») alors que le même fournisseur fonctionne ailleurs, sur iPhone par exemple. Certains serveurs répondent mal en IPv6. Kastideo se connecte alors uniquement en IPv4, sans toucher aux réglages réseau. S\'applique aux prochaines connexions : relancez la chaîne ou actualisez la liste.'), style: kText(12, color: KPalette.ink60)),
+            value: settings.forceIPv4,
+            onChanged: settings.setForceIPv4,
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
             title: Text(tr('Décodage logiciel automatique quand l\'image se fige'), style: kText(14)),
             value: settings.softwareAuto,
             onChanged: settings.setSoftwareAuto,

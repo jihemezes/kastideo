@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'net.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -364,7 +366,7 @@ class RecordingCenter extends ChangeNotifier {
     var failures = 0;
     String? lastError;
     while (identical(active, a)) {
-      final client = HttpClient()
+      final client = Net.client()
         ..userAgent = kUserAgent
         ..connectionTimeout = const Duration(seconds: 20);
       _http = client;

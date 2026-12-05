@@ -7,6 +7,7 @@ struct TVSettingsView: View {
     @Environment(TVUI.self) private var ui
     @Environment(MediaInfoStore.self) private var info
     @Environment(TVLanguage.self) private var language
+    @AppStorage(IPv4Proxy.defaultsKey) private var forceIPv4 = false
     @AppStorage("start.live") private var startLive = "all"
     @AppStorage("start.movie") private var startMovie = "all"
     @AppStorage("start.series") private var startSeries = "all"
@@ -82,6 +83,7 @@ struct TVSettingsView: View {
                                 options: BufferingMode.allCases.map { TVOption(value: $0.rawValue, label: $0.label) }, selection: $buffering)
                     Toggle("Reprendre les films là où je me suis arrêté", isOn: $resume)
                     Toggle("Toujours décoder en logiciel (flux qui se figent)", isOn: $softwareDecoding)
+                    Toggle("Forcer IPv4 pour joindre les fournisseurs", isOn: $forceIPv4)
                 }
                 Section("TMDB") {
                     SecureField("Clé API TMDB (facultatif)", text: Binding(get: { info.tmdbKey }, set: { info.tmdbKey = $0 }))

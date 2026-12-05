@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'net.dart';
+
 import 'log.dart';
 import 'xtream.dart';
 
@@ -78,7 +80,7 @@ class StreamRelay {
       return;
     }
     _closeActive('nouvelle demande');
-    final client = HttpClient()
+    final client = Net.client()
       ..userAgent = kUserAgent
       ..connectionTimeout = const Duration(seconds: 20)
       ..idleTimeout = const Duration(seconds: 5);
