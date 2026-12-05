@@ -6,6 +6,20 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.9</title>
+      <pubDate>Sat, 05 Dec 2026 12:11:32 GMT</pubDate>
+      <sparkle:version>103</sparkle:version>
+      <sparkle:shortVersionString>1.19.9</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Forcer IPv4 sur toutes les versions&lt;/b&gt; (Mac, iPhone/iPad, Apple TV, Windows, Linux, Android et Android TV) : réglage « Forcer IPv4 pour joindre les fournisseurs » dans Lecture.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Refus du fournisseur&lt;/b&gt; : jusqu&amp;#x27;à 3 nouveaux essais espacés (2, 5 puis 9 s) au lieu d&amp;#x27;un seul.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Message d&amp;#x27;erreur plus précis&lt;/b&gt; : une erreur 5xx du fournisseur (520…) est annoncée comme telle, avec le conseil « Forcer IPv4 », au lieu du message générique sur la connexion unique.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Changement de réseau&lt;/b&gt; (Wi-Fi vers 4G/5G) : si le flux d&amp;#x27;une chaîne en direct décroche, la chaîne est rouverte automatiquement après 5 s.&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.9/Kastideo-1.19.9.dmg" length="49717729" type="application/octet-stream" sparkle:edSignature="9KPhoNojv8FN/hMKKuEFNPveCPgmW++fonl74tvWIwVx3eO7PW/Y0Fo7Wh9HEWeVLNZQVttVp94zOgNPj5/iAg==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.8</title>
       <pubDate>Wed, 25 Nov 2026 07:38:58 GMT</pubDate>
       <sparkle:version>102</sparkle:version>
@@ -427,20 +441,6 @@
 &lt;li&gt;&lt;b&gt;Importer mes abonnements&lt;/b&gt; : lit le fichier d&amp;#x27;abonnements de votre export Google Takeout (CSV ou JSON) ou une liste de liens de chaînes. Les flux sont chargés par lots.&lt;/li&gt;
 &lt;/ul&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.5.1/Kastideo-1.5.1.dmg" length="47245137" type="application/octet-stream" sparkle:edSignature="4zZ3iQr+JJ1T7egTsw2O42CVIRklOm57jk+495LqBzBEkgqvWlNRkQQ0NY0FDh2D0Ro6c6xQgEJqo5Mtti4hCA==" />
-    </item>
-    <item>
-      <title>Kastideo 1.5.0</title>
-      <pubDate>Fri, 30 Oct 2026 17:30:27 GMT</pubDate>
-      <sparkle:version>59</sparkle:version>
-      <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;YouTube dans Kastideo.&lt;/b&gt; Une nouvelle section &lt;b&gt;YouTube&lt;/b&gt; (barre latérale, accueil, ⌘9) : on commence par un navigateur, puis la vidéo choisie bascule sur le lecteur.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Navigateur&lt;/b&gt; : chaînes suivies (collez un lien ou un @pseudo ; leurs dernières vidéos par flux RSS, sans clé), &lt;b&gt;recherche&lt;/b&gt; en vignettes avec votre propre clé API Google gratuite (Réglages &amp;gt; Général &amp;gt; YouTube), liens de vidéos, playlists et chaînes collés, favoris et historique.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Lecteur&lt;/b&gt; : le lecteur officiel de YouTube en « mode confidentialité avancée » (youtube-nocookie.com), sans cookie de suivi, donc le plus souvent sans publicité personnalisée. Précédente / Suivante, enchaînement, boucle, muet. &lt;b&gt;Ce n&amp;#x27;est pas un bloqueur de publicités&lt;/b&gt; : YouTube reste libre d&amp;#x27;y diffuser des annonces.&lt;/li&gt;
-&lt;li&gt;La lecture IPTV s&amp;#x27;arrête pendant que YouTube joue (sauf enregistrement en cours).&lt;/li&gt;
-&lt;/ul&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.5.0/Kastideo-1.5.0.dmg" length="47185606" type="application/octet-stream" sparkle:edSignature="GJfIyc5XF1a8Vcg16F4+CP3ueWXLp742Dqe8dKnpk/PpBq0LGKhnp+M0kis1uFDuF37EgRy93/xuWO94PDtBAQ==" />
     </item>
   </channel>
 </rss>
