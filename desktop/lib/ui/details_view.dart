@@ -68,7 +68,7 @@ class _DetailsViewState extends State<DetailsView> {
             _backdrop(d),
             Scrollbar(
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(widget.page ? 32 : 24, 16, widget.page ? 32 : 24, 32),
+                padding: EdgeInsets.fromLTRB(_phone(context) ? 16 : widget.page ? 32 : 24, 16, _phone(context) ? 16 : widget.page ? 32 : 24, 32),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -179,8 +179,10 @@ class _DetailsViewState extends State<DetailsView> {
     return parts.join(' · ');
   }
 
+  bool _phone(BuildContext context) => MediaQuery.sizeOf(context).width < 600;
+
   Widget _header(BuildContext context, MediaDetails? d) {
-    final posterWidth = widget.page ? 210.0 : 150.0;
+    final posterWidth = _phone(context) ? 120.0 : widget.page ? 210.0 : 150.0;
     final title = _title(d);
     final meta = _meta(d);
     return Wrap(
@@ -204,7 +206,7 @@ class _DetailsViewState extends State<DetailsView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(title, style: kTextD(widget.page ? 36 : 28, weight: FontWeight.w700), maxLines: 3),
+              Text(title, style: kTextD(_phone(context) ? 24 : widget.page ? 36 : 28, weight: FontWeight.w700), maxLines: 3),
               if (d?.originalTitle != null && d!.originalTitle != title) ...[
                 const SizedBox(height: 4),
                 Text(d.originalTitle!, style: kTextD(18, color: Colors.white60)),
@@ -362,10 +364,10 @@ class _DetailsViewState extends State<DetailsView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text(tr('Épisodes'), style: kTextD(18, weight: FontWeight.w600)),
-            const Spacer(),
+            Padding(padding: const EdgeInsets.only(right: 16), child: Text(tr('Épisodes'), style: kTextD(18, weight: FontWeight.w600))),
             PopupMenuButton<(bool, bool)>(
               tooltip: tr('Vu / non vu'),
               color: const Color(0xF02C2C2E),
@@ -563,7 +565,12 @@ class _EpisodeRow extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6),
                 child: Stack(
                   children: [
-                    PosterImage(url: episode.logo, name: episode.name, width: 128, height: 72),
+                    PosterImage(
+                      url: episode.logo,
+                      name: episode.name,
+                      width: MediaQuery.sizeOf(context).width < 600 ? 96 : 128,
+                      height: MediaQuery.sizeOf(context).width < 600 ? 54 : 72,
+                    ),
                     Positioned.fill(
                       child: Center(
                         child: Icon(Icons.play_circle_fill_rounded, size: 30, color: Colors.white.withValues(alpha: hovering ? 0.95 : 0.6)),

@@ -166,7 +166,18 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _header(BuildContext context) {
     final icon = _compact ? 56.0 : 92.0;
-    return Row(children: [
+    final phone = MediaQuery.sizeOf(context).width < 600;
+    final tools = <Widget>[
+      if (context.library.isBusy)
+        const Padding(
+          padding: EdgeInsets.only(right: 12),
+          child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+        ),
+      _toolbarButton(Icons.help_outline_rounded, '${tr('Aide')} (F1)', () => showHelpDialog(context, page: 'bienvenue')),
+      _toolbarButton(Icons.receipt_long_outlined, tr('Journal de lecture'), () => showLogDialog(context)),
+      _toolbarButton(Icons.settings_rounded, '${tr('Réglages')} (Ctrl+,)', () => showSettingsDialog(context)),
+    ];
+    final head = Row(children: [
       Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20.6),
@@ -183,7 +194,7 @@ class _HomeScreenState extends State<HomeScreen> {
       const SizedBox(width: 14),
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Kastideo', style: kRoundedD(_compact ? 30 : 46, FontWeight.w900)),
+          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text('Kastideo', style: kRoundedD(_compact ? 30 : 46, FontWeight.w900))),
           const SizedBox(height: 2),
           Text(tr('Vos chaînes, vos films et vos séries au même endroit'),
               maxLines: _compact ? 2 : 3,
@@ -191,14 +202,12 @@ class _HomeScreenState extends State<HomeScreen> {
               style: kTextD(14, color: Colors.white.withValues(alpha: 0.7))),
         ]),
       ),
-      if (context.library.isBusy)
-        const Padding(
-          padding: EdgeInsets.only(right: 12),
-          child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
-        ),
-      _toolbarButton(Icons.help_outline_rounded, '${tr('Aide')} (F1)', () => showHelpDialog(context, page: 'bienvenue')),
-      _toolbarButton(Icons.receipt_long_outlined, tr('Journal de lecture'), () => showLogDialog(context)),
-      _toolbarButton(Icons.settings_rounded, '${tr('Réglages')} (Ctrl+,)', () => showSettingsDialog(context)),
+      if (!phone) ...tools,
+    ]);
+    if (!phone) return head;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Align(alignment: Alignment.centerRight, child: Row(mainAxisSize: MainAxisSize.min, children: tools)),
+      head,
     ]);
   }
 
@@ -251,16 +260,19 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(16)),
-      child: Row(children: [
-        const Icon(Icons.play_circle_fill_rounded, color: KPalette.orange, size: 28),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(tr('En cours de lecture'), style: kTextD(12, color: Colors.white.withValues(alpha: 0.65))),
-            Text(playback.current!.name, style: kTextD(15, weight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis),
-          ]),
-        ),
-        FilledButton(
+      child: Builder(builder: (context) {
+        final phone = MediaQuery.sizeOf(context).width < 600;
+        final info = Row(children: [
+          const Icon(Icons.play_circle_fill_rounded, color: KPalette.orange, size: 28),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(tr('En cours de lecture'), style: kTextD(12, color: Colors.white.withValues(alpha: 0.65))),
+              Text(playback.current!.name, style: kTextD(15, weight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis),
+            ]),
+          ),
+        ]);
+        final back = FilledButton(
           style: FilledButton.styleFrom(backgroundColor: KPalette.magenta),
           onPressed: () {
             final kind = playback.current!.kind == MediaKind.episode ? MediaKind.series : playback.current!.kind;
@@ -269,10 +281,17 @@ class _HomeScreenState extends State<HomeScreen> {
               ..openPlayer();
           },
           child: Text(tr('Retourner à la lecture')),
-        ),
-        const SizedBox(width: 8),
-        OutlinedButton(onPressed: playback.stop, child: Text(tr('Arrêter'))),
-      ]),
+        );
+        final stop = OutlinedButton(onPressed: playback.stop, child: Text(tr('Arrêter')));
+        if (phone) {
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            info,
+            const SizedBox(height: 10),
+            Row(children: [Expanded(child: back), const SizedBox(width: 8), stop]),
+          ]);
+        }
+        return Row(children: [Expanded(child: info), back, const SizedBox(width: 8), stop]);
+      }),
     );
   }
 
@@ -280,7 +299,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(16)),
-      child: Row(children: [
+      child: Builder(builder: (context) {
+        final phone = MediaQuery.sizeOf(context).width < 600;
+        final add = FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: KPalette.magenta),
+          onPressed: () => showSettingsDialog(context, tab: SettingsTab.sources, startAdding: true),
+          child: Text(tr('Ajouter une source')),
+        );
+        final info = Row(children: [
         const Icon(Icons.settings_input_antenna_rounded, color: KPalette.orange, size: 30),
         const SizedBox(width: 14),
         Expanded(
@@ -291,12 +317,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: kTextD(13, color: Colors.white.withValues(alpha: 0.7))),
           ]),
         ),
-        FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: KPalette.magenta),
-          onPressed: () => showSettingsDialog(context, tab: SettingsTab.sources, startAdding: true),
-          child: Text(tr('Ajouter une source')),
-        ),
-      ]),
+        ]);
+        if (phone) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [info, const SizedBox(height: 12), add]);
+        return Row(children: [Expanded(child: info), add]);
+      }),
     );
   }
 

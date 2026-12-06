@@ -797,7 +797,7 @@ class _SourcesTabState extends State<_SourcesTab> {
           for (final source in library.sources) _sourceRow(source),
           if (_galleryNote != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(_galleryNote!, style: kText(12, color: KPalette.orange))),
           const SizedBox(height: 12),
-          Row(children: [
+          Wrap(spacing: 10, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
             FilledButton.icon(
               style: FilledButton.styleFrom(backgroundColor: KPalette.magenta),
               onPressed: () => setState(() {
@@ -807,7 +807,6 @@ class _SourcesTabState extends State<_SourcesTab> {
               icon: const Icon(Icons.add_rounded),
               label: Text(tr('Ajouter une source')),
             ),
-            const SizedBox(width: 10),
             if (Gallery.isAvailable && !library.sources.any((s) => s.kind == SourceKind.gallery)) ...[
               OutlinedButton.icon(
                 onPressed: () async {
@@ -822,7 +821,6 @@ class _SourcesTabState extends State<_SourcesTab> {
                 icon: const Icon(Icons.photo_library_outlined),
                 label: Text(tr('Ajouter les vidéos de la galerie')),
               ),
-              const SizedBox(width: 10),
             ],
             if (library.sources.isNotEmpty)
               OutlinedButton.icon(
@@ -856,11 +854,7 @@ class _SourcesTabState extends State<_SourcesTab> {
             : source.kind.isMediaServer
             ? (Uri.tryParse(source.address)?.authority ?? source.address)
             : null;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(color: KPalette.ink.withValues(alpha: 0.06), borderRadius: BorderRadius.circular(10)),
-      child: Row(children: [
+    final info = <Widget>[
         Icon(sourceIcon(source.kind), color: KPalette.orange),
         const SizedBox(width: 12),
         Expanded(
@@ -872,6 +866,8 @@ class _SourcesTabState extends State<_SourcesTab> {
             if (source.kind.isIptv) _SourceGuideLine(source: source),
           ]),
         ),
+    ];
+    final actions = <Widget>[
         if (library.isBusy) const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
         if (source.kind.isIptv)
           IconButton(
@@ -910,7 +906,17 @@ class _SourcesTabState extends State<_SourcesTab> {
           },
           icon: const Icon(Icons.delete_outline_rounded),
         ),
-      ]),
+    ];
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(color: KPalette.ink.withValues(alpha: 0.06), borderRadius: BorderRadius.circular(10)),
+      child: _narrow(context)
+          ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: info),
+              Align(alignment: Alignment.centerRight, child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: actions)),
+            ])
+          : Row(children: [...info, ...actions]),
     );
   }
 }
@@ -1297,19 +1303,15 @@ class _GuideSectionState extends State<_GuideSection> {
           status = f.loading ? tr('Chargement…') : tr('Pas encore chargé.');
         }
         return _section(tr('Guide TV'), [
-          Row(children: [
-            Expanded(
-              child: Text('${guide.epg.channelCount} ${tr('chaînes ont un programme')} · ${guide.groups.length} ${tr('chaînes classées par thème')}',
-                  style: kText(13, color: KPalette.ink70)),
-            ),
+          Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            Text('${guide.epg.channelCount} ${tr('chaînes ont un programme')} · ${guide.groups.length} ${tr('chaînes classées par thème')}',
+                style: kText(13, color: KPalette.ink70)),
             if (guide.isLoading) const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
-            const SizedBox(width: 8),
             TextButton.icon(
               onPressed: () => showLogDialog(context, topic: LogTopic.guide),
               icon: const Icon(Icons.receipt_long_outlined, size: 18),
               label: Text(tr('Journal du guide')),
             ),
-            const SizedBox(width: 8),
             OutlinedButton.icon(
               onPressed: guide.isLoading ? null : guide.refreshAll,
               icon: const Icon(Icons.refresh_rounded, size: 18),
@@ -1787,7 +1789,7 @@ class _AboutTab extends StatelessWidget {
           ),
         ]),
         _section(tr('Liens'), [
-          Row(children: [
+          Wrap(children: [
             TextButton(onPressed: () => LegalNotice.show(context), child: Text(tr('Avertissement légal'))),
             TextButton(onPressed: () => launchUrl(Uri.parse('https://github.com/jihemezes/kastideo')), child: Text(tr('Page du projet sur GitHub'))),
             TextButton(
@@ -1928,36 +1930,48 @@ class _CastSectionState extends State<_CastSection> {
     return ListenableBuilder(
       listenable: settings,
       builder: (context, _) => _section(tr('Cast (diffusion sur un téléviseur)'), [
-        Row(children: [
-          Expanded(child: Text(tr('Préparation de la vidéo'), style: kText(14))),
+        _settingRow(
+          context,
+          tr('Préparation de la vidéo'),
+          labelWidth: 240,
+          expand: _narrow(context),
           DropdownButton<String>(
+            isExpanded: _narrow(context),
             value: settings.castVideoMode,
             items: [
               DropdownMenuItem(value: 'auto', child: Text(tr('Automatique (légère)'))),
               DropdownMenuItem(value: 'transcode', child: Text(tr('Toujours convertir (compatible)'))),
             ],
             onChanged: (v) => settings.setString('cast.videoMode', v ?? 'auto'),
-          ),
-        ]),
-        Row(children: [
-          Expanded(child: Text(tr('Définition maximale envoyée'), style: kText(14))),
+          )
+        ),
+        _settingRow(
+          context,
+          tr('Définition maximale envoyée'),
+          labelWidth: 240,
+          expand: _narrow(context),
           DropdownButton<int>(
+            isExpanded: _narrow(context),
             value: [720, 1080].contains(settings.castMaxHeight) ? settings.castMaxHeight : 1080,
             items: const [DropdownMenuItem(value: 720, child: Text('720p')), DropdownMenuItem(value: 1080, child: Text('1080p'))],
             onChanged: (v) => settings.setInt('cast.maxHeight', v ?? 1080),
-          ),
-        ]),
-        Row(children: [
-          Expanded(child: Text(tr('YouTube sur le téléviseur'), style: kText(14))),
+          )
+        ),
+        _settingRow(
+          context,
+          tr('YouTube sur le téléviseur'),
+          labelWidth: 240,
+          expand: _narrow(context),
           DropdownButton<String>(
+            isExpanded: _narrow(context),
             value: settings.castYouTubeMode,
             items: [
               DropdownMenuItem(value: 'dial', child: Text(tr('Application YouTube du téléviseur'))),
               DropdownMenuItem(value: 'browser', child: Text(tr('Navigateur (bouton Diffuser de Chrome)'))),
             ],
             onChanged: (v) => settings.setString('cast.youtubeMode', v ?? 'dial'),
-          ),
-        ]),
+          )
+        ),
         const SizedBox(height: 8),
         Row(children: [
           Expanded(

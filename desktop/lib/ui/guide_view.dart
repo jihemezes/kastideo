@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -273,11 +274,13 @@ class _GuideViewState extends State<GuideView> {
               child: rows.isEmpty
                   ? _empty(context)
                   : LayoutBuilder(builder: (context, c) {
-                      final gridWidth = (c.maxWidth - _labelWidth).clamp(240.0, double.infinity);
+                      final phone = c.maxWidth < 600;
+                      final labelWidth = phone ? 56.0 : _labelWidth;
+                      final gridWidth = phone ? math.max(c.maxWidth - labelWidth, 480.0) : (c.maxWidth - labelWidth).clamp(240.0, double.infinity);
                       final startS = _start.millisecondsSinceEpoch ~/ 1000;
                       final spanS = _span * 3600;
-                      return Column(children: [
-                        _GuideHeader(startS: startS, spanS: spanS, labelWidth: _labelWidth, gridWidth: gridWidth),
+                      final table = Column(children: [
+                        _GuideHeader(startS: startS, spanS: spanS, labelWidth: labelWidth, gridWidth: gridWidth),
                         Expanded(
                           child: ListView.builder(
                             itemCount: rows.length,
@@ -286,13 +289,16 @@ class _GuideViewState extends State<GuideView> {
                               item: rows[i],
                               startS: startS,
                               spanS: spanS,
-                              labelWidth: _labelWidth,
+                              labelWidth: labelWidth,
                               gridWidth: gridWidth,
                               height: _rowHeight,
                             ),
                           ),
                         ),
                       ]);
+                      if (!phone) return table;
+                      // Téléphone : la grille horaire défile horizontalement (chaînes et heures ensemble).
+                      return SingleChildScrollView(scrollDirection: Axis.horizontal, child: SizedBox(width: labelWidth + gridWidth, child: table));
                     }),
             ),
           ]);
@@ -329,12 +335,15 @@ class _GuideViewState extends State<GuideView> {
     );
   }
 
+  Widget _flow(bool wrap, List<Widget> w) =>
+      wrap ? Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: w) : Row(children: w);
+
   Widget _controls(BuildContext context) {
     Widget iconButton(IconData icon, String tip, VoidCallback onTap) =>
         IconButton(tooltip: tip, onPressed: onTap, icon: Icon(icon), visualDensity: VisualDensity.compact);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-      child: Row(children: [
+      child: _flow(MediaQuery.sizeOf(context).width < 600, [
         Text(tr('Guide TV'), style: kRounded(22, FontWeight.w800)),
         const SizedBox(width: 10),
         iconButton(Icons.chevron_left_rounded, tr('Plus tôt'), () => _shift(-1)),
@@ -351,7 +360,7 @@ class _GuideViewState extends State<GuideView> {
             label: Text(_dayLabel(_start), style: kText(14, weight: FontWeight.w600)),
           ),
         ),
-        const Spacer(),
+        if (MediaQuery.sizeOf(context).width >= 600) const Spacer(),
         SegmentedButton<int>(
           showSelectedIcon: false,
           style: const ButtonStyle(visualDensity: VisualDensity.compact),
@@ -379,12 +388,15 @@ class _GuideViewState extends State<GuideView> {
           ),
         ),
         const SizedBox(width: 8),
-        Flexible(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 200, minWidth: 120),
-            child: SearchBox(controller: _search, onChanged: (_) => setState(() {}), height: 34),
+        if (MediaQuery.sizeOf(context).width < 600)
+          SizedBox(width: 200, child: SearchBox(controller: _search, onChanged: (_) => setState(() {}), height: 34))
+        else
+          Flexible(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 200, minWidth: 120),
+              child: SearchBox(controller: _search, onChanged: (_) => setState(() {}), height: 34),
+            ),
           ),
-        ),
       ]),
     );
   }
@@ -464,7 +476,9 @@ class _GuideRow extends StatelessWidget {
               height: height,
               color: hovering ? KPalette.ink.withValues(alpha: 0.06) : KPalette.list,
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Row(children: [
+              child: labelWidth < 100
+                  ? Center(child: LogoView(url: item.logo, name: item.name, size: 32))
+                  : Row(children: [
                 if (item.number != null)
                   SizedBox(
                     width: 30,

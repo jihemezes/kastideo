@@ -2,6 +2,15 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.10-android44] - 2026-12-06
+
+Jalon 3 de la **version smartphone Android** : finitions des écrans étroits.
+
+- **Réglages** : Guide TV (boutons « Journal » et « Recharger » qui passent à la ligne), Cast (les trois listes s'empilent sous leur titre, pleine largeur), Sources (boutons de chaque source sous son nom, « Ajouter une source » / « Ajouter les vidéos de la galerie » qui passent à la ligne), À propos (liens).
+- **Accueil** : titre « Kastideo » qui ne se coupe plus (boutons Aide / Journal / Réglages au-dessus), carte « En cours de lecture » et carte « Aucune source » avec boutons sous le texte.
+- **Fiches** (films, séries) : marges réduites, affiche et titre plus petits, barre des épisodes qui passe à la ligne, vignettes d'épisodes réduites.
+- **Guide TV** : commandes sur plusieurs lignes ; la grille horaire défile horizontalement (chaînes figées par leur logo en tête de ligne) au lieu de déborder.
+
 ## [1.19.10-android43] - 2026-12-06
 
 Jalon 2 de la **version smartphone Android** :
