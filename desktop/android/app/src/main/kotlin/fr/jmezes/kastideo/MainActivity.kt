@@ -15,7 +15,11 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.util.Rational
 import android.util.Size
+import android.app.PictureInPictureParams
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.content.FileProvider
@@ -30,6 +34,36 @@ import java.io.FileInputStream
 class MainActivity : FlutterActivity() {
     private var multicastLock: WifiManager.MulticastLock? = null
     private var pendingGallery: MethodChannel.Result? = null
+    private var pipArmed = false
+
+    companion object {
+        private var channel: MethodChannel? = null
+
+        /// Action de la notification de lecture (pause, arrêt) renvoyée à Flutter.
+        fun deliver(action: String) {
+            Handler(Looper.getMainLooper()).post { channel?.invokeMethod("playbackAction", action) }
+        }
+    }
+
+    private fun enterPip(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+        return try {
+            enterPictureInPictureMode(PictureInPictureParams.Builder().setAspectRatio(Rational(16, 9)).build())
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /// Quand la lecture vidéo est « armée », quitter l'application (bouton Accueil) ouvre l'image dans l'image.
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (pipArmed) enterPip()
+    }
+
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        channel?.invokeMethod("pipChanged", isInPictureInPictureMode)
+    }
 
     /// Architecture de CE processus : sur un boîtier 64 bits qui fait tourner l'APK 32 bits, c'est armeabi-v7a
     /// (Build.SUPPORTED_ABIS donnerait arm64-v8a et la mise à jour téléchargerait le mauvais APK).
@@ -40,11 +74,24 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fr.jmezes.kastideo/device")
-            .setMethodCallHandler { call, result ->
+        channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fr.jmezes.kastideo/device")
+        channel!!.setMethodCallHandler { call, result ->
                 try {
                     when (call.method) {
                         "isTv" -> result.success(isTelevision())
+                        "playbackStart" -> {
+                            PlaybackService.start(this, call.argument<String>("title") ?: "", call.argument<Boolean>("playing") ?: true)
+                            result.success(null)
+                        }
+                        "playbackStop" -> {
+                            PlaybackService.stop(this)
+                            result.success(null)
+                        }
+                        "pipArm" -> {
+                            pipArmed = call.argument<Boolean>("armed") ?: false
+                            result.success(null)
+                        }
+                        "pipEnter" -> result.success(enterPip())
                         "abi" -> result.success(processAbi())
                         "mediaFolder" -> {
                             val dir = getExternalFilesDir(Environment.DIRECTORY_MOVIES) ?: filesDir

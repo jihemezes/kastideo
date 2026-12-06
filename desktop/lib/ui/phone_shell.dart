@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:media_kit_video/media_kit_video.dart';
 
 import '../app_state.dart';
 import '../core/device.dart';
 import '../core/models.dart';
+import '../core/settings.dart';
 import '../l10n.dart';
 import '../theme.dart';
 import 'help_dialog.dart';
@@ -18,11 +20,25 @@ class PhoneScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Device.detectPhone(MediaQuery.sizeOf(context).shortestSide);
+    if (Device.isTouch) {
+      // Image dans l'image : seule la vidéo est affichée dans la petite fenêtre.
+      return ValueListenableBuilder<bool>(
+        valueListenable: Device.inPip,
+        builder: (context, inPip, _) => inPip
+            ? ColoredBox(color: Colors.black, child: Video(controller: context.playback.video, controls: NoVideoControls))
+            : _content(context),
+      );
+    }
+    return child;
+  }
+
+  Widget _content(BuildContext context) {
     if (!Device.isPhone) return child;
     final navigation = context.navigation;
     final playback = context.playback;
     return Column(children: [
       Expanded(child: child),
+      const _MiniPlayer(),
       ListenableBuilder(
         listenable: Listenable.merge([navigation, playback, context.settings]),
         builder: (context, _) {
@@ -112,6 +128,56 @@ class _PhoneTabBar extends StatelessWidget {
               item(Icons.settings_rounded, tr('Réglages'), () => showSettingsDialog(context)),
               item(Icons.help_outline_rounded, tr('Aide'), () => showHelpDialog(context, page: helpPageFor(navigation.screen))),
             ]),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Mini-lecteur : une chaîne ou un film joue alors que son lecteur n'est pas à l'écran (autre onglet, autre page).
+/// Un appui rouvre le lecteur ; les boutons mettent en pause ou arrêtent.
+class _MiniPlayer extends StatelessWidget {
+  const _MiniPlayer();
+
+  @override
+  Widget build(BuildContext context) {
+    final navigation = context.navigation;
+    final playback = context.playback;
+    return ListenableBuilder(
+      listenable: Listenable.merge([navigation, playback, context.settings]),
+      builder: (context, _) {
+        final item = playback.current;
+        if (item == null) return const SizedBox.shrink();
+        final landscape = MediaQuery.orientationOf(context) == Orientation.landscape;
+        final live = item.kind == MediaKind.live;
+        final classicLive = live && navigation.screen == Screen.live && context.settings.interfaceFor(MediaKind.live) != InterfaceStyle.cinema;
+        final visible = navigation.showPlayer || classicLive || navigation.theater || landscape || navigation.screen == Screen.multiview;
+        if (visible) return const SizedBox.shrink();
+        return Material(
+          color: KPalette.panel,
+          child: InkWell(
+            onTap: () {
+              navigation.go(screenFor(item.kind));
+              if (!live) navigation.select(item.kind, item);
+              navigation.openPlayer();
+            },
+            child: Container(
+              height: 56,
+              padding: const EdgeInsets.only(left: 16, right: 4),
+              decoration: BoxDecoration(border: Border(top: BorderSide(color: KPalette.separator))),
+              child: Row(children: [
+                Icon(live ? Icons.sensors_rounded : Icons.movie_rounded, color: KPalette.accent, size: 22),
+                const SizedBox(width: 12),
+                Expanded(child: Text(item.displayName, maxLines: 1, overflow: TextOverflow.ellipsis, style: kText(14, weight: FontWeight.w600))),
+                IconButton(
+                  tooltip: playback.isPlaying ? tr('Pause') : tr('Lecture'),
+                  onPressed: playback.togglePause,
+                  icon: Icon(playback.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded),
+                ),
+                IconButton(tooltip: tr('Arrêter'), onPressed: playback.stopByUser, icon: const Icon(Icons.close_rounded)),
+              ]),
+            ),
           ),
         );
       },

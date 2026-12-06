@@ -742,6 +742,7 @@ class ControlsBar extends StatelessWidget {
                 onTap: () => openMultiView(context),
               ),
             const CastBarButton(),
+            if (Device.isTouch) _BarButton(icon: Icons.picture_in_picture_alt_rounded, tooltip: tr('Image dans l\'image'), onTap: Device.enterPip),
             _BarButton(
               icon: navigation.theater ? Icons.close_fullscreen_rounded : Icons.open_in_full_rounded,
               tooltip: '${tr('Mode cinéma')} (Ctrl+Entrée)',

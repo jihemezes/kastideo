@@ -2,6 +2,15 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.10-android43] - 2026-12-06
+
+Jalon 2 de la **version smartphone Android** :
+
+- **Lecture en arrière-plan** (téléphone et tablette) : service Android au premier plan avec **notification** (pause/lecture, arrêter) ; la chaîne ou le film continue quand l'écran s'éteint ou qu'on change d'application. Réglage « Continuer la lecture en arrière-plan » (activé par défaut) ; désactivé, la lecture se met en pause en quittant l'application.
+- **Image dans l'image** : quitter l'application pendant une lecture ouvre une petite fenêtre vidéo flottante ; bouton ⧉ dans la barre du lecteur pour l'ouvrir à la main ; réglage « Image dans l'image ».
+- **Mini-lecteur** (smartphone) au-dessus de la barre d'onglets quand une lecture est en cours et que son lecteur n'est pas à l'écran : appui = rouvrir, boutons pause et arrêt.
+- Suite prévue : finitions du design inspirées de l'appli iPhone, autres écrans étroits (catalogue, fiches, guide).
+
 ## [1.19.10-android42] - 2026-12-06
 
 Premier jalon de la **version smartphone Android** (l'affichage Android TV/tablette ne convenait pas sur un petit écran) :

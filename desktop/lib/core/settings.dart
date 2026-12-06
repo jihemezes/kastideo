@@ -34,6 +34,12 @@ class AppSettings extends ChangeNotifier {
   bool resumePlayback = true;
   bool relayEnabled = true;
 
+  /// Android : continuer la lecture quand on quitte l'application (notification pause / arrêt).
+  bool phoneBackground = true;
+
+  /// Android : image dans l'image quand on quitte l'application pendant une lecture.
+  bool phonePip = true;
+
   /// Joindre les fournisseurs en IPv4 uniquement (erreur 520 en IPv6).
   bool forceIPv4 = false;
   bool autoRefresh = true;
@@ -49,6 +55,8 @@ class AppSettings extends ChangeNotifier {
     resumePlayback = _prefs.getBool('resumePlayback') ?? true;
     relayEnabled = _prefs.getBool('relay.enabled') ?? true;
     forceIPv4 = _prefs.getBool('network.forceIPv4') ?? false;
+    phoneBackground = _prefs.getBool('phone.background') ?? true;
+    phonePip = _prefs.getBool('phone.pip') ?? true;
     Net.forceIPv4 = forceIPv4;
     autoRefresh = _prefs.getBool('autoRefresh') ?? true;
     hideSupport = _prefs.getBool('support.hide') ?? false;
@@ -381,6 +389,18 @@ class AppSettings extends ChangeNotifier {
     forceIPv4 = value;
     Net.forceIPv4 = value;
     _prefs.setBool('network.forceIPv4', value);
+    notifyListeners();
+  }
+
+  void setPhoneBackground(bool value) {
+    phoneBackground = value;
+    _prefs.setBool('phone.background', value);
+    notifyListeners();
+  }
+
+  void setPhonePip(bool value) {
+    phonePip = value;
+    _prefs.setBool('phone.pip', value);
     notifyListeners();
   }
 

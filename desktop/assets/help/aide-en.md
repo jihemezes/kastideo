@@ -1329,6 +1329,7 @@ Kastideo then appears in the TV's app list with its banner.
 ### Using touch (phone, tablet)
 
 - **Smartphone**: a **tab bar at the bottom** (Home, Live, Movies, Series, More); “More” opens Favorites, Recents, TV Guide, MultiView, YouTube, Recordings, Settings and Help. **Settings** open as a full page, each setting under its title. In the player, the **full screen** button turns the screen to landscape without system bars; a second tap goes back to portrait.
+- **Background and picture-in-picture** (Settings > General): the channel or movie keeps playing (sound only) when the screen turns off or you switch apps, with a **notification** to pause or stop. When you leave the app during playback, the video stays in a **small floating window** (the ⧉ button in the player opens it by hand). On a smartphone, a **mini player** above the tab bar lets you return to, pause or stop playback when its player is not on screen.
 - **☰ menu** at the top left: the sections (Live, Movies, Series, Favorites, categories…) open in a drawer.
 - **Long press** on a channel, a movie or an episode: the menu (favorite, record, replay, software decoding…), like a right-click on a computer.
 - **In the player**: one tap shows or hides the bar; **double tap** left = −10 s, right = +30 s, centre = pause; **swipe vertically** on the right = volume, on the left = brightness; **swipe horizontally** = skip forward or back in a movie.

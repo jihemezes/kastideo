@@ -235,6 +235,22 @@ class _GeneralTabState extends State<_GeneralTab> {
             value: settings.relayEnabled,
             onChanged: settings.setRelay,
           ),
+          if (Device.isTouch) ...[
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(tr('Continuer la lecture en arrière-plan'), style: kText(14)),
+              subtitle: Text(tr('La chaîne ou le film continue (son seul) quand l\'écran s\'éteint ou que vous changez d\'application, avec une notification pour mettre en pause ou arrêter.'), style: kText(12, color: KPalette.ink60)),
+              value: settings.phoneBackground,
+              onChanged: settings.setPhoneBackground,
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(tr('Image dans l\'image'), style: kText(14)),
+              subtitle: Text(tr('Quand vous quittez l\'application pendant une lecture, la vidéo reste visible dans une petite fenêtre flottante.'), style: kText(12, color: KPalette.ink60)),
+              value: settings.phonePip,
+              onChanged: settings.setPhonePip,
+            ),
+          ],
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(tr('Forcer IPv4 pour joindre les fournisseurs'), style: kText(14)),

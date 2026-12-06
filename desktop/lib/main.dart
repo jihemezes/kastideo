@@ -30,6 +30,7 @@ import 'core/settings.dart';
 import 'core/themes.dart';
 import 'l10n.dart';
 import 'core/playback.dart';
+import 'core/phone_media.dart';
 import 'theme.dart';
 import 'ui/help_dialog.dart';
 import 'ui/home_screen.dart';
@@ -218,6 +219,7 @@ Future<void> main(List<String> args) async {
   final navigation = NavigationModel()
     ..settings = settings
     ..categoryNames = library.categories;
+  PhoneMedia(playback, settings).start();
   // Fin d'un replay : retour au direct de la chaîne.
   playback.onReplayEnded = (item) {
     final channel = library.replayChannels[item.id];

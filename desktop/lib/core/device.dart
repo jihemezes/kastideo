@@ -53,8 +53,47 @@ class Device {
   /// Dossier des bibliothèques natives de l'application.
   static String? nativeDir;
 
+  /// Image dans l'image active (Android) : l'interface se réduit alors à la vidéo.
+  static final ValueNotifier<bool> inPip = ValueNotifier(false);
+
+  /// Action de la notification de lecture : « toggle » (pause / lecture) ou « stop ».
+  static void Function(String action)? onPlaybackAction;
+
+  /// Démarre, met à jour ou arrête le service de lecture en arrière-plan.
+  static Future<void> playbackService({required bool start, String title = '', bool playing = true}) async {
+    if (!isAndroid) return;
+    try {
+      await _channel.invokeMethod(start ? 'playbackStart' : 'playbackStop', {'title': title, 'playing': playing});
+    } catch (e) {
+      debugPrint('Service de lecture : $e');
+    }
+  }
+
+  /// Arme (ou non) l'entrée automatique en image dans l'image quand on quitte l'application.
+  static Future<void> armPip(bool armed) async {
+    if (!isAndroid) return;
+    try {
+      await _channel.invokeMethod('pipArm', {'armed': armed});
+    } catch (_) {}
+  }
+
+  /// Entre en image dans l'image tout de suite (bouton du lecteur).
+  static Future<bool> enterPip() async {
+    if (!isAndroid) return false;
+    try {
+      return (await _channel.invokeMethod<bool>('pipEnter')) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   static Future<void> init() async {
     if (!isAndroid) return;
+    _channel.setMethodCallHandler((call) async {
+      if (call.method == 'playbackAction') onPlaybackAction?.call(call.arguments as String);
+      if (call.method == 'pipChanged') inPip.value = call.arguments as bool;
+      return null;
+    });
     try {
       isTv = (await _channel.invokeMethod<bool>('isTv')) ?? false;
       abiName = (await _channel.invokeMethod<String>('abi')) ?? '';
