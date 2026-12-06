@@ -1,3 +1,4 @@
+import 'widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,7 +32,7 @@ class UpdateBanner extends StatelessWidget {
         final release = updates.latest!;
         return Container(
           constraints: const BoxConstraints(maxWidth: 440),
-          padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+          padding: const EdgeInsets.fromLTRB(14, 8, 4, 8),
           decoration: BoxDecoration(
             color: KPalette.menuDark,
             borderRadius: BorderRadius.circular(12),
@@ -43,7 +44,7 @@ class UpdateBanner extends StatelessWidget {
             const SizedBox(width: 10),
             Flexible(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                Text('${tr('Kastideo')} ${release.version} ${tr('est disponible')}', style: kTextD(13, weight: FontWeight.w600)),
+                Text('${tr('Kastideo')} ${release.version} ${tr('est disponible')}', style: kTextD(13, weight: FontWeight.w600), maxLines: 2, overflow: TextOverflow.ellipsis),
                 Text('${tr('Version installée')} : $kVersion', style: kTextD(11, color: Colors.white60)),
               ]),
             ),
@@ -132,7 +133,7 @@ class _UpdateDialogState extends State<_UpdateDialog> {
             Expanded(child: Text('Kastideo ${release.version}', style: kRounded(22, FontWeight.w800))),
           ]),
           content: SizedBox(
-            width: 600,
+            width: dialogWidth(600),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('${tr('Version installée')} : $kVersion', style: kText(13, color: KPalette.secondaryText)),
               const SizedBox(height: 12),
@@ -297,7 +298,7 @@ Future<void> showWhatsNew(BuildContext context, {String? since}) async {
         Text(tr('Nouveautés'), style: kRounded(22, FontWeight.w800)),
       ]),
       content: SizedBox(
-        width: 640,
+        width: dialogWidth(640),
         height: 440,
         child: SingleChildScrollView(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

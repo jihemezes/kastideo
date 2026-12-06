@@ -448,7 +448,7 @@ class _RootViewState extends State<RootView> {
       builder: (c) => AlertDialog(
         title: Text(tr('Ajouter cette playlist ?')),
         content: SizedBox(
-          width: 460,
+          width: dialogWidth(460),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             SelectableText(path, style: kText(12, color: KPalette.secondaryText)),
             const SizedBox(height: 12),
@@ -589,7 +589,12 @@ class _RootViewState extends State<RootView> {
             const Positioned(top: 14, left: 0, right: 0, child: Center(child: Material(type: MaterialType.transparency, child: CatalogLoadingBanner()))),
             const Positioned(top: 60, left: 0, right: 0, child: Center(child: Material(type: MaterialType.transparency, child: RecordingDurationBanner()))),
             // Mise à jour disponible : en bas à droite, pour ne pas cacher les boutons du haut.
-            const Positioned(bottom: 14, right: 14, child: Material(type: MaterialType.transparency, child: UpdateBanner())),
+            Positioned(
+              bottom: Device.isPhone ? 96 : 14,
+              left: Device.isPhone ? 12 : null,
+              right: Device.isPhone ? 12 : 14,
+              child: const Material(type: MaterialType.transparency, child: Align(alignment: Alignment.centerRight, child: UpdateBanner())),
+            ),
             const TvUpdatePrompt(),
           ],
         ),

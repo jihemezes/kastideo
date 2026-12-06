@@ -112,6 +112,13 @@ class _HomeScreenState extends State<HomeScreen> {
                             ],
                           ] else
                             _searchResults(context),
+                          if (MediaQuery.sizeOf(context).width < 600) ...[
+                            const SizedBox(height: 20),
+                            Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                              const SupportButton(onDark: true),
+                              Text('Kastideo $kVersion · Android', style: kTextD(11, color: Colors.white.withValues(alpha: 0.35))),
+                            ]),
+                          ],
                         ],
                       ),
                     ),
@@ -120,6 +127,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
+          if (MediaQuery.sizeOf(context).width >= 600)
           Positioned(
             right: 10,
             bottom: 10,

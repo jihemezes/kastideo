@@ -1,3 +1,4 @@
+import 'widgets.dart';
 import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../l10n.dart';
@@ -75,7 +76,7 @@ class _SourcePickerDialog extends StatelessWidget {
         return AlertDialog(
           title: Text(tr('Source affichée')),
           content: SizedBox(
-            width: 440,
+            width: dialogWidth(440),
             child: SingleChildScrollView(
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 tile(

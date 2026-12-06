@@ -811,7 +811,7 @@ Future<bool> showRemovalDialog(
               : '${tr('Retirer de la liste')} : ${list.length}',
         ),
         content: SizedBox(
-          width: 420,
+          width: dialogWidth(420),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -892,7 +892,7 @@ Future<bool> showRemovalDialog(
       builder: (c) => AlertDialog(
         title: Text('${warnings.length} ${tr('avertissements')}'),
         content: SizedBox(
-          width: 460,
+          width: dialogWidth(460),
           height: 200,
           child: ListView(
             children: [

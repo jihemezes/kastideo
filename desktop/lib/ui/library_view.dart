@@ -190,7 +190,7 @@ Future<void> showSourceError(BuildContext context, Source source) {
     builder: (c) => AlertDialog(
       title: Text('${tr('Diagnostic')} — ${source.name}'),
       content: SizedBox(
-        width: 560,
+        width: dialogWidth(560),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(error?.$1 ?? tr('Aucune erreur.'), style: kText(14, weight: FontWeight.w600)),
           if (error?.$2 != null) ...[

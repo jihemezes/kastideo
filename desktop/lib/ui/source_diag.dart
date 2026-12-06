@@ -1,3 +1,4 @@
+import 'widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../app_state.dart';
@@ -77,7 +78,7 @@ class _SourceDiagDialogState extends State<_SourceDiagDialog> {
   Widget build(BuildContext context) => AlertDialog(
         title: Text(tr('Diagnostic de la source')),
         content: SizedBox(
-          width: 520,
+          width: dialogWidth(520),
           child: _loading
               ? const SizedBox(height: 80, child: Center(child: CircularProgressIndicator()))
               : SingleChildScrollView(child: SelectableText(_report, style: kText(13))),

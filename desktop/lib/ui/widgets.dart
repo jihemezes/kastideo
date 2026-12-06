@@ -441,7 +441,7 @@ class _PickerDialogState<T> extends State<_PickerDialog<T>> {
     return AlertDialog(
       title: widget.title == null ? null : Text(widget.title!),
       content: SizedBox(
-        width: 420,
+        width: dialogWidth(420),
         height: (size.height * 0.6).clamp(240.0, 560.0),
         child: Column(children: [
           if (widget.options.length > 8)
@@ -470,4 +470,12 @@ class _PickerDialogState<T> extends State<_PickerDialog<T>> {
       actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Annuler')))],
     );
   }
+}
+
+
+/// Largeur d'une boîte de dialogue : [w] sur ordinateur, réduite à l'écran sur téléphone (marges de 40 points).
+double dialogWidth(double w) {
+  final view = WidgetsBinding.instance.platformDispatcher.views.first;
+  final screen = view.physicalSize.width / view.devicePixelRatio;
+  return w < screen - 80 ? w : screen - 80;
 }

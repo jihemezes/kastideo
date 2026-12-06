@@ -1301,6 +1301,7 @@ Kastideo también está disponible para **teléfonos y tabletas Android** y para
 En la página de versiones de GitHub, busque los archivos `Kastideo-…-android-….apk`:
 
 - **arm64-v8a**: casi todos los teléfonos, tabletas y cajas de TV recientes (la elección correcta en caso de duda);
+- **Botón de pantalla completa**: toque el vídeo para mostrar la barra; el botón **naranja** abajo a la derecha pasa a horizontal a pantalla completa, y un segundo toque vuelve a vertical.
 - **armeabi-v7a**: dispositivos antiguos y algunas cajas de TV de 32 bits;
 - **x86_64**: emuladores y algunas tabletas Intel;
 - **universal**: todos los procesadores, pero más grande.

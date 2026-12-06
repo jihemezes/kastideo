@@ -359,7 +359,7 @@ class Sidebar extends StatelessWidget {
           builder: (c) => AlertDialog(
             title: Text(tr('Renommer la catégorie')),
             content: SizedBox(
-              width: 400,
+              width: dialogWidth(400),
               child: TextField(
                 controller: controller,
                 autofocus: true,
@@ -906,7 +906,7 @@ Future<void> showReplayPicker(BuildContext context, MediaItem channel) async {
       ),
       children: [
         SizedBox(
-          width: 460,
+          width: dialogWidth(460),
           height: 360,
           child: ListView(
             children: [

@@ -31,7 +31,7 @@ Future<void> openMultiView(BuildContext context, {MediaItem? add}) async {
       builder: (c) => AlertDialog(
         title: Text(tr('MultiVue')),
         content: SizedBox(
-          width: 460,
+          width: dialogWidth(460),
           child: Text(tr('La MultiVue affiche jusqu\'à 4 chaînes à la fois, de sources différentes si vous voulez ; chaque source garde son nombre de connexions. '
               'Elle est désactivée tant qu\'aucune source n\'autorise deux flux : ajoutez une autre source de direct (liste publique, second abonnement) '
               'ou indiquez le nombre de connexions de votre abonnement (Réglages > Général > Lecture).')),
@@ -202,7 +202,7 @@ class _MultiViewScreenState extends State<MultiViewScreen> {
       builder: (c) => AlertDialog(
         title: Text(tr('Mémoriser ce groupe')),
         content: SizedBox(
-          width: 400,
+          width: dialogWidth(400),
           child: TextField(
             controller: controller,
             autofocus: true,
@@ -787,7 +787,7 @@ class _ChannelPickerState extends State<_ChannelPicker> {
       backgroundColor: KPalette.panelDark,
       title: Text(tr('Choisir une chaîne'), style: kRoundedD(20, FontWeight.w800)),
       content: SizedBox(
-        width: 780,
+        width: dialogWidth(780),
         height: 500,
         child: Row(children: [
           SizedBox(

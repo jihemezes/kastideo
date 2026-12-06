@@ -159,7 +159,7 @@ Future<String?> showMoveDialog(BuildContext context, MediaKind kind, String curr
         return AlertDialog(
           title: Text(tr('Déplacer vers…')),
           content: SizedBox(
-            width: 420,
+            width: dialogWidth(420),
             height: (MediaQuery.sizeOf(dialog).height * 0.6).clamp(240.0, 560.0),
             child: Column(children: [
               TextField(

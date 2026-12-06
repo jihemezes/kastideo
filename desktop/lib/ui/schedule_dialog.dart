@@ -108,7 +108,7 @@ class _ScheduleDialogState extends State<_ScheduleDialog> {
         Expanded(child: Text(tr('Programmer un enregistrement'), style: kRounded(20, FontWeight.w800))),
       ]),
       content: SizedBox(
-        width: 620,
+        width: dialogWidth(620),
         height: 500,
         child: channel == null ? _channelPicker() : _form(channel),
       ),

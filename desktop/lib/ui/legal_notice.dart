@@ -1,3 +1,4 @@
+import 'widgets.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -233,7 +234,7 @@ class LegalNotice {
             ],
           ),
           content: SizedBox(
-            width: 540,
+            width: dialogWidth(540),
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

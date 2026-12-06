@@ -87,7 +87,7 @@ class _ChannelEditDialogState extends State<_ChannelEditDialog> {
         ),
       ]),
       content: SizedBox(
-        width: 520,
+        width: dialogWidth(520),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           TextField(controller: _name, decoration: _field(tr('Nom'), original.name), onChanged: (_) => setState(() {})),
           const SizedBox(height: 12),

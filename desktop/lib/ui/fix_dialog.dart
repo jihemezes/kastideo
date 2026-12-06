@@ -137,7 +137,7 @@ class _FixDialogState extends State<_FixDialog> {
     return AlertDialog(
       title: Text(tr('Corriger la fiche'), style: kRounded(20, FontWeight.w800)),
       content: SizedBox(
-        width: 640,
+        width: dialogWidth(640),
         height: 560,
         child: ListView(children: [
           Text(widget.item.stream?.split(RegExp(r'[\\/]')).last ?? widget.item.name,

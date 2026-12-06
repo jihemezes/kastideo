@@ -2,6 +2,21 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.10-android46] - 2026-12-06
+
+Correctifs smartphone (captures de l'utilisateur) :
+
+- **Bandeau « Nouvelle version »** : posé au-dessus de la barre d'onglets, à la largeur de l'écran, texte sur deux lignes au besoin (il était coupé à gauche).
+- **Petite vidéo (portrait)** : barre du direct différé compacte (curseur, heure, vitesse, bouton « retour au direct » en icône) au lieu de « Rattraper » et « Retour au direct » qui débordaient ; barre de contrôles réduite (lecture, chaîne précédente/suivante, enregistrer, son, options, Cast, plein écran). Arrêt, image dans l'image et MultiVue restent dans la barre en paysage et le mini-lecteur.
+- **Accueil** : « Offrir un café » et le numéro de version ne recouvrent plus « Favoris / Récents » ; ils sont en bas de la page.
+
+## [1.19.10-android45] - 2026-12-06
+
+Correctifs de la **version smartphone Android** :
+
+- **Fenêtre de mise à jour** (et les autres boîtes de dialogue : Nouveautés, légendes, sources, planification, enregistrements…) : largeur limitée à l'écran, plus de contenu coupé sur téléphone.
+- **Barre de contrôles du lecteur** adaptée au smartphone : gros boutons sur deux lignes (lecture/pause, chaîne ou épisode suivant, ±10/30 s, enregistrer, arrêt ; son, options, Cast, image dans l'image, MultiVue) et un **bouton plein écran orange bien visible** ; auparavant la barre de bureau débordait et le bouton était hors de l'écran.
+
 ## [1.19.10-android44] - 2026-12-06
 
 Jalon 3 de la **version smartphone Android** : finitions des écrans étroits.

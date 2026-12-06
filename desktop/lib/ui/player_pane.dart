@@ -1,4 +1,6 @@
+import 'widgets.dart';
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -652,7 +654,7 @@ class ControlsBar extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 860),
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 24),
+        margin: EdgeInsets.symmetric(horizontal: MediaQuery.sizeOf(context).width < 600 ? 8 : 24),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           color: const Color(0xCC2A2A2E),
@@ -668,6 +670,9 @@ class ControlsBar extends StatelessWidget {
               const TimeshiftBar(),
               const SizedBox(height: 4),
             ],
+            if (MediaQuery.sizeOf(context).width < 600)
+              _phoneButtons(context)
+            else
             Row(mainAxisSize: MainAxisSize.min, children: [
             _BarButton(
               icon: playback.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
@@ -754,6 +759,67 @@ class ControlsBar extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+extension on ControlsBar {
+  /// Smartphone : boutons plus grands sur deux lignes au besoin ; le plein écran est mis en avant.
+  Widget _phoneButtons(BuildContext context) {
+    final playback = context.playback;
+    final size0 = MediaQuery.sizeOf(context);
+    final compact = size0.height > size0.width; // portrait : petite vidéo en haut de l'écran, barre réduite
+    Widget b(IconData icon, String tip, VoidCallback onTap, {Color color = Colors.white, double size = 28}) => Tooltip(
+          message: tip,
+          child: InkResponse(
+            onTap: onTap,
+            radius: 24,
+            child: Padding(padding: EdgeInsets.all(compact ? 6 : 8), child: Icon(icon, size: compact ? math.min(size, 26) : size, color: color)),
+          ),
+        );
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        b(playback.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded, tr('Lecture / pause (Espace)'), playback.togglePause, size: 34),
+        if (playback.isLive) ...[
+          b(Icons.skip_previous_rounded, tr('Chaîne précédente'), () => zapChannel(context, -1)),
+          b(Icons.skip_next_rounded, tr('Chaîne suivante'), () => zapChannel(context, 1)),
+        ],
+        if (playback.current?.kind == MediaKind.episode) ...[
+          b(Icons.skip_next_rounded, tr('Épisode suivant'), () => _playNextEpisode(context)),
+          b(Icons.list_rounded, tr('Épisodes…'), () => _showEpisodes(context)),
+        ],
+        if (playback.isSeekable) ...[
+          b(Icons.replay_10_rounded, tr('Reculer de 10 s (←)'), () => playback.jump(-10)),
+          b(Icons.forward_30_rounded, tr('Avancer de 30 s (→)'), () => playback.jump(30)),
+        ],
+        if (playback.isLive && playback.current != null)
+          b(
+            context.recordings.isRecording(playback.current!) ? Icons.stop_circle_rounded : Icons.fiber_manual_record_rounded,
+            tr('Enregistrer (R)'),
+            () => toggleRecording(context),
+            color: Colors.redAccent,
+          ),
+        if (!compact) b(Icons.stop_rounded, tr('Arrêter la lecture (Ctrl+.)'), () => stopPlayback(context)),
+      ]),
+      Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        if (playback.isSeekable && !compact)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Text('${formatClock(playback.position)} / ${formatClock(playback.duration)}',
+                style: kTextD(12, color: Colors.white.withValues(alpha: 0.85)).copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+          )
+        else if (playback.isLive && !compact)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Text(tr('EN DIRECT'), style: kTextD(12, weight: FontWeight.w700, color: Colors.redAccent)),
+          ),
+        b(playback.muted || playback.volume == 0 ? Icons.volume_off_rounded : Icons.volume_up_rounded, tr('Couper / rétablir le son'), playback.toggleMute),
+        const _PlayerOptionsMenu(),
+        const CastBarButton(),
+        if (!compact) b(Icons.picture_in_picture_alt_rounded, tr('Image dans l\'image'), Device.enterPip),
+        if (playback.isLive && !compact) b(Icons.grid_view_rounded, tr('Ouvrir la MultiVue avec cette chaîne'), () => openMultiView(context)),
+        b(Icons.fullscreen_rounded, tr('Plein écran'), onFullScreen, color: KPalette.orange, size: 34),
+      ]),
+    ]);
   }
 }
 
@@ -1072,11 +1138,12 @@ class _TimeshiftBarState extends State<TimeshiftBar> {
     final playback = context.playback;
     final depth = playback.peakDelay < 1 ? 1.0 : playback.peakDelay;
     final delay = (_drag ?? playback.liveDelay).clamp(0.0, depth);
+    final phone = MediaQuery.sizeOf(context).width < 600;
     final shownDelay = Duration(seconds: delay.round());
     return SizedBox(
-      width: 780,
+      width: dialogWidth(780),
       child: Row(children: [
-        Text('−${formatClock(Duration(seconds: depth.round()))}', style: kTextD(11, color: Colors.white54)),
+        if (!phone) Text('−${formatClock(Duration(seconds: depth.round()))}', style: kTextD(11, color: Colors.white54)),
         Expanded(
           child: SliderTheme(
             data: SliderTheme.of(context).copyWith(
@@ -1104,13 +1171,13 @@ class _TimeshiftBarState extends State<TimeshiftBar> {
           ),
         ),
         SizedBox(
-          width: 64,
+          width: phone ? 52 : 64,
           child: Text(delay < 4.5 ? tr('Direct') : '−${formatClock(shownDelay)}',
               textAlign: TextAlign.right,
               style: kTextD(12, weight: FontWeight.w600, color: delay < 4.5 ? Colors.white : KPalette.orange)
                   .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
         ),
-        const SizedBox(width: 8),
+        SizedBox(width: phone ? 4 : 8),
         PopupMenuButton<double>(
           tooltip: tr('Vitesse de lecture'),
           color: const Color(0xF02C2C2E),
@@ -1126,8 +1193,15 @@ class _TimeshiftBarState extends State<TimeshiftBar> {
             child: Text('×${playback.rate.toString().replaceAll('.0', '').replaceAll('.', ',')}', style: kTextD(12, weight: FontWeight.w600)),
           ),
         ),
-        const SizedBox(width: 6),
-        if (delay >= 4.5) ...[
+        if (delay >= 4.5 && phone)
+          IconButton(
+            tooltip: tr('Retour au direct'),
+            visualDensity: VisualDensity.compact,
+            onPressed: playback.returnToLive,
+            icon: const Icon(Icons.skip_next_rounded, color: Colors.redAccent),
+          )
+        else if (delay >= 4.5) ...[
+          const SizedBox(width: 6),
           TextButton(
             onPressed: () => playback.catchUp(),
             style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
@@ -1169,7 +1243,7 @@ Future<void> _showEpisodes(BuildContext context) async {
     builder: (c) => AlertDialog(
       title: Text(tr('Épisodes')),
       content: SizedBox(
-        width: 460,
+        width: dialogWidth(460),
         height: 460,
         child: seasons.isEmpty
             ? Text(tr('Aucun épisode.'))
