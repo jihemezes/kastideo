@@ -101,7 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           const SizedBox(height: 26),
                           if (_query.text.searchKey.isEmpty) ...[
                             if (playback.current != null) ...[_nowPlaying(context), const SizedBox(height: 26)],
-                            if (library.sources.isEmpty) ...[_welcome(context), const SizedBox(height: 26)],
+                            if (library.sourcesKnown && library.sources.isEmpty) ...[_welcome(context), const SizedBox(height: 26)],
                             _bigTiles(context, tileHeight),
                             const SizedBox(height: 26),
                             _quickButtons(context),

@@ -1329,6 +1329,7 @@ Kastideo apparaît ensuite dans la liste des applications de la TV, avec sa bann
 
 ### Utilisation au doigt (téléphone, tablette)
 
+- **Smartphone** : une **barre d'onglets en bas** (Accueil, Direct, Films, Séries, Plus) ; « Plus » ouvre Favoris, Récents, Guide TV, MultiVue, YouTube, Enregistrements, Réglages et Aide. Les **Réglages** s'ouvrent en pleine page, avec chaque réglage sous son titre. Dans le lecteur, le bouton **plein écran** passe l'écran en paysage sans barres du système ; un second appui revient au portrait.
 - **Menu ☰** en haut à gauche : les sections (Direct, Films, Séries, Favoris, catégories…) s'ouvrent dans un tiroir.
 - **Appui long** sur une chaîne, un film ou un épisode : le menu (favori, enregistrer, replay, décodage logiciel…), comme le clic droit sur ordinateur.
 - **Dans le lecteur** : un appui affiche ou masque la barre ; **double appui** à gauche = −10 s, à droite = +30 s, au centre = pause ; **glisser verticalement** à droite = volume, à gauche = luminosité ; **glisser horizontalement** = avancer ou reculer dans un film.

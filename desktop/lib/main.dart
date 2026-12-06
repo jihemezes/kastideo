@@ -48,6 +48,7 @@ import 'ui/tv_shell.dart';
 import 'ui/tv_view.dart';
 import 'ui/widgets.dart';
 import 'ui/notices.dart';
+import 'ui/phone_shell.dart';
 import 'ui/legal_notice.dart';
 import 'ui/tv_update.dart';
 import 'ui/update_view.dart';
@@ -567,7 +568,7 @@ class _RootViewState extends State<RootView> {
         child: Stack(
           children: [
             Positioned.fill(
-              child: ListenableBuilder(
+              child: PhoneScaffold(child: ListenableBuilder(
                 listenable: Listenable.merge([navigation, context.settings]),
                 builder: (context, _) => switch (navigation.screen) {
                   Screen.home => Device.isTv ? const TvHome() : const HomeScreen(),
@@ -580,7 +581,7 @@ class _RootViewState extends State<RootView> {
                   Screen.library => Device.isTv ? const TvCatalog(kind: MediaKind.movie, library: true) : const LibraryScreen(),
                   Screen.youtube => const YouTubeScreen(),
                 },
-              ),
+              )),
             ),
             const Positioned(top: 14, right: 14, child: NoticeOverlay()),
             const Positioned(top: 14, left: 0, right: 0, child: Center(child: Material(type: MaterialType.transparency, child: CatalogLoadingBanner()))),

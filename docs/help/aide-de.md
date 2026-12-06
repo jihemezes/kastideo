@@ -1328,6 +1328,7 @@ Kastideo erscheint dann mit seinem Banner in der App-Liste des Fernsehers.
 
 ### Bedienung per Touch (Smartphone, Tablet)
 
+- **Smartphone**: eine **Tab-Leiste unten** (Start, Live, Filme, Serien, Mehr); „Mehr“ öffnet Favoriten, Zuletzt, TV-Programm, MultiView, YouTube, Aufnahmen, Einstellungen und Hilfe. Die **Einstellungen** öffnen sich als Vollseite, jede Einstellung unter ihrer Überschrift. Im Player stellt die **Vollbild**-Taste den Bildschirm ohne Systemleisten ins Querformat; ein zweiter Tipp führt zurück ins Hochformat.
 - **Menü ☰** oben links: Die Bereiche (Live, Filme, Serien, Favoriten, Kategorien …) öffnen sich in einer Seitenleiste.
 - **Langes Drücken** auf einen Sender, einen Film oder eine Folge: das Menü (Favorit, aufnehmen, Replay, Software-Dekodierung …), wie ein Rechtsklick am Computer.
 - **Im Player**: Ein Tippen zeigt oder verbirgt die Leiste; **Doppeltippen** links = −10 s, rechts = +30 s, Mitte = Pause; **vertikal wischen** rechts = Lautstärke, links = Helligkeit; **horizontal wischen** = in einem Film vor- oder zurückspringen.

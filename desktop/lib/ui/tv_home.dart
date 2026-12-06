@@ -158,7 +158,7 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
         final watch = context.watch;
         _rail = [for (final i in library.recents) if (i.kind != MediaKind.live && watch.inResume(i.id)) i].take(12).toList();
         _tiles = library.hasLibrary ? 4 : 3;
-        if (!_placed) {
+        if (!_placed && library.sourcesKnown) {
           _placed = true;
           // Sans source : le curseur commence sur Réglages, pour ajouter la première.
           if (library.sources.isEmpty) {
@@ -199,7 +199,7 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
                   Text('v$kVersion · Android TV', style: kTextD(17, color: Colors.white54)),
                 ]),
                 const SizedBox(height: 14),
-                if (library.sources.isEmpty)
+                if (library.sourcesKnown && library.sources.isEmpty)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Text(tr('Aucune source. Choisissez Réglages, puis « Ajouter une source avec mon téléphone ».'), textAlign: TextAlign.center, style: kTextD(20, color: Colors.white)),

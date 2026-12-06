@@ -1328,6 +1328,7 @@ Kastideo aparece entonces en la lista de aplicaciones del televisor con su banne
 
 ### Uso táctil (teléfono, tableta)
 
+- **Smartphone**: una **barra de pestañas abajo** (Inicio, Directo, Películas, Series, Más); «Más» abre Favoritos, Recientes, Guía TV, MultiVista, YouTube, Grabaciones, Ajustes y Ayuda. Los **Ajustes** se abren a página completa, cada ajuste bajo su título. En el reproductor, el botón de **pantalla completa** pone la pantalla en horizontal sin barras del sistema; una segunda pulsación vuelve a vertical.
 - **Menú ☰** arriba a la izquierda: las secciones (Directo, Películas, Series, Favoritos, categorías…) se abren en un panel lateral.
 - **Pulsación larga** en un canal, una película o un episodio: el menú (favorito, grabar, replay, decodificación por software…), como un clic derecho en un ordenador.
 - **En el reproductor**: un toque muestra u oculta la barra; **doble toque** a la izquierda = −10 s, a la derecha = +30 s, en el centro = pausa; **deslizar verticalmente** a la derecha = volumen, a la izquierda = brillo; **deslizar horizontalmente** = avanzar o retroceder en una película.

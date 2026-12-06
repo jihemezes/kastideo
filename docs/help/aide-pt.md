@@ -1328,6 +1328,7 @@ O Kastideo então aparece na lista de aplicativos da TV com o seu banner.
 
 ### Uso por toque (celular, tablet)
 
+- **Smartphone**: uma **barra de abas na parte de baixo** (Início, Ao vivo, Filmes, Séries, Mais); «Mais» abre Favoritos, Recentes, Guia de TV, MultiVista, YouTube, Gravações, Ajustes e Ajuda. Os **Ajustes** abrem em página inteira, cada ajuste sob o seu título. No player, o botão de **tela cheia** coloca a tela na horizontal sem barras do sistema; um segundo toque volta ao retrato.
 - **Menu ☰** no canto superior esquerdo: as seções (Ao vivo, Filmes, Séries, Favoritos, categorias…) abrem em um painel lateral.
 - **Pressão longa** em um canal, um filme ou um episódio: o menu (favorito, gravar, replay, decodificação por software…), como um clique com o botão direito em um computador.
 - **No player**: um toque mostra ou oculta a barra; **toque duplo** à esquerda = −10 s, à direita = +30 s, no centro = pausa; **deslizar na vertical** à direita = volume, à esquerda = brilho; **deslizar na horizontal** = avançar ou voltar em um filme.

@@ -199,7 +199,7 @@ class TvRailsState extends State<TvRails> {
   Widget build(BuildContext context) {
     final rails = _rails();
     if (rails.isEmpty) {
-      return Center(child: Text(context.library.sources.isEmpty ? tr('Aucune source : ajoutez-en une dans Réglages.') : tr('Rien à afficher.'), style: kTextD(22, color: Colors.white70)));
+      return Center(child: Text(context.library.sourcesKnown && context.library.sources.isEmpty ? tr('Aucune source : ajoutez-en une dans Réglages.') : tr('Rien à afficher.'), style: kTextD(22, color: Colors.white70)));
     }
     _row = _row.clamp(0, rails.length - 1);
     _col = _col.clamp(0, rails[_row].length - 1);

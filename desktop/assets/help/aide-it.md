@@ -1328,6 +1328,7 @@ Kastideo compare poi nell'elenco delle app del televisore con il suo banner.
 
 ### Uso touch (telefono, tablet)
 
+- **Smartphone**: una **barra di schede in basso** (Home, Diretta, Film, Serie, Altro); «Altro» apre Preferiti, Recenti, Guida TV, MultiVista, YouTube, Registrazioni, Impostazioni e Aiuto. Le **Impostazioni** si aprono a pagina intera, ogni impostazione sotto il suo titolo. Nel lettore, il pulsante **schermo intero** porta lo schermo in orizzontale senza barre di sistema; un secondo tocco torna in verticale.
 - **Menu ☰** in alto a sinistra: le sezioni (Diretta, Film, Serie, Preferiti, categorie…) si aprono in un pannello laterale.
 - **Pressione prolungata** su un canale, un film o un episodio: il menu (preferito, registra, replay, decodifica software…), come un clic destro su un computer.
 - **Nel player**: un tocco mostra o nasconde la barra; **doppio tocco** a sinistra = −10 s, a destra = +30 s, al centro = pausa; **scorrimento verticale** a destra = volume, a sinistra = luminosità; **scorrimento orizzontale** = avanzare o tornare indietro in un film.

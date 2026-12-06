@@ -2,6 +2,16 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.10-android42] - 2026-12-06
+
+Premier jalon de la **version smartphone Android** (l'affichage Android TV/tablette ne convenait pas sur un petit écran) :
+
+- **Barre d'onglets en bas** sur smartphone (écran de moins de 600 points) : Accueil, Direct, Films, Séries, Plus (Favoris, Récents, Guide TV, MultiVue, YouTube, Enregistrements, Mes vidéos, Réglages, Aide). Masquée en plein écran du lecteur.
+- **Réglages en pleine page** sur écran étroit ; les lignes « libellé + contrôle » s'empilent (fini le texte écrit lettre par lettre), sélecteurs réduits à la largeur de l'écran, catégories (recherche, tout sélectionner) adaptées.
+- **Plein écran du lecteur** sur téléphone : le bouton passe l'écran en paysage sans barres du système ; second appui = portrait ; le retour du lecteur rétablit tout.
+- **« Aucune source / Ajouter une source » au démarrage** : n'apparaît plus tant que la liste des sources n'est pas lue (toutes versions Flutter ; sur Android TV, le curseur n'est plus placé trop tôt sur Réglages).
+- Suite prévue : mini-lecteur et lecture en arrière-plan, image dans l'image, finitions du design inspirées de l'appli iPhone.
+
 ## [1.19.9-desktop9 / android41] - 2026-12-05
 
 - Réglage **Forcer IPv4 pour joindre les fournisseurs** (Réglages > Lecture, et menu Réglages d'Android TV) : listes, relais, téléchargements, enregistrements et guide se connectent uniquement en IPv4 (erreur 520 en IPv6, réseau mobile). La lecture directe d'un film sans relais n'est pas concernée.

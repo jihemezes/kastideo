@@ -758,7 +758,7 @@ class _TvCatalogState extends State<TvCatalog> with TvKeys<TvCatalog> {
           const SizedBox(height: 10),
           Expanded(
             child: items.isEmpty
-                ? Center(child: Text(context.library.sources.isEmpty ? tr('Aucune source : ajoutez-en une dans Réglages.') : tr('Rien à afficher.'), style: kTextD(22, color: Colors.white70)))
+                ? Center(child: Text(context.library.sourcesKnown && context.library.sources.isEmpty ? tr('Aucune source : ajoutez-en une dans Réglages.') : tr('Rien à afficher.'), style: kTextD(22, color: Colors.white70)))
                 : LayoutBuilder(builder: (context, box) {
                     const spacing = 22.0;
                     _columns = 6;

@@ -19,6 +19,28 @@ class Device {
   /// Écran tactile (téléphone, tablette). Faux sur ordinateur et sur téléviseur.
   static bool get isTouch => isAndroid && !isTv;
 
+  /// Smartphone Android : écran tactile dont le petit côté fait moins de 600 points (les tablettes gardent la mise en
+  /// page tablette). Mesuré une fois au démarrage par [detectPhone].
+  static bool isPhone = false;
+
+  static void detectPhone(double shortestSide) => isPhone = isTouch && shortestSide < 600;
+
+  /// Plein écran du lecteur sur téléphone : écran en paysage et barres du système masquées (ou retour au portrait).
+  static Future<void> setPhoneFullscreen(bool full) async {
+    if (!isTouch) return;
+    try {
+      if (full) {
+        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+        await SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight]);
+      } else {
+        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+        await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+        // Puis on rend la rotation automatique.
+        Future.delayed(const Duration(milliseconds: 900), () => SystemChrome.setPreferredOrientations(const []));
+      }
+    } catch (_) {}
+  }
+
   /// Largeur (en points) en dessous de laquelle la mise en page passe en « compacte » (téléphone).
   static const compactWidth = 720.0;
 

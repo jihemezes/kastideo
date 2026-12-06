@@ -33,6 +33,9 @@ typedef LocalFiche = ({String? logo, String? info, int? year, List<String> genre
 /// Bibliothèque : sources, contenus (mis en cache sur disque), favoris, récents et catégories personnalisées.
 class LibraryStore extends ChangeNotifier {
   final List<Source> sources = [];
+
+  /// Vrai dès que la liste des sources enregistrées est lue : avant, « Aucune source » ne doit pas s'afficher.
+  bool sourcesKnown = false;
   final Map<String, List<MediaItem>> _contentBySource = {};
   final Map<MediaKind, List<MediaItem>> _byKind = {};
   final Map<MediaKind, List<String>> _categories = {};
@@ -194,6 +197,8 @@ class LibraryStore extends ChangeNotifier {
         sources.add(Source.fromJson(Map<String, dynamic>.from(e as Map)));
       }
     }
+    sourcesKnown = true;
+    notifyListeners();
     for (final s in sources) {
       registerSmb(s);
     }

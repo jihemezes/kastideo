@@ -70,12 +70,14 @@ class _SettingsDialogState extends State<_SettingsDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final narrow = _narrow(context);
     return Dialog(
       backgroundColor: KPalette.panel,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      insetPadding: narrow ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(narrow ? 0 : 14)),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 820, maxHeight: 660),
-        child: Column(children: [
+        constraints: narrow ? BoxConstraints.tight(MediaQuery.sizeOf(context)) : const BoxConstraints(maxWidth: 820, maxHeight: 660),
+        child: SafeArea(child: Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 12, 8),
             child: Row(children: [
@@ -116,10 +118,34 @@ class _SettingsDialogState extends State<_SettingsDialog> {
               SettingsTab.about => const _AboutTab(),
             },
           ),
-        ]),
+        ])),
       ),
     );
   }
+}
+
+/// Écran étroit (téléphone) : les réglages passent en pleine page et chaque ligne « libellé + contrôle » s'empile.
+Widget _flexIf(BuildContext context, Widget child) => _narrow(context) ? child : Expanded(child: child);
+
+bool _narrow(BuildContext context) => MediaQuery.sizeOf(context).width < 600;
+
+/// Ligne de réglage : libellé à gauche et contrôle à droite ; sur écran étroit, le contrôle passe sous le libellé
+/// (et se réduit si besoin) au lieu d'écraser le texte en colonne.
+Widget _settingRow(BuildContext context, String label, Widget control, {double labelWidth = 120, double fontSize = 14, double vertical = 6, bool expand = false}) {
+  if (!_narrow(context)) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: vertical),
+      child: Row(children: [SizedBox(width: labelWidth, child: Text(label, style: kText(fontSize))), expand ? Expanded(child: control) : control]),
+    );
+  }
+  return Padding(
+    padding: EdgeInsets.symmetric(vertical: vertical + 2),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(label, style: kText(fontSize)),
+      const SizedBox(height: 6),
+      expand ? SizedBox(width: double.infinity, child: control) : FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: control),
+    ]),
+  );
 }
 
 Widget _section(String title, List<Widget> children) => Padding(
@@ -618,11 +644,10 @@ class _AppearanceTab extends StatelessWidget {
     final settings = context.settings;
     Widget row(MediaKind kind, String label, {bool cinemaAvailable = true}) {
       final current = settings.interfaceFor(kind);
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(children: [
-          SizedBox(width: 120, child: Text(label, style: kText(14))),
-          SegmentedButton<InterfaceStyle>(
+      return _settingRow(
+        context,
+        label,
+        SegmentedButton<InterfaceStyle>(
             segments: [
               ButtonSegment(value: InterfaceStyle.classic, label: Text(tr('Classique')), icon: const Icon(Icons.view_list_rounded)),
               ButtonSegment(
@@ -632,7 +657,6 @@ class _AppearanceTab extends StatelessWidget {
             selected: {current},
             onSelectionChanged: (v) => settings.setInterface(kind, v.first),
           ),
-        ]),
       );
     }
 
@@ -640,7 +664,7 @@ class _AppearanceTab extends StatelessWidget {
       listenable: settings,
       builder: (context, _) => ListView(padding: const EdgeInsets.all(20), children: [
         _section(tr('Thème'), [
-          SegmentedButton<AppearanceMode>(
+          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: SegmentedButton<AppearanceMode>(
             segments: [
               ButtonSegment(value: AppearanceMode.dark, label: Text(tr('Sombre')), icon: const Icon(Icons.dark_mode_rounded)),
               ButtonSegment(value: AppearanceMode.light, label: Text(tr('Clair')), icon: const Icon(Icons.light_mode_rounded)),
@@ -648,7 +672,7 @@ class _AppearanceTab extends StatelessWidget {
             ],
             selected: {settings.appearance},
             onSelectionChanged: (v) => settings.setString('appearance', v.first.name),
-          ),
+          )),
           _caption(tr('Le lecteur, l\'interface TV, la MultiVue, l\'accueil, les fiches et le bandeau « à la une » restent sombres, comme sur Mac.')),
           const SizedBox(height: 14),
           Text(tr('Couleur d\'accent'), style: kText(13, weight: FontWeight.w600)),
@@ -676,8 +700,10 @@ class _AppearanceTab extends StatelessWidget {
           _caption('${tr('Choix actuel')} : ${_accentLabel(settings.accent)}. ${tr('« Par défaut » reprend le bleu de Kastideo.')}'),
         ]),
         _section(tr('Taille des éléments'), [
-          Row(children: [
-            SizedBox(width: 240, child: Text(tr('Densité des listes (Classique)'), style: kText(14))),
+          _settingRow(
+            context,
+            tr('Densité des listes (Classique)'),
+            labelWidth: 240,
             SegmentedButton<ListDensity>(
               segments: [
                 ButtonSegment(value: ListDensity.compact, label: Text(tr('Compacte'))),
@@ -687,10 +713,12 @@ class _AppearanceTab extends StatelessWidget {
               selected: {settings.listDensity},
               onSelectionChanged: (v) => settings.setString('listDensity', v.first.name),
             ),
-          ]),
+          ),
           const SizedBox(height: 10),
-          Row(children: [
-            SizedBox(width: 240, child: Text(tr('Taille des vignettes (Cinéma)'), style: kText(14))),
+          _settingRow(
+            context,
+            tr('Taille des vignettes (Cinéma)'),
+            labelWidth: 240,
             SegmentedButton<CardSize>(
               segments: [
                 ButtonSegment(value: CardSize.small, label: Text(tr('Petites'))),
@@ -700,7 +728,7 @@ class _AppearanceTab extends StatelessWidget {
               selected: {settings.cardSize},
               onSelectionChanged: (v) => settings.setString('cardSize', v.first.name),
             ),
-          ]),
+          ),
         ]),
         const _CountriesSection(),
         _section(tr('Interface par type de contenu'), [
@@ -940,7 +968,7 @@ class _CategoryManagerState extends State<CategoryManager> {
         return Padding(
           padding: const EdgeInsets.all(20),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
+            Wrap(spacing: 4, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, alignment: WrapAlignment.spaceBetween, children: [
               SegmentedButton<MediaKind>(
                 segments: [
                   ButtonSegment(value: MediaKind.live, label: Text(tr('Direct'))),
@@ -950,7 +978,6 @@ class _CategoryManagerState extends State<CategoryManager> {
                 selected: {_kind},
                 onSelectionChanged: (v) => setState(() => _kind = v.first),
               ),
-              const Spacer(),
               TextButton(
                 onPressed: () => library.updateCategories(_kind, (p) => p.order = [...names]..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()))),
                 child: Text(tr('Trier de A à Z')),
@@ -994,8 +1021,9 @@ class _CategoryManagerState extends State<CategoryManager> {
             Text(tr('Glissez pour changer l\'ordre ; décochez pour masquer partout ; double-clic pour renommer.'),
                 style: kText(12, color: KPalette.ink54)),
             const SizedBox(height: 6),
-            Row(children: [
-              const SizedBox(width: 34),
+            Flex(direction: _narrow(context) ? Axis.vertical : Axis.horizontal, crossAxisAlignment: _narrow(context) ? CrossAxisAlignment.stretch : CrossAxisAlignment.center, children: [
+              _flexIf(context, Row(children: [
+              if (!_narrow(context)) const SizedBox(width: 34),
               Checkbox(
                 tristate: true,
                 value: allState,
@@ -1015,8 +1043,9 @@ class _CategoryManagerState extends State<CategoryManager> {
                   style: kText(13, weight: FontWeight.w600),
                 ),
               ),
+              ])),
               SizedBox(
-                width: 240,
+                width: _narrow(context) ? null : 240,
                 height: 34,
                 child: TextField(
                   onChanged: (v) => setState(() => _filter = v),
@@ -1057,10 +1086,10 @@ class _CategoryManagerState extends State<CategoryManager> {
                             if (query.isEmpty)
                               ReorderableDragStartListener(
                                 index: i,
-                                child: SizedBox(width: 52, height: 44, child: Icon(Icons.drag_indicator_rounded, size: 26, color: KPalette.ink38)),
+                                child: SizedBox(width: _narrow(context) ? 40 : 52, height: 44, child: Icon(Icons.drag_indicator_rounded, size: 26, color: KPalette.ink38)),
                               )
                             else
-                              const SizedBox(width: 52),
+                              SizedBox(width: _narrow(context) ? 40 : 52),
                             Checkbox(
                               value: visible,
                               onChanged: byKeyword
@@ -1083,7 +1112,7 @@ class _CategoryManagerState extends State<CategoryManager> {
                               onPressed: () => _rename(name),
                               icon: const Icon(Icons.edit_outlined, size: 16),
                             ),
-                            const SizedBox(width: 24),
+                            SizedBox(width: _narrow(context) ? 4 : 24),
                           ]),
                         );
                       },
@@ -1349,12 +1378,14 @@ class _HeroSection extends StatelessWidget {
     Widget categoryPicker(String label, MediaKind kind) {
       final names = library.categories(kind);
       final current = settings.heroCategory(kind);
-      return Padding(
-        padding: const EdgeInsets.only(top: 4),
-        child: Row(children: [
-          SizedBox(width: 190, child: Text(label, style: kText(13))),
-          Expanded(
-            child: DropdownButton<String>(
+      return _settingRow(
+        context,
+        label,
+        labelWidth: 190,
+        fontSize: 13,
+        vertical: 2,
+        expand: true,
+            DropdownButton<String>(
               isExpanded: true,
               value: names.contains(current) ? current : '',
               items: [
@@ -1364,16 +1395,17 @@ class _HeroSection extends StatelessWidget {
               ],
               onChanged: (v) => settings.setHeroCategory(kind, v ?? ''),
             ),
-          ),
-        ]),
       );
     }
 
     return _section(tr('Bandeau « à la une » (Cinéma)'), [
       toggle(tr('Afficher le bandeau « à la une »'), settings.heroEnabled, (v) => settings.setHero(enabled: v)),
       if (settings.heroEnabled) ...[
-        Row(children: [
-          SizedBox(width: 120, child: Text(tr('Hauteur'), style: kText(13))),
+        _settingRow(
+          context,
+          tr('Hauteur'),
+          fontSize: 13,
+          vertical: 0,
           SegmentedButton<HeroHeight>(
             showSelectedIcon: false,
             segments: [
@@ -1384,10 +1416,13 @@ class _HeroSection extends StatelessWidget {
             selected: {settings.heroHeight},
             onSelectionChanged: (v) => settings.setHero(height: v.first),
           ),
-        ]),
+        ),
         const SizedBox(height: 6),
-        Row(children: [
-          SizedBox(width: 120, child: Text(tr('Défilement'), style: kText(13))),
+        _settingRow(
+          context,
+          tr('Défilement'),
+          fontSize: 13,
+          vertical: 0,
           DropdownButton<double>(
             value: const [6.0, 8.0, 12.0, 20.0].contains(settings.heroInterval) ? settings.heroInterval : 8.0,
             items: [
@@ -1396,7 +1431,7 @@ class _HeroSection extends StatelessWidget {
             ],
             onChanged: (v) => settings.setHero(interval: v),
           ),
-        ]),
+        ),
         toggle(tr('Tendances de la semaine (TMDB) disponibles dans votre catalogue'), settings.heroUseTrending,
             settings.usesTMDB ? (v) => settings.setHero(trending: v) : null),
         toggle(tr('Derniers ajouts du fournisseur'), settings.heroUseRecent, (v) => settings.setHero(recent: v)),
@@ -1430,10 +1465,7 @@ class _RecordingsTabState extends State<_RecordingsTab> {
     super.dispose();
   }
 
-  Widget _row(String label, Widget child) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(children: [SizedBox(width: 230, child: Text(label, style: kText(14))), Flexible(child: child)]),
-      );
+  Widget _row(String label, Widget child) => _settingRow(context, label, child, labelWidth: 230, vertical: 4, expand: _narrow(context));
 
   Widget _choice<T>(T value, List<(T, String)> options, ValueChanged<T> onChanged) => DropdownButton<T>(
         value: options.any((o) => o.$1 == value) ? value : options.first.$1,
@@ -1577,19 +1609,18 @@ class _StartPageSection extends StatelessWidget {
         for (final name in names) ('cat:$name', library.categoryName(kind, name)),
       ];
       if (current.startsWith('cat:') && !options.any((o) => o.$1 == current)) options.add((current, current.substring(4)));
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(children: [
-          SizedBox(width: 230, child: Text(label, style: kText(14))),
-          Flexible(
-            child: PickerField<String>(
-              title: label,
-              value: current,
-              options: options,
-              onChanged: (v) => settings.setString('start.${kind.name}', v),
-            ),
-          ),
-        ]),
+      return _settingRow(
+        context,
+        label,
+        labelWidth: 230,
+        vertical: 4,
+        expand: true,
+        PickerField<String>(
+          title: label,
+          value: current,
+          options: options,
+          onChanged: (v) => settings.setString('start.${kind.name}', v),
+        ),
       );
     }
 
@@ -1597,19 +1628,18 @@ class _StartPageSection extends StatelessWidget {
       row(tr('Direct'), MediaKind.live),
       row(tr('Films'), MediaKind.movie),
       row(tr('Séries'), MediaKind.series),
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(children: [
-          SizedBox(width: 230, child: Text(tr('À l\'ouverture du guide'), style: kText(14))),
-          Flexible(
-            child: PickerField<String>(
-              title: tr('À l\'ouverture du guide'),
-              value: settings.guideStart,
-              options: [('now', tr('Maintenant')), ('last', tr('Dernière position'))],
-              onChanged: (v) => settings.setString('guide.start', v),
-            ),
-          ),
-        ]),
+      _settingRow(
+        context,
+        tr('À l\'ouverture du guide'),
+        labelWidth: 230,
+        vertical: 4,
+        expand: true,
+        PickerField<String>(
+          title: tr('À l\'ouverture du guide'),
+          value: settings.guideStart,
+          options: [('now', tr('Maintenant')), ('last', tr('Dernière position'))],
+          onChanged: (v) => settings.setString('guide.start', v),
+        ),
       ),
       Text(
           tr('Page affichée en ouvrant Direct, Films ou Séries depuis une autre section. « Dernière consultée » reprend la catégorie où vous étiez. '

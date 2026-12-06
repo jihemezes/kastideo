@@ -329,9 +329,16 @@ class _PlayerPaneState extends State<PlayerPane> {
     if (navigation.theater) navigation.toggleTheater();
     if (context.playback.isLive) context.playback.stop();
     navigation.closePlayer();
+    Device.setPhoneFullscreen(false);
   }
 
   Future<void> _toggleFullScreen() async {
+    if (Device.isTouch) {
+      // Téléphone : plein écran = écran en paysage sans barres du système ; un second appui revient au portrait.
+      final landscape = MediaQuery.orientationOf(context) == Orientation.landscape;
+      await Device.setPhoneFullscreen(!landscape);
+      return;
+    }
     final full = await windowManager.isFullScreen();
     await windowManager.setFullScreen(!full);
     if (!mounted) return;
