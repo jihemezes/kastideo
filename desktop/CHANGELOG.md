@@ -2,6 +2,13 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.12-android48 / desktop11] - 2026-12-08
+
+- **Chaînes du monde indépendantes des abonnements** : la chaîne se lit dans le **lecteur propre à l'écran Chaînes du monde** (plus de passage par le Direct de l'abonnement) ; le zapping reste dans la liste du Monde ; un enregistrement en cours sur l'abonnement ne bloque plus une chaîne du monde. Le Journal indique l'adresse réellement lue.
+- **MultiVue** : les Chaînes du monde y sont proposées comme une source à part (jusqu'à 4 écrans), à côté de la chaîne de l'abonnement. Image dans l'image comme pour les autres chaînes.
+- **Sans abonnement** (aucune source ou toutes désactivées) : l'écran de bienvenue propose **Chaînes du monde**.
+- **Activer / désactiver une source d'un clic** sur toutes les versions : interrupteur dans la liste des sources ; une source désactivée est grisée avec l'étiquette « Désactivée », n'est plus actualisée, et ses favoris et récents sont masqués jusqu'à sa réactivation.
+
 ## [1.19.11-android47 / desktop10] - 2026-12-07
 
 **Chaînes du monde (iptv-org)** — Windows, Linux, Android téléphone et Android TV :

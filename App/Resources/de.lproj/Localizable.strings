@@ -1526,3 +1526,7 @@
 "La tuile « Chaînes du monde » apparaît à l'accueil quand la source est activée." = "Die Kachel „Weltsender“ erscheint auf der Startseite, wenn die Quelle aktiv ist.";
 "Monde" = "Welt";
 "Parcourir" = "Durchsuchen";
+"Désactivée" = "Deaktiviert";
+"Toutes vos sources sont désactivées" = "Alle Quellen sind deaktiviert";
+"Gérer les sources" = "Quellen verwalten";
+"Activée : %@" = "Aktiv: %@";

@@ -40,7 +40,10 @@ enum MultiViewKeys {
     }
 
     /// Sources de direct actives.
-    static func liveSources(_ sources: [Source]) -> [Source] { sources.filter { $0.isEnabled && $0.kind.isIPTV } }
+    /// Les Chaînes du monde, si elles sont activées, comptent comme une source publique (jusqu'à 4 écrans).
+    static func liveSources(_ sources: [Source]) -> [Source] {
+        sources.filter { $0.isEnabled && $0.kind.isIPTV } + (WorldCatalog.isEnabled ? [WorldCatalog.pseudoSource] : [])
+    }
 
     /// Nom + identifiant du compte (deux abonnements peuvent porter le même nom).
     static func accountLabel(_ source: Source) -> String {
@@ -62,7 +65,7 @@ enum MultiViewKeys {
 
     /// Vrai si au moins deux flux peuvent tourner en même temps (deux sources, ou une source qui en autorise plusieurs).
     static func isAvailable(sources: [Source]) -> Bool {
-        let live = sources.filter { $0.isEnabled && $0.kind.isIPTV }
+        let live = liveSources(sources)
         return live.reduce(0) { $0 + limit(for: $1) } >= 2
     }
 }

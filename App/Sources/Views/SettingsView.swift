@@ -96,7 +96,14 @@ struct SourceSettingsRow: View {
                 .toggleStyle(.switch)
                 .controlSize(.small)
             VStack(alignment: .leading, spacing: 3) {
-                Text(source.name).font(.headline)
+                HStack(spacing: 6) {
+                    Text(source.name).font(.headline)
+                    if !source.isEnabled {
+                        Text("Désactivée").font(.caption.weight(.semibold))
+                            .padding(.horizontal, 6).padding(.vertical, 1)
+                            .background(.secondary.opacity(0.2), in: Capsule())
+                    }
+                }
                 Text(details).font(.caption).foregroundStyle(.secondary)
                 if let error = store.errors[source.id] {
                     Text(error).font(.caption).foregroundStyle(.red)
@@ -109,6 +116,7 @@ struct SourceSettingsRow: View {
                         .foregroundStyle(count > 0 ? Color.secondary : Color.orange)
                 }
             }
+            .opacity(source.isEnabled ? 1 : 0.55)
             Spacer()
             if store.loading.contains(source.id) {
                 ProgressView().controlSize(.small)

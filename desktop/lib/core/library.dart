@@ -25,6 +25,7 @@ import 'settings.dart';
 import 'text.dart';
 import 'themes.dart';
 import 'xtream.dart';
+import 'world_tv.dart';
 import '../l10n.dart';
 
 /// Fiche trouvée sur TMDB pour un fichier local (affiche, résumé, année, genres).
@@ -328,8 +329,15 @@ class LibraryStore extends ChangeNotifier {
   String categoryName(MediaKind kind, String name) => prefs(kind).displayName(name);
   MediaItem? item(String id) => _byId[id] ?? _extras[id];
   bool isFavorite(String id) => favoriteIds.contains(id);
-  List<MediaItem> get favorites => [for (final id in favoriteIds) ?item(id)];
-  List<MediaItem> get recents => [for (final id in recentIds) ?item(id)];
+  List<MediaItem> get favorites => [for (final id in favoriteIds) ?item(id)].where(_sourceShown).toList();
+  List<MediaItem> get recents => [for (final id in recentIds) ?item(id)].where(_sourceShown).toList();
+
+  /// Favoris et récents : masqués quand leur source est désactivée (ou les Chaînes du monde coupées), jusqu'à sa réactivation.
+  bool _sourceShown(MediaItem i) {
+    if (i.sourceId == WorldTv.sourceId) return WorldTv.shared.enabled;
+    final s = sources.where((s) => s.id == i.sourceId).firstOrNull;
+    return s == null || s.enabled;
+  }
 
   /// Contenus récents d'une section (épisodes compris pour les séries).
   List<MediaItem> recentsOf(MediaKind kind) =>
@@ -352,6 +360,9 @@ class LibraryStore extends ChangeNotifier {
 
   /// Comptes IPTV activés, proposés dans le sélecteur de source (au moins deux). Dossiers et serveurs restent toujours visibles.
   List<Source> get selectableSources => sources.where((s) => s.enabled && s.kind.isIptv).toList();
+
+  /// Sources proposées dans la MultiVue : abonnements actifs + Chaînes du monde si activées (sans limite d'abonnement).
+  List<Source> get multiviewSources => [...selectableSources, if (WorldTv.shared.enabled && WorldTv.shared.isLoaded) WorldTv.source];
 
   Source? get activeSource => activeSourceId == null ? null : selectableSources.where((s) => s.id == activeSourceId).firstOrNull;
 
@@ -1155,7 +1166,8 @@ class LibraryStore extends ChangeNotifier {
     return client;
   }
 
-  Source? sourceOf(MediaItem item) => sources.where((s) => s.id == item.sourceId).firstOrNull;
+  Source? sourceOf(MediaItem item) =>
+      item.sourceId == WorldTv.sourceId ? WorldTv.source : sources.where((s) => s.id == item.sourceId).firstOrNull;
 
   /// Saisons d'une série venue d'un dossier local ou d'un serveur (null : série IPTV, chargée par la fiche).
   Future<List<SeriesSeason>?> seasonsFor(MediaItem series) async {
@@ -1232,6 +1244,7 @@ class LibraryStore extends ChangeNotifier {
   /// Chaînes de direct d'une source (toutes sources si [sourceId] est nul) rangées par catégorie comme dans l'interface Classique :
   /// ordre et masquage des catégories, noms personnalisés, chaînes déplacées, corrections et ordre arrangé.
   List<({String name, List<MediaItem> items})> liveCategoriesOf(String? sourceId) {
+    if (sourceId == WorldTv.sourceId) return WorldTv.shared.liveCategories(adult: showAdult, isFavorite: isFavorite);
     final prefs = _categoryPrefs[MediaKind.live] ?? CategoryPrefs();
     final provider = <String>[];
     final buckets = <String, List<MediaItem>>{};

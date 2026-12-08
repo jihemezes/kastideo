@@ -471,6 +471,15 @@ Kastideo can show thousands of free channels from around the world, taken from t
 
 Click a channel to watch it in the Live player.
 
+### Playback, MultiView and picture in picture
+
+- A world channel plays **in the World channels screen** (player at the top; full screen on Apple TV and Android TV), never through your subscription's Live section: its public stream uses **no connection** of the subscription.
+- Previous / next channel zaps through the displayed World list.
+- **MultiView**: World channels appear as a separate source (up to 4 screens), next to a channel from your subscription.
+- Picture in picture works as for other channels.
+- World channels work **without any subscription**: the welcome screen offers a **World channels** button.
+- The Log shows the address actually played (“played from …”). Some French channels use the same delivery servers as IPTV subscriptions: that is normal, the subscription's connection is not used.
+
 ### Online or offline
 
 Every night the list is checked: channels that do not answer are hidden. Kastideo also checks the displayed channels from your device (result kept 24 hours): **green** dot online, **grey** offline, **orange** checking, empty ring not checked. Online channels come first.

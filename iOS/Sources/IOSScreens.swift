@@ -37,11 +37,11 @@ struct IOSCollectionScreen: View {
     private var items: [MediaItem] {
         switch kind {
         case .resume:
-            return store.recentIDs.compactMap { store.item(id: $0) }.filter { $0.kind != .live && watch.inResume($0.id) }
+            return store.recentIDs.compactMap { store.shownItem(id: $0) }.filter { $0.kind != .live && watch.inResume($0.id) }
         case .recents:
-            return store.recentIDs.compactMap { store.item(id: $0) }
+            return store.recentIDs.compactMap { store.shownItem(id: $0) }
         case .favorites:
-            return store.favoriteIDs.compactMap { store.item(id: $0) }
+            return store.favoriteIDs.compactMap { store.shownItem(id: $0) }
         }
     }
 

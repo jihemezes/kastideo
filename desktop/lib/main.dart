@@ -485,6 +485,7 @@ class _RootViewState extends State<RootView> {
       return true;
     }
     if (Device.isTv && (TvCatalog.onBack?.call() ?? false)) return true;
+    if (Device.isTv && navigation.screen == Screen.world && (TvWorldScreen.onBack?.call() ?? false)) return true;
     if (navigation.theater) {
       navigation.exitTheater();
       return true;

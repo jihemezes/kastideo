@@ -25,6 +25,17 @@ public struct WorldCatalog: Codable, Sendable {
     /// Source fictive des chaînes du monde (favoris, récents).
     public static let sourceID = UUID(uuidString: "00000000-0000-4000-8000-776F726C6421")!
     public static let itemPrefix = "world:"
+    /// Source fictive des chaînes du monde : flux publics, indépendants des abonnements (4 écrans en MultiVue).
+    public static var pseudoSource: Source {
+        #if canImport(Darwin)
+        let name = String(localized: "Chaînes du monde")
+        #else
+        let name = "Chaînes du monde"
+        #endif
+        return Source(id: sourceID, name: name, kind: .m3uURL(URL(string: "https://iptv-org.github.io/")!))
+    }
+    /// Réglage « Chaînes du monde » activé (lu sans passer par l'interface).
+    public static var isEnabled: Bool { UserDefaults.standard.bool(forKey: "world.enabled") }
 
     public init(v: Int = 1, generated: String? = nil, checked: Bool? = nil, countries: [[String]], categories: [[String]]? = nil,
                 languages: [String: String]? = nil, channels: [WorldChannel]) {

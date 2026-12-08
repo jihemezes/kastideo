@@ -13,6 +13,7 @@ import 'library.dart';
 import 'log.dart';
 import 'notify.dart';
 import 'models.dart';
+import 'world_tv.dart';
 import 'paths.dart';
 import 'playback.dart';
 import 'relay.dart';
@@ -252,6 +253,8 @@ class RecordingCenter extends ChangeNotifier {
     final a = active;
     if (a == null) return false;
     if (item.kind == MediaKind.live && item.id == a.channel.id) return !a.viaPlayer;
+    // Chaînes du monde : flux publics, sans lien avec la connexion de l'abonnement.
+    if (item.sourceId == WorldTv.sourceId || a.channel.sourceId == WorldTv.sourceId) return false;
     return item.stream != null && !(item.stream!.startsWith('/') || item.stream!.contains(':\\'));
   }
 

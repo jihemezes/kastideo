@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n.dart';
 import 'log.dart';
 import 'models.dart';
 import 'net.dart';
@@ -114,6 +115,36 @@ class WorldTv extends ChangeNotifier {
   Timer? _save;
 
   bool get isLoaded => channels.isNotEmpty;
+
+  /// Source fictive des chaînes du monde : indépendante des abonnements (flux publics, 4 écrans en MultiVue).
+  static final source = Source(id: sourceId, name: tr('Chaînes du monde'), kind: SourceKind.m3uUrl, address: 'https://iptv-org.github.io/');
+
+  /// Chaînes visibles rangées pour la MultiVue : favoris, puis pays courant, puis les autres pays.
+  List<({String name, List<MediaItem> items})> liveCategories({required bool adult, required bool Function(String) isFavorite}) {
+    final visible = [for (final c in channels) if (visible_(c, adult)) c];
+    final favorites = [for (final c in visible) if (isFavorite(c.itemId)) itemFor(c)];
+    final byCountry = <String, List<MediaItem>>{};
+    for (final c in visible) {
+      (byCountry[c.country] ??= []).add(itemFor(c));
+    }
+    final codes = byCountry.keys.toList()
+      ..sort((a, b) => a == country ? -1 : b == country ? 1 : (countryOf(a)?.name ?? a).compareTo(countryOf(b)?.name ?? b));
+    return [
+      if (favorites.isNotEmpty) (name: tr('Favoris'), items: favorites),
+      for (final code in codes) (name: countryOf(code)?.name ?? code, items: byCountry[code]!),
+    ];
+  }
+
+  bool visible_(WorldChannel c, bool adult) => visible(c, adult: adult);
+
+  /// Liste affichée dans l'écran Monde : sert au zapping (chaîne précédente / suivante).
+  List<WorldChannel> zapList = const [];
+
+  /// Journal : adresse réellement lue, pour vérifier qu'une chaîne du monde ne passe jamais par un abonnement.
+  void logPlay(MediaItem item) {
+    final host = Uri.tryParse(item.stream ?? '')?.host ?? '?';
+    PlaybackLog.shared.note('Chaînes du monde : « ${item.name} » lue depuis $host (flux public iptv-org, aucun abonnement utilisé)', topic: LogTopic.playback);
+  }
   bool isWorldItem(String id) => id.startsWith(prefix);
 
   Future<void> load() async {

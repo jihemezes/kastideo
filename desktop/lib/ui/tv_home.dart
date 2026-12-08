@@ -72,7 +72,7 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
 
   /// Boutons du bas : Recherche, Favoris, Récents, Guide TV, Enregistrements, [MultiVue], Aide, Réglages.
   int get _buttonCount => _buttonIds.length;
-  List<String> get _buttonIds => ['search', 'favorites', 'recents', 'guide', 'recordings', if (context.settings.multiviewAvailableFor(context.library.selectableSources)) 'multiview', 'help', 'settings'];
+  List<String> get _buttonIds => ['search', 'favorites', 'recents', 'guide', 'recordings', if (context.settings.multiviewAvailableFor(context.library.multiviewSources)) 'multiview', 'help', 'settings'];
   List<String> get _rows => ['tiles', if (_rail.isNotEmpty) 'rail', 'buttons'];
   int _count(String row) => switch (row) {
         'tiles' => _tiles,
@@ -181,7 +181,7 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
           (Icons.history_rounded, tr('Récents')),
           (Icons.calendar_month_rounded, tr('Guide TV')),
           (Icons.fiber_manual_record_rounded, tr('Enregistrements')),
-          if (context.settings.multiviewAvailableFor(library.selectableSources)) (Icons.grid_view_rounded, tr('MultiVue')),
+          if (context.settings.multiviewAvailableFor(library.multiviewSources)) (Icons.grid_view_rounded, tr('MultiVue')),
           (Icons.help_outline_rounded, tr('Aide')),
           (Icons.settings_rounded, tr('Réglages')),
         ];
@@ -201,10 +201,14 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
                   Text('v$kVersion · Android TV', style: kTextD(17, color: Colors.white54)),
                 ]),
                 const SizedBox(height: 14),
-                if (library.sourcesKnown && library.sources.isEmpty)
+                if (library.sourcesKnown && !library.sources.any((s) => s.enabled))
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
-                    child: Text(tr('Aucune source. Choisissez Réglages, puis « Ajouter une source avec mon téléphone ».'), textAlign: TextAlign.center, style: kTextD(20, color: Colors.white)),
+                    child: Text(
+                        '${library.sources.isEmpty ? tr('Aucune source. Choisissez Réglages, puis « Ajouter une source avec mon téléphone ».') : tr('Toutes vos sources sont désactivées')}'
+                        '${WorldTv.shared.enabled ? '' : '\n${tr('Sans abonnement : activez les Chaînes du monde dans Réglages > Sources.')}'}',
+                        textAlign: TextAlign.center,
+                        style: kTextD(20, color: Colors.white)),
                   ),
                 Row(children: [
                   for (var i = 0; i < tiles.length; i++) ...[

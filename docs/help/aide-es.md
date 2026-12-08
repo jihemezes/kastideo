@@ -471,6 +471,14 @@ Kastideo puede mostrar miles de canales gratuitos de todo el mundo, tomados de l
 
 Haz clic en un canal para verlo en el reproductor de Directo.
 
+### Reproducción, MultiVista e imagen en imagen
+
+- Un canal del mundo se reproduce **en la pantalla Canales del mundo** (reproductor arriba; pantalla completa en Apple TV y Android TV), nunca por el Directo de tu suscripción: su emisión pública no usa **ninguna conexión** de la suscripción.
+- Canal anterior / siguiente: cambia dentro de la lista del Mundo mostrada.
+- **MultiVista**: los Canales del mundo aparecen como una fuente aparte (hasta 4 pantallas), junto a un canal de tu suscripción.
+- La imagen en imagen funciona como para los demás canales.
+- Los Canales del mundo funcionan **sin suscripción**: la pantalla de bienvenida ofrece un botón **Canales del mundo**.
+
 ### En línea o sin conexión
 
 Cada noche se prueba la lista: los canales que no responden se ocultan. Kastideo también prueba desde tu dispositivo los canales mostrados (resultado guardado 24 horas): punto **verde** en línea, **gris** sin conexión, **naranja** probando, círculo vacío sin probar. Los canales en línea aparecen primero.

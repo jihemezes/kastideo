@@ -912,17 +912,34 @@ class _SourcesTabState extends State<_SourcesTab> {
             : source.kind.isMediaServer
             ? (Uri.tryParse(source.address)?.authority ?? source.address)
             : null;
+    final off = !source.enabled;
     final info = <Widget>[
-        Icon(sourceIcon(source.kind), color: KPalette.orange),
+        // Interrupteur : une source désactivée garde ses réglages mais disparaît des listes, favoris et récents.
+        Switch(value: source.enabled, onChanged: (v) => library.setSourceEnabled(source, v)),
+        const SizedBox(width: 6),
+        Icon(sourceIcon(source.kind), color: off ? KPalette.ink38 : KPalette.orange),
         const SizedBox(width: 12),
         Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(source.name, style: kText(14, weight: FontWeight.w600)),
+          child: Opacity(
+            opacity: off ? 0.5 : 1,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Flexible(child: Text(source.name, style: kText(14, weight: FontWeight.w600), overflow: TextOverflow.ellipsis)),
+              if (off) ...[
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                  decoration: BoxDecoration(color: KPalette.ink.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(6)),
+                  child: Text(tr('Désactivée'), style: kText(11, weight: FontWeight.w600, color: KPalette.secondaryText)),
+                ),
+              ],
+            ]),
             Text('${tr(source.kind.label)} · $counts', style: kText(12, color: KPalette.secondaryText)),
             if (where != null && where.isNotEmpty)
               Text(where, style: kText(11, color: KPalette.secondaryText), maxLines: 1, overflow: TextOverflow.ellipsis),
             if (source.kind.isIptv) _SourceGuideLine(source: source),
           ]),
+          ),
         ),
     ];
     final actions = <Widget>[
@@ -943,7 +960,7 @@ class _SourcesTabState extends State<_SourcesTab> {
         ),
         IconButton(
           tooltip: tr('Actualiser'),
-          onPressed: library.isBusy ? null : () => library.refresh(source),
+          onPressed: library.isBusy || off ? null : () => library.refresh(source),
           icon: const Icon(Icons.refresh_rounded),
         ),
         IconButton(

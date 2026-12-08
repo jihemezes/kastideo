@@ -182,7 +182,7 @@ void openTvPlayerOptions(BuildContext context, {List<TvEntry> extra = const []})
               tvDownload(c, current);
               Navigator.of(c).pop();
             }, icon: Icons.download_rounded),
-          if (isLive && c.settings.multiviewAvailableFor(library.selectableSources))
+          if (isLive && c.settings.multiviewAvailableFor(library.multiviewSources))
             TvEntry(tr('MultiVue'), (c) {
               Navigator.of(c).pop();
               openTvMultiView(c, add: current);

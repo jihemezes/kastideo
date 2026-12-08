@@ -471,6 +471,14 @@ O Kastideo pode mostrar milhares de canais gratuitos do mundo inteiro, tirados d
 
 Clique num canal para o ver no leitor do Direto.
 
+### Reprodução, MultiVisão e imagem na imagem
+
+- Um canal do mundo é reproduzido **no ecrã Canais do mundo** (leitor em cima; ecrã inteiro na Apple TV e Android TV), nunca pelo Direto da sua subscrição: a transmissão pública não usa **nenhuma ligação** da subscrição.
+- Canal anterior / seguinte: muda dentro da lista do Mundo apresentada.
+- **MultiVisão**: os Canais do mundo aparecem como uma fonte à parte (até 4 ecrãs), ao lado de um canal da subscrição.
+- A imagem na imagem funciona como para os outros canais.
+- Os Canais do mundo funcionam **sem subscrição**: o ecrã de boas-vindas propõe um botão **Canais do mundo**.
+
 ### Online ou offline
 
 Todas as noites a lista é testada: os canais que não respondem ficam ocultos. O Kastideo também testa a partir do seu aparelho os canais apresentados (resultado guardado 24 horas): ponto **verde** online, **cinzento** offline, **laranja** a testar, círculo vazio não testado. Os canais online aparecem primeiro.

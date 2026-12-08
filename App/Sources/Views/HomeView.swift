@@ -352,7 +352,7 @@ struct HomeView: View {
 
     @ViewBuilder
     private var resumeRail: some View {
-        let started = store.recentIDs.compactMap { store.item(id: $0) }
+        let started = store.recentIDs.compactMap { store.shownItem(id: $0) }
             .filter { $0.kind != .live && watch.inResume($0.id) }
             .prefix(14)
         if !started.isEmpty {

@@ -5,6 +5,7 @@ import AppKit
 struct WelcomeView: View {
     @Binding var showAddSource: Bool
     @Environment(\.openWindow) private var openWindow
+    @Environment(NavigationModel.self) private var navigation
 
     var body: some View {
         ZStack {
@@ -37,6 +38,16 @@ struct WelcomeView: View {
                     }
                     .controlSize(.large)
                     .buttonStyle(.borderedProminent)
+
+                    // Sans abonnement : les Chaînes du monde fonctionnent seules.
+                    Button {
+                        WorldStore.shared.enabled = true
+                        navigation.go(.world)
+                    } label: {
+                        Label("Chaînes du monde", systemImage: "globe.europe.africa.fill")
+                            .padding(.horizontal, 8)
+                    }
+                    .controlSize(.large)
 
                     Button {
                         HelpCenter.shared.requested = "bienvenue"

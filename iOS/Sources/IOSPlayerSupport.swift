@@ -17,6 +17,8 @@ struct IOSPlayerHUD: Equatable {
 extension IOSUI {
     /// Chaînes parmi lesquelles on zappe : la catégorie de la chaîne (à défaut, toutes les chaînes).
     func zapList(for item: MediaItem, store: LibraryStore) -> [MediaItem] {
+        // Chaîne du monde : on zappe dans la liste du Monde affichée, jamais dans un abonnement.
+        if item.sourceID == WorldCatalog.sourceID { return WorldStore.shared.zapItems }
         let prefs = store.prefs(for: .live)
         var list = store.items(for: .category(.live, prefs.displayName(item.group)))
         if !list.contains(where: { $0.id == item.id }) { list = store.items(for: .category(.live, item.group)) }

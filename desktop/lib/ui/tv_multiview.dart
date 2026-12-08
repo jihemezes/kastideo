@@ -12,7 +12,7 @@ import 'tv_shell.dart';
 /// Ouvre la MultiVue à la télécommande (jusqu'à 4 chaînes, de sources ou de connexions différentes).
 Future<void> openTvMultiView(BuildContext context, {MediaItem? add}) async {
   final library = context.library;
-  if (!context.settings.multiviewAvailableFor(library.selectableSources)) {
+  if (!context.settings.multiviewAvailableFor(library.multiviewSources)) {
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
       duration: const Duration(seconds: 6),
       content: Text(tr('La MultiVue demande au moins deux connexions : ajoutez une seconde source de direct, ou indiquez les connexions de votre abonnement (Réglages > Sources > Connexions simultanées).'), style: kTextD(20)),

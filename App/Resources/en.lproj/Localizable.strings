@@ -1634,3 +1634,7 @@
 "La tuile « Chaînes du monde » apparaît à l'accueil quand la source est activée." = "The “World channels” tile appears on the home screen when the source is on.";
 "Monde" = "World";
 "Parcourir" = "Browse";
+"Désactivée" = "Disabled";
+"Toutes vos sources sont désactivées" = "All your sources are turned off";
+"Gérer les sources" = "Manage sources";
+"Activée : %@" = "On: %@";

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'l10n.dart';
 import 'theme.dart';
+import 'core/world_tv.dart';
 import 'core/alerts.dart';
 import 'core/cast_controller.dart';
 import 'core/details.dart' show SeriesSeason;
@@ -513,6 +514,19 @@ Future<void> zapChannel(BuildContext context, int direction) async {
   final library = context.library;
   final current = playback.current;
   if (current == null || current.kind != MediaKind.live) return;
+  // Chaînes du monde : on zappe dans la liste affichée du Monde, jamais dans les chaînes d'un abonnement.
+  if (current.sourceId == WorldTv.sourceId) {
+    final world = WorldTv.shared.zapList;
+    final i = world.indexWhere((c) => c.itemId == current.id);
+    if (i < 0 || world.length < 2) return;
+    final next = world[(i + direction + world.length) % world.length];
+    final item = WorldTv.shared.itemFor(next);
+    library.rememberExtra(item);
+    WorldTv.shared.logPlay(item);
+    playback.play(item);
+    library.noteRecent(item);
+    return;
+  }
   var list = library.itemsInCategory(MediaKind.live, current.group);
   if (!list.any((i) => i.id == current.id)) list = library.items(MediaKind.live);
   final index = list.indexWhere((i) => i.id == current.id);

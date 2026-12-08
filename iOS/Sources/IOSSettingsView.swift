@@ -55,12 +55,20 @@ struct IOSSettingsView: View {
                         ForEach(store.sources) { source in
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(source.name).font(.body.weight(.medium))
+                                    HStack(spacing: 6) {
+                                        Text(source.name).font(.body.weight(.medium))
+                                        if !source.isEnabled {
+                                            Text("Désactivée").font(.caption2.weight(.semibold))
+                                                .padding(.horizontal, 6).padding(.vertical, 1)
+                                                .background(.secondary.opacity(0.2), in: Capsule())
+                                        }
+                                    }
                                     Text(subtitle(for: source)).font(.caption).foregroundStyle(.secondary)
                                     if let error = store.errors[source.id] {
                                         Text(error).font(.caption).foregroundStyle(.red)
                                     }
                                 }
+                                .opacity(source.isEnabled ? 1 : 0.5)
                                 Spacer()
                                 if store.loading.contains(source.id) { ProgressView() }
                                 Toggle("", isOn: Binding(get: { source.isEnabled }, set: { store.setEnabled(source.id, $0) }))

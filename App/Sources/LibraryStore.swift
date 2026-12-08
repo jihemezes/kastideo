@@ -286,9 +286,9 @@ final class LibraryStore {
         case .category(let kind, let name):
             return itemsByCategory[kind]?[name] ?? []
         case .favorites:
-            return favoriteIDs.compactMap { item(id: $0) }
+            return favoriteIDs.compactMap { shownItem(id: $0) }
         case .recents:
-            return recentIDs.compactMap { item(id: $0) }
+            return recentIDs.compactMap { shownItem(id: $0) }
         case .home, .recordings, .guide, .themes, .library, .youtube, .world:
             return []
         }
@@ -296,7 +296,18 @@ final class LibraryStore {
 
     func count(for kind: MediaKind) -> Int { itemsByKind[kind]?.count ?? 0 }
 
-    func source(id: UUID) -> Source? { sources.first { $0.id == id } }
+    func source(id: UUID) -> Source? {
+        if id == WorldCatalog.sourceID { return WorldCatalog.pseudoSource }
+        return sources.first { $0.id == id }
+    }
+
+    /// Favoris et récents : masqués quand leur source est désactivée (ou les Chaînes du monde coupées), jusqu'à sa réactivation.
+    func shownItem(id: String) -> MediaItem? {
+        guard let item = item(id: id) else { return nil }
+        if item.sourceID == WorldCatalog.sourceID { return WorldStore.shared.enabled ? item : nil }
+        if let source = sources.first(where: { $0.id == item.sourceID }), !source.isEnabled { return nil }
+        return item
+    }
 
     // MARK: - Démarrage
 
@@ -966,6 +977,8 @@ final class LibraryStore {
     /// Chaînes de direct d'une source rangées par catégorie, comme dans l'interface Classique
     /// (ordre des catégories, masquage, renommage, corrections de chaînes), quelle que soit la source active de la barre latérale.
     func liveCategories(of sourceID: UUID) -> [LiveCategory] {
+        // Chaînes du monde (MultiVue) : favoris, pays courant, puis les autres pays.
+        if sourceID == WorldCatalog.sourceID { return WorldStore.shared.liveCategories(isFavorite: isFavorite) }
         guard let content = contents[sourceID] else { return [] }
         let showAdult = UserDefaults.standard.bool(forKey: "adult.show")
         let prefs = categoryPrefs[.live] ?? CategoryPrefs()

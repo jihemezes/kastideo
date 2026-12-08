@@ -1305,6 +1305,10 @@ class L10n {
     'liste du': 'list of',
     'pays': 'countries',
     'test en cours': 'checking',
+    'Gérer les sources': 'Manage sources',
+    'Toutes vos sources sont désactivées': 'All your sources are turned off',
+    'Ajoutez votre abonnement IPTV (Xtream Codes ou playlist M3U), ou regardez tout de suite les chaînes gratuites du monde entier.': 'Add your IPTV subscription (Xtream Codes or M3U playlist), or watch free channels from around the world right away.',
+    'Sans abonnement : activez les Chaînes du monde dans Réglages > Sources.': 'No subscription? Turn on World channels in Settings > Sources.',
   };
 
   static String tr(String french) {

@@ -132,4 +132,4 @@ class PipButton extends StatelessWidget {
 
 /// Vrai si le bouton PIP peut être proposé : chaîne en direct et au moins deux flux possibles en tout.
 bool pipAvailable(BuildContext context, MediaItem? current) =>
-    current != null && current.kind == MediaKind.live && context.settings.multiviewAvailableFor(context.library.selectableSources);
+    current != null && current.kind == MediaKind.live && context.settings.multiviewAvailableFor(context.library.multiviewSources);

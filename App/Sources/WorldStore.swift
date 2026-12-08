@@ -166,6 +166,33 @@ final class WorldStore {
         channel.mediaItem(countryName: country(channel.c)?.name)
     }
 
+    /// Catégories pour la MultiVue : favoris, pays courant, puis les autres pays (chaînes visibles).
+    func liveCategories(isFavorite: (String) -> Bool) -> [LiveCategory] {
+        let visible = channels.filter(isVisible)
+        var result: [LiveCategory] = []
+        let favorites = visible.filter { isFavorite($0.itemID) }.compactMap(mediaItem)
+        if !favorites.isEmpty { result.append(LiveCategory(name: String(localized: "Favoris"), items: favorites)) }
+        var byCountry: [String: [MediaItem]] = [:]
+        for c in visible { if let item = mediaItem(c) { byCountry[c.c, default: []].append(item) } }
+        let current: String = country
+        let codes = byCountry.keys.sorted { a, b in
+            if a == current { return true }
+            if b == current { return false }
+            return (self.country(a)?.name ?? a).localizedCompare(self.country(b)?.name ?? b) == .orderedAscending
+        }
+        for code in codes { result.append(LiveCategory(name: self.country(code)?.name ?? code, items: byCountry[code] ?? [])) }
+        return result
+    }
+
+    /// Liste affichée au moment de la lecture : sert au zapping (jamais les chaînes d'un abonnement).
+    var zapChannels: [WorldChannel] = []
+    var zapItems: [MediaItem] { zapChannels.compactMap(mediaItem) }
+
+    /// Journal : adresse réellement lue (jamais un abonnement).
+    func logPlay(_ item: MediaItem) {
+        PlaybackLog.shared.note("Chaînes du monde : « \(item.name) » lue depuis \(item.streamURL?.host ?? "?") (flux public iptv-org, aucun abonnement utilisé)", topic: .playback)
+    }
+
     // MARK: Test depuis l'appareil
 
     /// Teste les chaînes données (6 à la fois), sauf celles testées depuis moins de 24 h.

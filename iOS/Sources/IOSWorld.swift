@@ -10,8 +10,10 @@ struct IOSWorldScreen: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
-        WorldBrowserView(play: { channel, _ in
+        WorldBrowserView(play: { channel, list in
             guard let item = WorldStore.shared.remember(channel, in: store) else { return }
+            WorldStore.shared.zapChannels = list
+            WorldStore.shared.logPlay(item)
             ui.play(item, store: store, playback: playback)
         }, compact: sizeClass == .compact)
         .background(IOSBrand.night.ignoresSafeArea())

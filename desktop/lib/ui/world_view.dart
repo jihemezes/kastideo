@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
+import '../core/device.dart';
 import '../core/world_tv.dart';
 import '../l10n.dart';
 import '../theme.dart';
 import 'help_dialog.dart';
+import 'multiview_view.dart';
+import 'player_pane.dart';
 import 'tv_marquee.dart';
 import 'tv_shell.dart';
 import 'widgets.dart';
@@ -84,12 +87,20 @@ List<WorldChannel> worldSelection(BuildContext context) {
   return result;
 }
 
-/// Lance une chaîne du monde dans le lecteur du Direct.
-Future<void> playWorldChannel(BuildContext context, WorldChannel c) async {
-  final item = WorldTv.shared.itemFor(c);
+/// Lance une chaîne du monde dans le lecteur de l'écran Monde (jamais via le Direct d'un abonnement).
+/// [list] : liste affichée, utilisée pour le zapping.
+Future<void> playWorldChannel(BuildContext context, WorldChannel c, List<WorldChannel> list) async {
+  final world = WorldTv.shared;
+  final item = world.itemFor(c);
   context.library.rememberExtra(item);
-  await openItem(context, item);
+  world.zapList = list;
+  world.logPlay(item);
+  context.playback.play(item);
+  context.library.noteRecent(item);
 }
+
+/// Vrai si le lecteur joue une chaîne du monde.
+bool worldPlaying(BuildContext context) => context.playback.current?.sourceId == WorldTv.sourceId;
 
 void toggleWorldFavorite(BuildContext context, WorldChannel c) {
   final library = context.library;
@@ -335,7 +346,7 @@ class _WorldBrowserState extends State<_WorldBrowser> {
   Widget build(BuildContext context) {
     final world = WorldTv.shared;
     return ListenableBuilder(
-      listenable: Listenable.merge([context.library, _WorldState.changed]),
+      listenable: Listenable.merge([context.library, _WorldState.changed, context.playback]),
       builder: (context, _) {
         if (!world.isLoaded) {
           return Center(
@@ -354,7 +365,18 @@ class _WorldBrowserState extends State<_WorldBrowser> {
         final list = worldSelection(context);
         _checkSoon(list);
         final narrow = MediaQuery.sizeOf(context).width < 600;
+        final playing = worldPlaying(context);
+        final landscapePhone = Device.isPhone && MediaQuery.orientationOf(context) == Orientation.landscape;
+        if (playing && landscapePhone) return const PlayerPane();
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          // Lecteur propre au Monde : la chaîne se lit ici, le Direct de l'abonnement reste libre (MultiVue possible).
+          if (playing)
+            Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * (narrow ? 0.34 : 0.46)),
+                child: const AspectRatio(aspectRatio: 16 / 9, child: PlayerPane()),
+              ),
+            ),
           Padding(
             padding: EdgeInsets.fromLTRB(narrow ? 12 : 22, 14, narrow ? 12 : 22, 6),
             child: Wrap(spacing: 12, runSpacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -415,7 +437,7 @@ class _WorldBrowserState extends State<_WorldBrowser> {
                       mainAxisSpacing: 10,
                     ),
                     itemCount: list.length,
-                    itemBuilder: (context, i) => _ChannelCard(channel: list[i]),
+                    itemBuilder: (context, i) => _ChannelCard(channel: list[i], list: list),
                   ),
           ),
         ]);
@@ -520,8 +542,9 @@ class WorldLiveDot extends StatelessWidget {
 }
 
 class _ChannelCard extends StatelessWidget {
-  const _ChannelCard({required this.channel});
+  const _ChannelCard({required this.channel, required this.list});
   final WorldChannel channel;
+  final List<WorldChannel> list;
 
   @override
   Widget build(BuildContext context) {
@@ -537,11 +560,11 @@ class _ChannelCard extends StatelessWidget {
     return Opacity(
       opacity: offline ? 0.5 : 1,
       child: Material(
-        color: KPalette.ink.withValues(alpha: 0.05),
+        color: context.playback.current?.id == c.itemId ? KPalette.accent.withValues(alpha: 0.22) : KPalette.ink.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
-          onTap: () => playWorldChannel(context, c),
+          onTap: () => playWorldChannel(context, c, list),
           onLongPress: () => toggleWorldFavorite(context, c),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -565,6 +588,16 @@ class _ChannelCard extends StatelessWidget {
                   ]),
                 ]),
               ),
+              if (context.settings.multiviewAvailableFor(context.library.multiviewSources))
+                IconButton(
+                  tooltip: tr('Ajouter à la MultiVue'),
+                  icon: Icon(Icons.grid_view_rounded, color: KPalette.ink38, size: 20),
+                  onPressed: () {
+                    final item = world.itemFor(c);
+                    context.library.rememberExtra(item);
+                    openMultiView(context, add: item);
+                  },
+                ),
               IconButton(
                 tooltip: favorite ? tr('Retirer des favoris') : tr('Ajouter aux favoris du Direct'),
                 icon: Icon(favorite ? Icons.star_rounded : Icons.star_outline_rounded, color: favorite ? KPalette.orange : KPalette.ink38),
@@ -585,6 +618,9 @@ class _ChannelCard extends StatelessWidget {
 class TvWorldScreen extends StatefulWidget {
   const TvWorldScreen({super.key});
 
+  /// Touche Retour : referme d'abord le lecteur du Monde.
+  static bool Function()? onBack;
+
   @override
   State<TvWorldScreen> createState() => _TvWorldScreenState();
 }
@@ -592,11 +628,41 @@ class TvWorldScreen extends StatefulWidget {
 class _TvWorldScreenState extends State<TvWorldScreen> {
   String _checkedKey = '';
 
+  /// Lecteur plein écran du Monde (Haut / Bas : zapping dans la liste, Retour : revient à la liste).
+  bool _player = false;
+
   @override
   void initState() {
     super.initState();
     final world = WorldTv.shared;
     if (!world.isLoaded && !world.loading) world.refresh();
+    TvWorldScreen.onBack = _back;
+  }
+
+  @override
+  void dispose() {
+    if (TvWorldScreen.onBack == _back) TvWorldScreen.onBack = null;
+    super.dispose();
+  }
+
+  bool _back() {
+    if (!_player) return false;
+    context.playback.stop();
+    setState(() => _player = false);
+    return true;
+  }
+
+  KeyEventResult _playerKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    if (event.logicalKey == LogicalKeyboardKey.arrowUp || event.logicalKey == LogicalKeyboardKey.channelUp) {
+      zapChannel(context, -1);
+      return KeyEventResult.handled;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.arrowDown || event.logicalKey == LogicalKeyboardKey.channelDown) {
+      zapChannel(context, 1);
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
   }
 
   List<(String, String, WorldCountry?, IconData?, bool, VoidCallback)> _sideEntries(BuildContext context) {
@@ -661,8 +727,11 @@ class _TvWorldScreenState extends State<TvWorldScreen> {
     return Scaffold(
       backgroundColor: KPalette.night,
       body: ListenableBuilder(
-        listenable: Listenable.merge([world, context.library]),
+        listenable: Listenable.merge([world, context.library, context.playback]),
         builder: (context, _) {
+          if (_player && worldPlaying(context)) {
+            return Focus(autofocus: true, onKeyEvent: _playerKey, child: const PlayerPane(tvMode: true));
+          }
           if (!world.isLoaded) {
             return Center(
               child: world.loading
@@ -723,7 +792,10 @@ class _TvWorldScreenState extends State<TvWorldScreen> {
                           final c = list[i];
                           final favorite = context.library.isFavorite(c.itemId);
                           return _TvItem(
-                            onSelect: () => playWorldChannel(context, c),
+                            onSelect: () {
+                              playWorldChannel(context, c, list);
+                              setState(() => _player = true);
+                            },
                             onLongSelect: () => toggleWorldFavorite(context, c),
                             builder: (focused) => Opacity(
                               opacity: world.liveOf(c) == WorldLive.offline ? 0.5 : 1,

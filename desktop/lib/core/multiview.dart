@@ -227,7 +227,7 @@ class MultiViewController extends ChangeNotifier {
     return user.isEmpty ? s.name : '${s.name} · $user';
   }
 
-  List<Source> get liveSources => library?.selectableSources ?? const [];
+  List<Source> get liveSources => library?.multiviewSources ?? const [];
 
   /// Nombre d'écrans possible : somme des connexions des sources, 4 au plus.
   int get maxScreens => liveSources.fold<int>(0, (n, s) => n + settings.multiviewLimit(s)).clamp(1, 4);

@@ -116,7 +116,7 @@ struct IOSHomeView: View {
     @State private var results: [MediaItem] = []
 
     private var resumeCount: Int {
-        store.recentIDs.compactMap { store.item(id: $0) }.filter { $0.kind != .live && watch.inResume($0.id) }.count
+        store.recentIDs.compactMap { store.shownItem(id: $0) }.filter { $0.kind != .live && watch.inResume($0.id) }.count
     }
 
     var body: some View {
@@ -128,7 +128,7 @@ struct IOSHomeView: View {
                         header
                         searchField
                         if query.kastideoSearchKey.isEmpty {
-                            if !store.hasSources {
+                            if !store.sources.contains(where: \.isEnabled) {
                                 welcome
                             } else {
                                 if store.isBusy && store.itemsByKind.isEmpty {
@@ -275,6 +275,21 @@ struct IOSHomeView: View {
                 Label("Ajouter une source", systemImage: "plus.circle.fill").frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent).controlSize(.large).tint(IOSBrand.magenta)
+            // Sans abonnement : les Chaînes du monde fonctionnent seules.
+            Button {
+                WorldStore.shared.enabled = true
+                ui.tab = .world
+            } label: {
+                Label("Chaînes du monde", systemImage: "globe.europe.africa.fill").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent).controlSize(.large).tint(Color(red: 0.05, green: 0.55, blue: 0.42))
+            if store.hasSources {
+                Text("Toutes vos sources sont désactivées").font(.footnote.weight(.semibold))
+                Button { ui.tab = .settingsContent } label: {
+                    Label("Gérer les sources", systemImage: "slider.horizontal.3").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered).controlSize(.large).tint(.white)
+            }
             Button { store.addDemoSource() } label: {
                 Label("Essayer la démo", systemImage: "play.circle").frame(maxWidth: .infinity)
             }

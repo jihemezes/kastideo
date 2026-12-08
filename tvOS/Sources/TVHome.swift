@@ -15,13 +15,21 @@ struct TVHomeView: View {
             .sorted { $0.value.updatedAt > $1.value.updatedAt }
             .compactMap { store.item(id: $0.key) }
     }
-    private var recentItems: [MediaItem] { store.recentIDs.compactMap { store.item(id: $0) } }
-    private var favoriteItems: [MediaItem] { store.favoriteIDs.compactMap { store.item(id: $0) } }
+    private var recentItems: [MediaItem] { store.recentIDs.compactMap { store.shownItem(id: $0) } }
+    private var favoriteItems: [MediaItem] { store.favoriteIDs.compactMap { store.shownItem(id: $0) } }
 
     var body: some View {
-        if !store.hasSources {
+        if !store.sources.contains(where: \.isEnabled) {
             VStack(spacing: 30) {
-                TVEmptyView(text: String(localized: "Bienvenue dans Kastideo. Ajoutez une source dans Réglages (ou depuis votre téléphone)."))
+                TVEmptyView(text: store.hasSources ? String(localized: "Toutes vos sources sont désactivées")
+                            : String(localized: "Bienvenue dans Kastideo. Ajoutez une source dans Réglages (ou depuis votre téléphone)."))
+                // Sans abonnement : les Chaînes du monde fonctionnent seules.
+                Button {
+                    WorldStore.shared.enabled = true
+                    ui.tab = 9
+                } label: {
+                    Label("Chaînes du monde", systemImage: "globe.europe.africa.fill").font(.title3.weight(.semibold)).padding(.horizontal, 20)
+                }
                 Button { store.addDemoSource() } label: {
                     Label("Essayer la démo", systemImage: "play.circle").font(.title3.weight(.semibold)).padding(.horizontal, 20)
                 }

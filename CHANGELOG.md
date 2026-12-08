@@ -3,6 +3,13 @@
 Toutes les évolutions notables de Kastideo sont consignées ici.
 Les notes de chaque version sont reprises automatiquement dans la GitHub Release correspondante.
 
+## [1.19.12] - 2026-12-08
+
+- **Chaînes du monde indépendantes des abonnements** : la chaîne se lit dans le **lecteur propre à l'écran Chaînes du monde** (plus de passage par le Direct de l'abonnement) ; le zapping reste dans la liste du Monde ; un enregistrement en cours sur l'abonnement ne bloque plus une chaîne du monde. Le Journal indique l'adresse réellement lue.
+- **MultiVue** : les Chaînes du monde y sont proposées comme une source à part (jusqu'à 4 écrans), à côté de la chaîne de l'abonnement. Image dans l'image comme pour les autres chaînes.
+- **Sans abonnement** (aucune source ou toutes désactivées) : l'écran de bienvenue propose **Chaînes du monde**.
+- **Activer / désactiver une source d'un clic** sur toutes les versions : interrupteur dans la liste des sources ; une source désactivée est grisée avec l'étiquette « Désactivée », n'est plus actualisée, et ses favoris et récents sont masqués jusqu'à sa réactivation.
+
 ## [1.19.11] - 2026-12-08
 
 - **Chaînes du monde (iptv-org)** sur Mac, iPhone / iPad et Apple TV (déjà sur Windows, Linux et Android) : nouvelle source à activer dans **Réglages > Sources** (iPhone / iPad : Réglages > Contenu ; Apple TV : Réglages). Des milliers de chaînes gratuites du monde entier, tirées de la base libre iptv-org. Une fois activée, la tuile **Chaînes du monde** apparaît à l'accueil (Mac : aussi dans la barre latérale ; Apple TV : onglet **Monde**).

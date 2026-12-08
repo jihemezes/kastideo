@@ -271,8 +271,8 @@ struct IOSMultiViewPicker: View {
     @State private var query = ""
 
     private func inSource(_ item: MediaItem) -> Bool { item.kind == .live && (slot.sourceID == nil || item.sourceID == slot.sourceID) }
-    private var favorites: [MediaItem] { store.favoriteIDs.compactMap { store.item(id: $0) }.filter(inSource) }
-    private var recents: [MediaItem] { store.recentIDs.compactMap { store.item(id: $0) }.filter(inSource) }
+    private var favorites: [MediaItem] { store.favoriteIDs.compactMap { store.shownItem(id: $0) }.filter(inSource) }
+    private var recents: [MediaItem] { store.recentIDs.compactMap { store.shownItem(id: $0) }.filter(inSource) }
 
     private var title: String {
         slot.sourceID.flatMap { store.source(id: $0) }.map(MultiViewKeys.accountLabel) ?? String(localized: "Choisir une chaîne")

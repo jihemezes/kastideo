@@ -154,12 +154,18 @@ class _MiniPlayer extends StatelessWidget {
         final landscape = MediaQuery.orientationOf(context) == Orientation.landscape;
         final live = item.kind == MediaKind.live;
         final classicLive = live && navigation.screen == Screen.live && context.settings.interfaceFor(MediaKind.live) != InterfaceStyle.cinema;
-        final visible = navigation.showPlayer || classicLive || navigation.theater || landscape || navigation.screen == Screen.multiview;
+        final worldHere = item.sourceId == WorldTv.sourceId && navigation.screen == Screen.world;
+        final visible = worldHere || navigation.showPlayer || classicLive || navigation.theater || landscape || navigation.screen == Screen.multiview;
         if (visible) return const SizedBox.shrink();
         return Material(
           color: KPalette.panel,
           child: InkWell(
             onTap: () {
+              // Chaîne du monde : on revient à l'écran Monde (son lecteur), pas au Direct de l'abonnement.
+              if (item.sourceId == WorldTv.sourceId) {
+                navigation.go(Screen.world);
+                return;
+              }
               navigation.go(screenFor(item.kind));
               if (!live) navigation.select(item.kind, item);
               navigation.openPlayer();

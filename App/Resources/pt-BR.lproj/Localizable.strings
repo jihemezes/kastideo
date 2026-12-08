@@ -1526,3 +1526,7 @@
 "La tuile « Chaînes du monde » apparaît à l'accueil quand la source est activée." = "O bloco “Canais do mundo” aparece no início quando a fonte está ativada.";
 "Monde" = "Mundo";
 "Parcourir" = "Navegar";
+"Désactivée" = "Desativada";
+"Toutes vos sources sont désactivées" = "Todas as suas fontes estão desativadas";
+"Gérer les sources" = "Gerenciar as fontes";
+"Activée : %@" = "Ativada: %@";

@@ -108,7 +108,9 @@ struct TVWorldView: View {
         let favorite = store.isFavorite(channel.itemID)
         return Button {
             guard let item = world.remember(channel, in: store) else { return }
-            let zap = list.compactMap { world.mediaItem($0) }
+            world.zapChannels = list
+            world.logPlay(item)
+            let zap = world.zapItems
             ui.play(item, list: zap, playback: playback)
         } label: {
             HStack(spacing: 18) {

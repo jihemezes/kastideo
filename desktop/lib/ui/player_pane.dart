@@ -112,7 +112,7 @@ class _PlayerPaneState extends State<PlayerPane> {
       (Icons.aspect_ratio_rounded, tr('Format'), () => tvChooseFormat(context, pops: 1)),
       if (!live && current != null && (current.stream ?? '').startsWith('http')) (Icons.download_rounded, tr('Télécharger'), () => tvDownload(context, current)),
       if (live) (recording ? Icons.stop_circle_rounded : Icons.fiber_manual_record_rounded, recording ? tr('Arrêter') : tr('Enregistrer'), () => toggleRecording(context)),
-      if (live && context.settings.multiviewAvailableFor(context.library.selectableSources)) (Icons.grid_view_rounded, tr('MultiVue'), () => openTvMultiView(context, add: current)),
+      if (live && context.settings.multiviewAvailableFor(context.library.multiviewSources)) (Icons.grid_view_rounded, tr('MultiVue'), () => openTvMultiView(context, add: current)),
       if (isEpisode) (Icons.skip_next_rounded, tr('Suivant'), () => tvNextEpisode(context)),
       if (isEpisode) (Icons.video_library_rounded, tr('Épisodes'), () => tvEpisodeList(context, pops: 1)),
       (Icons.more_horiz_rounded, tr('Options'), () => openTvPlayerOptions(context)),

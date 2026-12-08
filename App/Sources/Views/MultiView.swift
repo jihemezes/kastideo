@@ -301,8 +301,8 @@ struct MultiViewChannelPicker: View {
     private var sourceID: UUID? { slot?.sourceID }
 
     private func inSource(_ item: MediaItem) -> Bool { item.kind == .live && (sourceID == nil || item.sourceID == sourceID) }
-    private var favorites: [MediaItem] { store.favoriteIDs.compactMap { store.item(id: $0) }.filter(inSource) }
-    private var recents: [MediaItem] { store.recentIDs.compactMap { store.item(id: $0) }.filter(inSource) }
+    private var favorites: [MediaItem] { store.favoriteIDs.compactMap { store.shownItem(id: $0) }.filter(inSource) }
+    private var recents: [MediaItem] { store.recentIDs.compactMap { store.shownItem(id: $0) }.filter(inSource) }
 
     var body: some View {
         let key = query.kastideoSearchKey

@@ -471,6 +471,15 @@ Kastideo peut afficher des milliers de chaînes gratuites du monde entier, tiré
 
 Cliquez sur une chaîne pour la regarder dans le lecteur du Direct.
 
+### Lecture, MultiVue et image dans l'image
+
+- Une chaîne du monde se lit **dans l'écran Chaînes du monde** (lecteur en haut ; plein écran sur Apple TV et Android TV), jamais par le Direct de votre abonnement : son flux public ne prend **aucune connexion** de l'abonnement.
+- Chaîne précédente / suivante : on zappe dans la liste du Monde affichée.
+- **MultiVue** : les Chaînes du monde y apparaissent comme une source à part (jusqu'à 4 écrans), à côté d'une chaîne de votre abonnement.
+- L'image dans l'image fonctionne comme pour les autres chaînes.
+- Les Chaînes du monde fonctionnent **sans aucun abonnement** : l'écran de bienvenue propose un bouton **Chaînes du monde**.
+- Le Journal indique l'adresse réellement lue (« lue depuis … »). Certaines chaînes françaises passent par les mêmes serveurs de diffusion que des abonnements IPTV : c'est normal, la connexion de l'abonnement n'est pas utilisée.
+
 ### En ligne ou hors ligne
 
 Chaque nuit, la liste est testée : les chaînes qui ne répondent pas sont masquées. Kastideo teste aussi, depuis votre appareil, les chaînes affichées (résultat gardé 24 heures) : pastille **verte** en ligne, **grise** hors ligne, **orange** test en cours, contour vide non testée. Les chaînes en ligne passent en tête.

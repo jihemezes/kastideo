@@ -33,11 +33,17 @@ struct TVSettingsView: View {
                             HStack {
                                 VStack(alignment: .leading) {
                                     Text(source.name)
-                                    Text(source.kind.typeLabel).font(.caption).foregroundStyle(.secondary)
+                                    Text(source.isEnabled ? source.kind.typeLabel : String(localized: "Désactivée"))
+                                        .font(.caption).foregroundStyle(.secondary)
                                 }
+                                .opacity(source.isEnabled ? 1 : 0.5)
                                 Spacer()
                                 if store.loading.contains(source.id) { ProgressView() }
                             }
+                        }
+                        // Activer / désactiver la source d'un clic (elle garde ses réglages).
+                        Toggle(isOn: Binding(get: { source.isEnabled }, set: { store.setEnabled(source.id, $0) })) {
+                            Text("Activée : \(source.name)").font(.callout)
                         }
                     }
                     NavigationLink("Ajouter depuis un téléphone (QR code)") { TVRemoteSetupView() }

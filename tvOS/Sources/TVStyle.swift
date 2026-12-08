@@ -127,9 +127,9 @@ extension TVScope {
         switch self {
         case .none, .all: return store.items(for: .all(kind))
         case .favorites:
-            return store.favoriteIDs.compactMap { store.item(id: $0) }.filter { $0.kind == kind || (kind == .series && $0.kind == .episode) }
+            return store.favoriteIDs.compactMap { store.shownItem(id: $0) }.filter { $0.kind == kind || (kind == .series && $0.kind == .episode) }
         case .recents:
-            return store.recentIDs.compactMap { store.item(id: $0) }.filter { $0.kind == kind || (kind == .series && $0.kind == .episode) }
+            return store.recentIDs.compactMap { store.shownItem(id: $0) }.filter { $0.kind == kind || (kind == .series && $0.kind == .episode) }
         case .category(let name): return store.items(for: .category(kind, name))
         }
     }

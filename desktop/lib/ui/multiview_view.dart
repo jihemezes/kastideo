@@ -25,7 +25,7 @@ bool _mainDucked = false;
 /// sauf si elle enregistre (son coupé), comme sur Mac.
 Future<void> openMultiView(BuildContext context, {MediaItem? add}) async {
   final settings = context.settings;
-  if (!settings.multiviewAvailableFor(context.library.selectableSources)) {
+  if (!settings.multiviewAvailableFor(context.library.multiviewSources)) {
     final open = await showKDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(

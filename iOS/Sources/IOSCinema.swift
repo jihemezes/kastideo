@@ -412,10 +412,10 @@ struct IOSCinemaHome: View {
         let kinds: Set<MediaKind> = kind == .series ? [.series, .episode] : [kind]
         let countries = CountryFilter(stored: countryCodes, keepNeutral: countryNeutral)
         let all = store.items(for: .all(kind))
-        let allRecents = store.recentIDs.compactMap { store.item(id: $0) }.filter { kinds.contains($0.kind) }
+        let allRecents = store.recentIDs.compactMap { store.shownItem(id: $0) }.filter { kinds.contains($0.kind) }
         let started = kind == .live ? [] : allRecents.filter { watch.inResume($0.id) }
         let recents = kind == .live ? allRecents : allRecents.filter { !watch.inResume($0.id) }
-        let favorites = store.favoriteIDs.compactMap { store.item(id: $0) }.filter { kinds.contains($0.kind) }
+        let favorites = store.favoriteIDs.compactMap { store.shownItem(id: $0) }.filter { kinds.contains($0.kind) }
         let categories = orderedCategories(countries: countries)
         if all.isEmpty {
             ContentUnavailableView(kind.title, systemImage: "tray",

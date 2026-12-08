@@ -19,15 +19,16 @@ struct RootView: View {
         @Bindable var navigation = navigation
         @Bindable var recordings = recordings
         Group {
-            if store.hasSources {
+            if navigation.browse == .world {
+                // Chaînes du monde : utilisables sans abonnement.
+                WorldRootView()
+            } else if store.sources.contains(where: \.isEnabled) {
                 if navigation.browse == .home {
                     HomeView()
                 } else if navigation.browse == .library {
                     LibraryRootView()
                 } else if navigation.browse == .youtube {
                     YouTubeRootView()
-                } else if navigation.browse == .world {
-                    WorldRootView()
                 } else {
                     MainSplitView()
                 }

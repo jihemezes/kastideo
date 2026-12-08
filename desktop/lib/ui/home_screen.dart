@@ -102,7 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           const SizedBox(height: 26),
                           if (_query.text.searchKey.isEmpty) ...[
                             if (playback.current != null) ...[_nowPlaying(context), const SizedBox(height: 26)],
-                            if (library.sourcesKnown && library.sources.isEmpty) ...[_welcome(context), const SizedBox(height: 26)],
+                            if (library.sourcesKnown && !library.sources.any((s) => s.enabled)) ...[_welcome(context), const SizedBox(height: 26)],
                             _bigTiles(context, tileHeight),
                             const SizedBox(height: 26),
                             _quickButtons(context),
@@ -310,19 +310,32 @@ class _HomeScreenState extends State<HomeScreen> {
       decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(16)),
       child: Builder(builder: (context) {
         final phone = MediaQuery.sizeOf(context).width < 600;
-        final add = FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: KPalette.magenta),
-          onPressed: () => showSettingsDialog(context, tab: SettingsTab.sources, startAdding: true),
-          child: Text(tr('Ajouter une source')),
-        );
+        final library = context.library;
+        final allOff = library.sources.isNotEmpty;
+        final add = Wrap(spacing: 10, runSpacing: 8, alignment: WrapAlignment.end, children: [
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: KPalette.magenta),
+            onPressed: () => showSettingsDialog(context, tab: SettingsTab.sources, startAdding: !allOff),
+            child: Text(allOff ? tr('Gérer les sources') : tr('Ajouter une source')),
+          ),
+          // Sans abonnement : les Chaînes du monde fonctionnent seules.
+          FilledButton.tonalIcon(
+            onPressed: () {
+              WorldTv.shared.setEnabled(true);
+              context.navigation.go(Screen.world);
+            },
+            icon: const Icon(Icons.public_rounded, size: 18),
+            label: Text(tr('Chaînes du monde')),
+          ),
+        ]);
         final info = Row(children: [
         const Icon(Icons.settings_input_antenna_rounded, color: KPalette.orange, size: 30),
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(tr('Aucune source'), style: kTextD(16, weight: FontWeight.w700)),
+            Text(allOff ? tr('Toutes vos sources sont désactivées') : tr('Aucune source'), style: kTextD(16, weight: FontWeight.w700)),
             const SizedBox(height: 2),
-            Text(tr('Ajoutez votre abonnement IPTV (Xtream Codes ou playlist M3U) pour commencer.'),
+            Text(tr('Ajoutez votre abonnement IPTV (Xtream Codes ou playlist M3U), ou regardez tout de suite les chaînes gratuites du monde entier.'),
                 style: kTextD(13, color: Colors.white.withValues(alpha: 0.7))),
           ]),
         ),

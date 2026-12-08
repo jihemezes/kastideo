@@ -471,6 +471,14 @@ Kastideo può mostrare migliaia di canali gratuiti da tutto il mondo, presi dal 
 
 Fai clic su un canale per guardarlo nel lettore della Diretta.
 
+### Riproduzione, MultiVista e picture in picture
+
+- Un canale del mondo si guarda **nella schermata Canali del mondo** (lettore in alto; schermo intero su Apple TV e Android TV), mai tramite la Diretta dell'abbonamento: il suo flusso pubblico non usa **alcuna connessione** dell'abbonamento.
+- Canale precedente / successivo: si cambia nell'elenco del Mondo mostrato.
+- **MultiVista**: i Canali del mondo compaiono come sorgente a parte (fino a 4 schermi), accanto a un canale dell'abbonamento.
+- Il picture in picture funziona come per gli altri canali.
+- I Canali del mondo funzionano **senza abbonamento**: la schermata di benvenuto offre un pulsante **Canali del mondo**.
+
 ### Online o offline
 
 Ogni notte l'elenco viene verificato: i canali che non rispondono vengono nascosti. Kastideo verifica anche dal tuo dispositivo i canali mostrati (risultato conservato 24 ore): punto **verde** online, **grigio** offline, **arancione** verifica in corso, cerchio vuoto non verificato. I canali online vengono prima.

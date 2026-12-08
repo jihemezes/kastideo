@@ -33,7 +33,7 @@ struct IOSGuideView: View {
     private static let hours = [8, 12, 14, 18, 20, 21, 22, 23]
 
     private var effectiveScope: Scope {
-        scope ?? (store.favoriteIDs.contains { store.item(id: $0)?.kind == .live } ? .favorites : .all)
+        scope ?? (store.favoriteIDs.contains { store.shownItem(id: $0)?.kind == .live } ? .favorites : .all)
     }
 
     private var channels: [MediaItem] {

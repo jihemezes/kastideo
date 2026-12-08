@@ -405,7 +405,7 @@ struct TVRootView: View {
     /// À l'ouverture : reprend la dernière chaîne regardée, sinon ouvre le panneau.
     private func startWithLastChannel() {
         if model.currentItem != nil { return }
-        if let last = store.recentIDs.compactMap({ store.item(id: $0) }).first(where: { $0.kind == .live }) {
+        if let last = store.recentIDs.compactMap({ store.shownItem(id: $0) }).first(where: { $0.kind == .live }) {
             model.select(last)
         } else {
             model.openPanel()

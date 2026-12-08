@@ -1526,3 +1526,7 @@
 "La tuile « Chaînes du monde » apparaît à l'accueil quand la source est activée." = "Il riquadro «Canali del mondo» compare nella home quando la sorgente è attiva.";
 "Monde" = "Mondo";
 "Parcourir" = "Sfoglia";
+"Désactivée" = "Disattivata";
+"Toutes vos sources sont désactivées" = "Tutte le sorgenti sono disattivate";
+"Gérer les sources" = "Gestisci le sorgenti";
+"Activée : %@" = "Attiva: %@";

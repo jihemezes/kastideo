@@ -471,6 +471,14 @@ Kastideo kann Tausende kostenlose Sender aus aller Welt anzeigen, aus der freien
 
 Klicke auf einen Sender, um ihn im Live-Player anzusehen.
 
+### Wiedergabe, MultiView und Bild-in-Bild
+
+- Ein Weltsender läuft **im Bildschirm Weltsender** (Player oben; Vollbild auf Apple TV und Android TV), nie über den Live-Bereich deines Abos: Sein öffentlicher Stream belegt **keine Verbindung** des Abos.
+- Vorheriger / nächster Sender: gezappt wird in der angezeigten Weltliste.
+- **MultiView**: Weltsender erscheinen als eigene Quelle (bis zu 4 Bildschirme), neben einem Sender deines Abos.
+- Bild-in-Bild funktioniert wie bei anderen Sendern.
+- Weltsender funktionieren **ohne Abo**: Der Begrüßungsbildschirm bietet eine Schaltfläche **Weltsender**.
+
 ### Online oder offline
 
 Jede Nacht wird die Liste geprüft: Sender ohne Antwort werden ausgeblendet. Kastideo prüft die angezeigten Sender zusätzlich von deinem Gerät aus (Ergebnis 24 Stunden gespeichert): **grüner** Punkt online, **grau** offline, **orange** wird geprüft, leerer Ring nicht geprüft. Online-Sender stehen oben.

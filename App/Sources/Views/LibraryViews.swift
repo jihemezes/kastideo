@@ -303,7 +303,7 @@ struct LibraryHomeView: View {
     var body: some View {
         let scope = navigation.librarySource
         let items = store.libraryItems(source: scope)
-        let resume = store.recentIDs.compactMap { store.item(id: $0) }
+        let resume = store.recentIDs.compactMap { store.shownItem(id: $0) }
             .filter { store.isLibraryItem($0) && (scope == nil || $0.sourceID == scope) && watch.inResume($0.id) }
         let recent = items.filter { $0.added != nil }.sorted { ($0.added ?? .distantPast) > ($1.added ?? .distantPast) }
         let movies = items.filter { $0.kind == .movie && !$0.isPersonalVideo }.sorted(by: byTitle)
