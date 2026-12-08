@@ -6,6 +6,20 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.11</title>
+      <pubDate>Tue, 08 Dec 2026 06:15:35 GMT</pubDate>
+      <sparkle:version>105</sparkle:version>
+      <sparkle:shortVersionString>1.19.11</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Chaînes du monde (iptv-org)&lt;/b&gt; sur Mac, iPhone / iPad et Apple TV (déjà sur Windows, Linux et Android) : nouvelle source à activer dans &lt;b&gt;Réglages &amp;gt; Sources&lt;/b&gt; (iPhone / iPad : Réglages &amp;gt; Contenu ; Apple TV : Réglages). Des milliers de chaînes gratuites du monde entier, tirées de la base libre iptv-org. Une fois activée, la tuile &lt;b&gt;Chaînes du monde&lt;/b&gt; apparaît à l&amp;#x27;accueil (Mac : aussi dans la barre latérale ; Apple TV : onglet &lt;b&gt;Monde&lt;/b&gt;).&lt;/li&gt;
+&lt;li&gt;Écran façon TV Garden : &lt;b&gt;pays avec drapeaux&lt;/b&gt; (France par défaut), &lt;b&gt;catégories&lt;/b&gt; traduites, &lt;b&gt;langues&lt;/b&gt;, &lt;b&gt;favoris&lt;/b&gt;, recherche dans tous les pays, pastilles de catégorie.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;En ligne / hors ligne&lt;/b&gt; : liste testée chaque nuit (GitHub Actions) et test des chaînes affichées depuis l&amp;#x27;appareil (24 h) ; chaînes hors ligne masquées (« Hors ligne aussi » pour les voir) ; pastille verte, grise ou orange.&lt;/li&gt;
+&lt;li&gt;L&amp;#x27;étoile ajoute la chaîne aux &lt;b&gt;favoris du Direct&lt;/b&gt; ; contenus adultes selon le réglage existant. Sur Apple TV, Haut / Bas zappe dans la liste affichée et un appui long sur OK met en favori.&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.11/Kastideo-1.19.11.dmg" length="49973689" type="application/octet-stream" sparkle:edSignature="3AXKHHeLsiQVgHCbuZuCWy2Icqt6ljSADCjmxjqDfrsOex0efl+jHIJsvZeT19BFnKEI7s1vNxgEI2HDO1z7Ag==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.10</title>
       <pubDate>Sat, 05 Dec 2026 13:18:28 GMT</pubDate>
       <sparkle:version>104</sparkle:version>
@@ -430,15 +444,6 @@
 &lt;li&gt;Nouvelle page d&amp;#x27;aide « Diffuser sur un téléviseur ». Fonction non testée avec un vrai téléviseur : vos retours sont bienvenus.&lt;/li&gt;
 &lt;/ul&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.0/Kastideo-1.7.0.dmg" length="47635275" type="application/octet-stream" sparkle:edSignature="tGULS/YV3i7agXhN93I2CGFM8Opqszi8VWDx6dR7rauU9N4k5etTLZQFBBlQxrkvK2QjtyRvU/2vFaSzZ4XBDw==" />
-    </item>
-    <item>
-      <title>Kastideo 1.6.1</title>
-      <pubDate>Fri, 30 Oct 2026 21:31:45 GMT</pubDate>
-      <sparkle:version>62</sparkle:version>
-      <sparkle:shortVersionString>1.6.1</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;Correctif de compilation de la 1.6.0&lt;/b&gt; (aide). Aucune autre nouveauté.&lt;/p&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.6.1/Kastideo-1.6.1.dmg" length="48035790" type="application/octet-stream" sparkle:edSignature="VheBk96CRqySY+5k5GZ4L8MbJi4poA/wrt4WeDKw/pp0FFjab+i2XdkzLchEk/Dqe5YBDlJfG6vSf5CtEQ3PCA==" />
     </item>
   </channel>
 </rss>
