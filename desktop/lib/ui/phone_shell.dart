@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
 import '../app_state.dart';
+import '../core/world_tv.dart';
 import '../core/device.dart';
 import '../core/models.dart';
 import '../core/settings.dart';
@@ -124,6 +125,7 @@ class _PhoneTabBar extends StatelessWidget {
               item(Icons.smart_display_rounded, 'YouTube', () => navigation.go(Screen.youtube)),
               item(Icons.radio_button_checked_rounded, tr('Enregistrements'), () => navigation.go(Screen.recordings)),
               if (library.hasLibrary) item(Icons.video_library_rounded, tr('Mes vidéos'), () => navigation.go(Screen.library)),
+              if (WorldTv.shared.enabled) item(Icons.public_rounded, tr('Chaînes du monde'), () => navigation.go(Screen.world)),
               const Divider(height: 1),
               item(Icons.settings_rounded, tr('Réglages'), () => showSettingsDialog(context)),
               item(Icons.help_outline_rounded, tr('Aide'), () => showHelpDialog(context, page: helpPageFor(navigation.screen))),

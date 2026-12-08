@@ -2,6 +2,17 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.11-android47 / desktop10] - 2026-12-07
+
+**Chaînes du monde (iptv-org)** — Windows, Linux, Android téléphone et Android TV :
+
+- Nouvelle source à activer dans **Réglages > Sources** : des milliers de chaînes gratuites du monde entier tirées de la base libre iptv-org (même liste que TV Garden). Quand elle est activée, la tuile **Chaînes du monde** apparaît sur l'accueil (téléphone : aussi dans l'onglet Plus ; TV : 5e tuile).
+- Écran façon TV Garden : pays avec drapeaux (France par défaut), catégories traduites, langues, favoris, recherche dans tous les pays, pastilles de catégorie par pays. Écran dédié à la télécommande sur Android TV (appui long sur OK : favori).
+- **En ligne / hors ligne** : liste testée chaque nuit par GitHub Actions (nouveau workflow `world-data.yml`, branche `world-data`), plus test des chaînes affichées depuis l'appareil (gardé 24 h) ; hors ligne masquées par défaut (« Hors ligne aussi » pour les voir), pastille verte / grise / orange.
+- Étoile : la chaîne rejoint les **favoris du Direct**. Logos iptv-org. Contenus adultes selon le réglage existant.
+- Secours : si la liste préparée est injoignable, elle est construite directement depuis l'API iptv-org (sans état en ligne). Cache 24 h.
+- Aide (6 langues) : nouvelle page « Chaînes du monde ».
+
 ## [1.19.10-android46] - 2026-12-06
 
 Correctifs smartphone (captures de l'utilisateur) :

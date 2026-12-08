@@ -5,6 +5,7 @@ import 'tv_marquee.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
+import '../core/world_tv.dart';
 import '../core/help.dart';
 import '../core/models.dart';
 import '../core/text.dart';
@@ -113,7 +114,7 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
     final nav = context.navigation;
     final library = context.library;
     if (row == 'tiles') {
-      final screens = [Screen.live, Screen.movies, Screen.series, if (library.hasLibrary) Screen.library];
+      final screens = [Screen.live, Screen.movies, Screen.series, if (library.hasLibrary) Screen.library, if (WorldTv.shared.enabled) Screen.world];
       nav.go(screens[_col.clamp(0, screens.length - 1)]);
     } else if (row == 'rail') {
       tvOpenItem(context, _rail[_col.clamp(0, _rail.length - 1)]);
@@ -153,11 +154,11 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
   Widget build(BuildContext context) {
     final library = context.library;
     return ListenableBuilder(
-      listenable: Listenable.merge([library, context.watch]),
+      listenable: Listenable.merge([library, context.watch, WorldTv.shared]),
       builder: (context, _) {
         final watch = context.watch;
         _rail = [for (final i in library.recents) if (i.kind != MediaKind.live && watch.inResume(i.id)) i].take(12).toList();
-        _tiles = library.hasLibrary ? 4 : 3;
+        _tiles = 3 + (library.hasLibrary ? 1 : 0) + (WorldTv.shared.enabled ? 1 : 0);
         if (!_placed && library.sourcesKnown) {
           _placed = true;
           // Sans source : le curseur commence sur Réglages, pour ajouter la première.
@@ -172,6 +173,7 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
           (tr('Films'), Icons.movie_rounded, '${library.items(MediaKind.movie).length} ${tr('films')}', const [Color(0xFF6B3FD6), Color(0xFFD02F8A)]),
           (tr('Séries'), Icons.video_library_rounded, '${library.items(MediaKind.series).length} ${tr('séries')}', const [Color(0xFF3C4BD8), Color(0xFF6B3FD6)]),
           if (library.hasLibrary) (tr('Mes vidéos'), Icons.folder_rounded, '${library.libraryItems().length}', const [Color(0xFF1E8E7E), Color(0xFF3C4BD8)]),
+          if (WorldTv.shared.enabled) (tr('Chaînes du monde'), Icons.public_rounded, WorldTv.shared.isLoaded ? '${WorldTv.shared.countries.length} ${tr('pays')}' : 'iptv-org', const [Color(0xFF0E8C6B), Color(0xFF2B6CD8)]),
         ];
         final buttons = [
           (Icons.search_rounded, tr('Recherche')),
@@ -218,7 +220,7 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Icon(tiles[i].$2, size: 38, color: Colors.white),
                             const Spacer(),
-                            Text(tiles[i].$1, style: kTextD(30, weight: FontWeight.w800)),
+                            FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(tiles[i].$1, style: kTextD(30, weight: FontWeight.w800))),
                             Text(tiles[i].$3, style: kTextD(16, color: Colors.white70)),
                           ]),
                         ),

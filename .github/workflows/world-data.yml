@@ -1,0 +1,41 @@
+# Chaînes du monde : chaque nuit, construit la liste iptv-org filtrée (flux testés) et la publie sur la branche
+# world-data (fichier world.json). L'application la lit à l'adresse :
+#   https://raw.githubusercontent.com/jihemezes/kastideo/world-data/world.json
+# La branche world-data est réécrite à chaque fois (un seul commit) : elle ne touche jamais main ni les tags,
+# et ne déclenche aucune autre compilation.
+name: World data
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: world-data
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Construire et tester les flux
+        run: python3 scripts/world_build.py --out /tmp/world.json --check --workers 64
+      - name: Publier sur la branche world-data
+        run: |
+          mkdir /tmp/pub && cd /tmp/pub
+          git init -q -b world-data
+          cp /tmp/world.json .
+          printf '# Chaînes du monde (Kastideo)\n\nListe générée chaque nuit depuis la base libre [iptv-org](https://github.com/iptv-org/iptv) par `scripts/world_build.py`.\nKastideo est un lecteur : il ne fournit ni n’héberge aucun flux.\n' > README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Chaînes du monde $(date -u +%Y-%m-%d)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" world-data

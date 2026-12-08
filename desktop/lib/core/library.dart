@@ -456,6 +456,11 @@ class LibraryStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Garde un élément qui ne vient d'aucune source (chaînes du monde) pour les favoris et les récents.
+  void rememberExtra(MediaItem item) {
+    if (_byId[item.id] == null) _extras[item.id] = item;
+  }
+
   void noteRecent(MediaItem item) {
     recentIds
       ..remove(item.id)

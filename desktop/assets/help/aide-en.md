@@ -452,6 +452,45 @@ In **Sports**, a second row filters by **discipline**: Football, Rugby, Tennis, 
 Sidebar > **Themes**: **Right now**, **Tonight** (8–11 pm) or **Channels**, filtered by theme (Sport, News, Movies, Kids, Documentaries…) and, for sport, by discipline. One version per channel (FHD, HD or SD depending on your connection). Right-click: channel version, **channel theme** (to fix the classification), favorites, edit the channel.
 <!--/pc-->
 
+## World channels (iptv-org) {#chaines-du-monde}
+
+<!--pc-->
+Kastideo can show thousands of free channels from around the world, taken from the open **iptv-org** database (an open-source project listing streams that channels broadcast publicly themselves). Kastideo neither provides nor hosts any stream.
+
+### Turn on the source
+
+1. Open **Settings > Sources**.
+2. Turn on **World channels (iptv-org)**.
+3. The **World channels** tile appears on the home screen (on a phone: also in the **More** tab). Turn the source off to remove it.
+
+### Browse
+
+- **Countries**: countries with their flag and number of channels; France opens by default. Chips filter by category (News, Sport, Kids…).
+- **Categories** and **Languages**: every channel of a category or language, whatever the country.
+- **Favorites**: your favorite world channels.
+- The search field at the top looks for a channel in every country.
+
+Click a channel to watch it in the Live player.
+
+### Online or offline
+
+Every night the list is checked: channels that do not answer are hidden. Kastideo also checks the displayed channels from your device (result kept 24 hours): **green** dot online, **grey** offline, **orange** checking, empty ring not checked. Online channels come first.
+
+- **Offline too** shows hidden channels.
+- The **Check again** button checks the displayed channels again.
+- Some channels can only be watched from their own country (geo-blocking): they may be online at night and offline for you, or the other way round.
+
+### Favorites
+
+The star (or a long press; on the TV, a long press on OK) adds the channel to **Live favorites**, next to your other favorite channels.
+
+### Good to know
+
+- Adult content follows the **Show adult content** setting.
+- The list is kept 24 hours; **Settings > Sources > Refresh list** reloads it.
+- No TV guide for these channels yet.
+<!--/pc-->
+
 # Playback
 
 ## The essentials {#lecture}

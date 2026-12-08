@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'tv_marquee.dart';
 
+import '../core/world_tv.dart';
 import '../app_state.dart';
 import '../theme.dart';
 import '../version.dart';
@@ -127,7 +128,7 @@ class _TvPanelHostState extends State<TvPanelHost> with TvKeys<TvPanelHost> {
       },
       child: TvBackground(
         child: ListenableBuilder(
-          listenable: Listenable.merge([context.library, context.settings]),
+          listenable: Listenable.merge([context.library, context.settings, WorldTv.shared]),
           builder: (context, _) => LayoutBuilder(builder: (context, box) {
             _inner = context;
             final w = box.maxWidth;

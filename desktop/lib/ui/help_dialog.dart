@@ -24,6 +24,7 @@ String helpPageFor(Screen screen) => switch (screen) {
       Screen.multiview => 'multivue',
       Screen.library => 'mes-videos',
       Screen.youtube => 'youtube',
+      Screen.world => 'chaines-du-monde',
     };
 
 /// Lien discret « Comment faire ? » qui ouvre l'aide à une page précise.

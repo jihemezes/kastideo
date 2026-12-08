@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
+import '../core/world_tv.dart';
 import '../core/models.dart';
 import '../core/paths.dart' show sizeText;
 import '../core/settings.dart' show InterfaceStyle;
@@ -90,8 +91,18 @@ void _openSources(BuildContext context) {
       footer: tr('OK ouvre les actions de la source.'),
       entries: (context) {
         final sources = context.library.sources;
-        if (sources.isEmpty) return [TvEntry(tr('Aucune source'), null)];
+        final world = WorldTv.shared;
         return [
+          TvEntry(tr('Chaînes du monde (iptv-org)'), (c) => world.setEnabled(!world.enabled), detail: _yes(world.enabled), icon: Icons.public_rounded),
+          if (world.enabled) ...[
+            TvEntry(tr('Afficher aussi les chaînes hors ligne'), (c) => world.setShowOffline(!world.showOffline), detail: _yes(world.showOffline)),
+            TvEntry(tr('Tester les chaînes affichées depuis cet appareil'), (c) => world.setCheckOnDevice(!world.checkOnDevice), detail: _yes(world.checkOnDevice)),
+            TvEntry(tr('Actualiser la liste'), (c) {
+              world.refresh(force: true);
+              _toast(c, tr('Actualisation en cours…'));
+            }, icon: Icons.refresh_rounded),
+          ],
+          if (sources.isEmpty) TvEntry(tr('Aucune source'), null),
           for (final s in List.of(sources))
             TvEntry(s.name, (c) => _openSource(c, s), detail: s.enabled ? null : tr('Désactivée')),
         ];

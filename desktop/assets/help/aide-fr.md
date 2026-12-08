@@ -452,6 +452,45 @@ Dans **Sport**, une seconde rangée filtre par **discipline** : Football, Rugby,
 Barre latérale > **Thèmes** : **En ce moment**, **Ce soir** (20 h – 23 h) ou **Chaînes**, filtrés par thème (Sport, Info, Films, Jeunesse, Documentaires…) et, pour le sport, par discipline. Une seule version par chaîne (FHD, HD ou SD selon la connexion). Clic droit : version de la chaîne, **thème de la chaîne** (pour corriger le classement), favoris, modifier la chaîne.
 <!--/pc-->
 
+## Chaînes du monde (iptv-org) {#chaines-du-monde}
+
+<!--pc-->
+Kastideo peut afficher des milliers de chaînes gratuites du monde entier, tirées de la base libre **iptv-org** (projet open source qui recense les flux diffusés publiquement par les chaînes elles-mêmes). Kastideo ne fournit ni n'héberge aucun flux.
+
+### Activer la source
+
+1. Ouvrez **Réglages > Sources**.
+2. Activez **Chaînes du monde (iptv-org)**.
+3. La tuile **Chaînes du monde** apparaît sur l'accueil (sur téléphone : aussi dans l'onglet **Plus**). Désactivez la source pour la retirer.
+
+### Parcourir
+
+- **Pays** : liste des pays avec leur drapeau et le nombre de chaînes ; la France s'ouvre par défaut. Des pastilles filtrent par catégorie (Info, Sport, Jeunesse…).
+- **Catégories** et **Langues** : toutes les chaînes d'une catégorie ou d'une langue, quel que soit le pays.
+- **Favoris** : vos chaînes du monde favorites.
+- La recherche du haut cherche une chaîne dans tous les pays.
+
+Cliquez sur une chaîne pour la regarder dans le lecteur du Direct.
+
+### En ligne ou hors ligne
+
+Chaque nuit, la liste est testée : les chaînes qui ne répondent pas sont masquées. Kastideo teste aussi, depuis votre appareil, les chaînes affichées (résultat gardé 24 heures) : pastille **verte** en ligne, **grise** hors ligne, **orange** test en cours, contour vide non testée. Les chaînes en ligne passent en tête.
+
+- **Hors ligne aussi** affiche les chaînes masquées.
+- Le bouton **Retester** relance le test des chaînes affichées.
+- Certaines chaînes ne sont visibles que depuis leur pays (géo-restriction) : elles peuvent être en ligne la nuit et hors ligne chez vous, ou l'inverse.
+
+### Favoris
+
+L'étoile (ou un appui long ; sur la télévision, un appui long sur OK) ajoute la chaîne aux **favoris du Direct** : vous la retrouvez avec vos autres chaînes favorites.
+
+### Bon à savoir
+
+- Les contenus adultes suivent le réglage **Afficher les contenus adultes**.
+- La liste est gardée 24 heures ; **Réglages > Sources > Actualiser la liste** la recharge.
+- Pas de guide TV pour ces chaînes pour le moment.
+<!--/pc-->
+
 # Lecture
 
 ## L'essentiel {#lecture}

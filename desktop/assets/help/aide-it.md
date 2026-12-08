@@ -452,6 +452,45 @@ In **Sport**, una seconda riga filtra per **disciplina**: Calcio, Rugby, Tennis,
 Barra laterale > **Temi**: **In questo momento**, **Stasera** (20–23) o **Canali**, filtrati per tema (Sport, Notizie, Film, Bambini, Documentari…) e, per lo sport, per disciplina. Una versione per canale (FHD, HD o SD in base alla tua connessione). Clic destro: versione del canale, **tema del canale** (per correggere la classificazione), preferiti, modifica del canale.
 <!--/pc-->
 
+## Canali del mondo (iptv-org) {#chaines-du-monde}
+
+<!--pc-->
+Kastideo può mostrare migliaia di canali gratuiti da tutto il mondo, presi dal database libero **iptv-org** (progetto open source che raccoglie i flussi trasmessi pubblicamente dai canali stessi). Kastideo non fornisce né ospita alcun flusso.
+
+### Attivare la sorgente
+
+1. Apri **Impostazioni > Sorgenti**.
+2. Attiva **Canali del mondo (iptv-org)**.
+3. Il riquadro **Canali del mondo** compare nella home (sul telefono: anche nella scheda **Altro**). Disattiva la sorgente per toglierlo.
+
+### Sfogliare
+
+- **Paesi**: paesi con bandiera e numero di canali; la Francia si apre per impostazione predefinita. Le pastiglie filtrano per categoria (Notizie, Sport, Bambini…).
+- **Categorie** e **Lingue**: tutti i canali di una categoria o lingua, qualunque sia il paese.
+- **Preferiti**: i tuoi canali del mondo preferiti.
+- La ricerca in alto cerca un canale in tutti i paesi.
+
+Fai clic su un canale per guardarlo nel lettore della Diretta.
+
+### Online o offline
+
+Ogni notte l'elenco viene verificato: i canali che non rispondono vengono nascosti. Kastideo verifica anche dal tuo dispositivo i canali mostrati (risultato conservato 24 ore): punto **verde** online, **grigio** offline, **arancione** verifica in corso, cerchio vuoto non verificato. I canali online vengono prima.
+
+- **Anche offline** mostra i canali nascosti.
+- Il pulsante **Riprova** verifica di nuovo i canali mostrati.
+- Alcuni canali sono visibili solo dal loro paese (geoblocco).
+
+### Preferiti
+
+La stella (o una pressione lunga; sulla TV, una pressione lunga su OK) aggiunge il canale ai **preferiti della Diretta**.
+
+### Da sapere
+
+- I contenuti per adulti seguono l'impostazione **Mostra contenuti per adulti**.
+- L'elenco viene conservato 24 ore; **Impostazioni > Sorgenti > Aggiorna l'elenco** lo ricarica.
+- Per ora nessuna guida TV per questi canali.
+<!--/pc-->
+
 # Riproduzione
 
 ## L'essenziale {#lecture}

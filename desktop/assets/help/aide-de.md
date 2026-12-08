@@ -452,6 +452,45 @@ Unter **Sport** filtert eine zweite Zeile nach **Disziplin**: Fußball, Rugby, T
 Seitenleiste > **Themen**: **Gerade jetzt**, **Heute Abend** (20–23 Uhr) oder **Sender**, gefiltert nach Thema (Sport, Nachrichten, Filme, Kinder, Dokumentationen …) und beim Sport nach Disziplin. Eine Version pro Sender (FHD, HD oder SD je nach Verbindung). Rechtsklick: Senderversion, **Thema des Senders** (zum Korrigieren der Einordnung), Favoriten, Sender bearbeiten.
 <!--/pc-->
 
+## Weltsender (iptv-org) {#chaines-du-monde}
+
+<!--pc-->
+Kastideo kann Tausende kostenlose Sender aus aller Welt anzeigen, aus der freien Datenbank **iptv-org** (ein Open-Source-Projekt, das Streams sammelt, die die Sender selbst öffentlich verbreiten). Kastideo stellt keine Streams bereit und hostet keine.
+
+### Quelle aktivieren
+
+1. Öffne **Einstellungen > Quellen**.
+2. Aktiviere **Weltsender (iptv-org)**.
+3. Die Kachel **Weltsender** erscheint auf der Startseite (auf dem Telefon auch im Tab **Mehr**). Deaktiviere die Quelle, um sie zu entfernen.
+
+### Durchsuchen
+
+- **Länder**: Länder mit Flagge und Anzahl der Sender; Frankreich öffnet sich standardmäßig. Chips filtern nach Kategorie (Nachrichten, Sport, Kinder…).
+- **Kategorien** und **Sprachen**: alle Sender einer Kategorie oder Sprache, unabhängig vom Land.
+- **Favoriten**: deine Lieblings-Weltsender.
+- Die Suche oben findet einen Sender in allen Ländern.
+
+Klicke auf einen Sender, um ihn im Live-Player anzusehen.
+
+### Online oder offline
+
+Jede Nacht wird die Liste geprüft: Sender ohne Antwort werden ausgeblendet. Kastideo prüft die angezeigten Sender zusätzlich von deinem Gerät aus (Ergebnis 24 Stunden gespeichert): **grüner** Punkt online, **grau** offline, **orange** wird geprüft, leerer Ring nicht geprüft. Online-Sender stehen oben.
+
+- **Auch offline** zeigt die ausgeblendeten Sender.
+- Die Schaltfläche **Erneut prüfen** prüft die angezeigten Sender noch einmal.
+- Manche Sender sind nur im eigenen Land empfangbar (Geoblocking).
+
+### Favoriten
+
+Der Stern (oder langes Drücken; am Fernseher langes Drücken auf OK) fügt den Sender zu den **Live-Favoriten** hinzu.
+
+### Gut zu wissen
+
+- Inhalte für Erwachsene folgen der Einstellung **Inhalte für Erwachsene anzeigen**.
+- Die Liste wird 24 Stunden gespeichert; **Einstellungen > Quellen > Liste aktualisieren** lädt sie neu.
+- Für diese Sender gibt es noch keinen TV-Guide.
+<!--/pc-->
+
 # Wiedergabe
 
 ## Das Wichtigste {#lecture}

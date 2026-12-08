@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
+import '../core/world_tv.dart';
 import '../core/multiview.dart';
 import '../core/device.dart';
 import '../core/cast_media.dart';
@@ -780,13 +781,70 @@ class _SourcesTabState extends State<_SourcesTab> {
         _editing = null;
       });
 
+  /// Chaînes du monde (base libre iptv-org) : source à activer ; ajoute la tuile « Chaînes du monde » à l'accueil.
+  Widget _worldSource(BuildContext context) {
+    final world = WorldTv.shared;
+    final date = world.generated;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
+      decoration: BoxDecoration(color: KPalette.ink.withValues(alpha: 0.05), borderRadius: BorderRadius.circular(12)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          secondary: const Icon(Icons.public_rounded),
+          title: Text(tr('Chaînes du monde (iptv-org)'), style: kText(14, weight: FontWeight.w600)),
+          subtitle: Text(
+              tr('Chaînes gratuites du monde entier, classées par pays, catégorie et langue, tirées de la base libre iptv-org. Ajoute la tuile « Chaînes du monde » à l\'accueil.'),
+              style: kText(12, color: KPalette.ink60)),
+          value: world.enabled,
+          onChanged: world.setEnabled,
+        ),
+        if (world.enabled) ...[
+          SwitchListTile(
+            contentPadding: const EdgeInsets.only(left: 40),
+            title: Text(tr('Afficher aussi les chaînes hors ligne'), style: kText(13)),
+            value: world.showOffline,
+            onChanged: world.setShowOffline,
+          ),
+          SwitchListTile(
+            contentPadding: const EdgeInsets.only(left: 40),
+            title: Text(tr('Tester les chaînes affichées depuis cet appareil'), style: kText(13)),
+            subtitle: Text(tr('En plus du test fait chaque nuit : certaines chaînes ne sont visibles que depuis leur pays.'), style: kText(11, color: KPalette.ink60)),
+            value: world.checkOnDevice,
+            onChanged: world.setCheckOnDevice,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 40, top: 4),
+            child: Wrap(spacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              OutlinedButton.icon(
+                onPressed: world.loading ? null : () => world.refresh(force: true),
+                icon: const Icon(Icons.refresh_rounded, size: 16),
+                label: Text(tr('Actualiser la liste')),
+              ),
+              Text(
+                world.loading
+                    ? tr('Chargement…')
+                    : world.isLoaded
+                        ? '${world.channels.length} ${tr('chaînes')} · ${world.countries.length} ${tr('pays')}${date == null ? '' : ' · ${tr('liste du')} ${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}'}'
+                        : (world.error ?? ''),
+                style: kText(12, color: KPalette.ink60),
+              ),
+            ]),
+          ),
+        ],
+      ]),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final library = context.library;
     return ListenableBuilder(
-      listenable: library,
+      listenable: Listenable.merge([library, WorldTv.shared]),
       builder: (context, _) => ListView(padding: const EdgeInsets.all(20), children: [
         if (!_adding) ...[
+          _worldSource(context),
           if (library.sources.isEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),

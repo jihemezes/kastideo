@@ -452,6 +452,45 @@ En **Deportes**, una segunda fila filtra por **disciplina**: Fútbol, Rugby, Ten
 Barra lateral > **Temas**: **Ahora mismo**, **Esta noche** (20:00–23:00) o **Canales**, filtrados por tema (Deportes, Noticias, Películas, Infantil, Documentales…) y, para el deporte, por disciplina. Una versión por canal (FHD, HD o SD según su conexión). Clic derecho: versión del canal, **tema del canal** (para corregir la clasificación), favoritos, editar el canal.
 <!--/pc-->
 
+## Canales del mundo (iptv-org) {#chaines-du-monde}
+
+<!--pc-->
+Kastideo puede mostrar miles de canales gratuitos de todo el mundo, tomados de la base libre **iptv-org** (proyecto de código abierto que recopila las emisiones que los propios canales difunden públicamente). Kastideo no proporciona ni aloja ninguna emisión.
+
+### Activar la fuente
+
+1. Abre **Ajustes > Fuentes**.
+2. Activa **Canales del mundo (iptv-org)**.
+3. El mosaico **Canales del mundo** aparece en el inicio (en el teléfono: también en la pestaña **Más**). Desactiva la fuente para quitarlo.
+
+### Explorar
+
+- **Países**: países con su bandera y número de canales; Francia se abre por defecto. Las pastillas filtran por categoría (Info, Deporte, Infantil…).
+- **Categorías** e **Idiomas**: todos los canales de una categoría o idioma, sea cual sea el país.
+- **Favoritos**: tus canales del mundo favoritos.
+- La búsqueda de arriba busca un canal en todos los países.
+
+Haz clic en un canal para verlo en el reproductor de Directo.
+
+### En línea o sin conexión
+
+Cada noche se prueba la lista: los canales que no responden se ocultan. Kastideo también prueba desde tu dispositivo los canales mostrados (resultado guardado 24 horas): punto **verde** en línea, **gris** sin conexión, **naranja** probando, círculo vacío sin probar. Los canales en línea aparecen primero.
+
+- **También sin conexión** muestra los canales ocultos.
+- El botón **Volver a probar** prueba de nuevo los canales mostrados.
+- Algunos canales solo se ven desde su país (geobloqueo).
+
+### Favoritos
+
+La estrella (o una pulsación larga; en la tele, una pulsación larga en OK) añade el canal a los **favoritos de Directo**.
+
+### Conviene saber
+
+- El contenido adulto sigue el ajuste **Mostrar contenido adulto**.
+- La lista se guarda 24 horas; **Ajustes > Fuentes > Actualizar la lista** la recarga.
+- Todavía no hay guía TV para estos canales.
+<!--/pc-->
+
 # Reproducción
 
 ## Lo esencial {#lecture}

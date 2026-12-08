@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../core/models.dart';
+import '../core/world_tv.dart';
 import '../core/text.dart';
 import '../l10n.dart';
 import '../core/device.dart';
@@ -83,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const Positioned.fill(child: KastideoBackground()),
           _watermark(size),
           ListenableBuilder(
-            listenable: Listenable.merge([library, playback, context.watch]),
+            listenable: Listenable.merge([library, playback, context.watch, WorldTv.shared]),
             builder: (context, _) => SingleChildScrollView(
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: size.height),
@@ -401,6 +402,20 @@ class _HomeScreenState extends State<HomeScreen> {
             colors: const [KPalette.orange, KPalette.violet],
             height: height,
             onTap: () => navigation.go(Screen.library),
+          ),
+        ),
+      ],
+      // Chaînes du monde : seulement quand la source iptv-org est activée (Réglages > Sources).
+      if (WorldTv.shared.enabled) ...[
+        const SizedBox(width: 18),
+        Expanded(
+          child: HomeBigTile(
+            title: tr('Chaînes du monde'),
+            icon: Icons.public_rounded,
+            subtitle: WorldTv.shared.isLoaded ? '${_formatNumber(WorldTv.shared.channels.length)} ${tr('chaînes')} · ${WorldTv.shared.countries.length} ${tr('pays')}' : 'iptv-org',
+            colors: const [Color(0xFF0E8C6B), Color(0xFF2B6CD8)],
+            height: height,
+            onTap: () => navigation.go(Screen.world),
           ),
         ),
       ],

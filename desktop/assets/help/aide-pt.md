@@ -452,6 +452,45 @@ Em **Esportes**, uma segunda linha filtra por **modalidade**: Futebol, Rúgbi, T
 Barra lateral > **Temas**: **Agora mesmo**, **Hoje à noite** (20h–23h) ou **Canais**, filtrados por tema (Esportes, Notícias, Filmes, Infantil, Documentários…) e, para o esporte, por modalidade. Uma versão por canal (FHD, HD ou SD conforme a sua conexão). Clique com o botão direito: versão do canal, **tema do canal** (para corrigir a classificação), favoritos, editar o canal.
 <!--/pc-->
 
+## Canais do mundo (iptv-org) {#chaines-du-monde}
+
+<!--pc-->
+O Kastideo pode mostrar milhares de canais gratuitos do mundo inteiro, tirados da base livre **iptv-org** (projeto de código aberto que reúne as transmissões que os próprios canais difundem publicamente). O Kastideo não fornece nem aloja nenhuma transmissão.
+
+### Ativar a fonte
+
+1. Abra **Ajustes > Fontes**.
+2. Ative **Canais do mundo (iptv-org)**.
+3. O bloco **Canais do mundo** aparece no início (no telefone: também no separador **Mais**). Desative a fonte para o retirar.
+
+### Navegar
+
+- **Países**: países com a bandeira e o número de canais; a França abre por padrão. As pastilhas filtram por categoria (Notícias, Desporto, Infantil…).
+- **Categorias** e **Idiomas**: todos os canais de uma categoria ou idioma, seja qual for o país.
+- **Favoritos**: os seus canais do mundo favoritos.
+- A pesquisa no topo procura um canal em todos os países.
+
+Clique num canal para o ver no leitor do Direto.
+
+### Online ou offline
+
+Todas as noites a lista é testada: os canais que não respondem ficam ocultos. O Kastideo também testa a partir do seu aparelho os canais apresentados (resultado guardado 24 horas): ponto **verde** online, **cinzento** offline, **laranja** a testar, círculo vazio não testado. Os canais online aparecem primeiro.
+
+- **Offline também** mostra os canais ocultos.
+- O botão **Testar de novo** volta a testar os canais apresentados.
+- Alguns canais só funcionam no próprio país (bloqueio geográfico).
+
+### Favoritos
+
+A estrela (ou um toque longo; na TV, um toque longo em OK) adiciona o canal aos **favoritos do Direto**.
+
+### Bom saber
+
+- Os conteúdos para adultos seguem o ajuste **Mostrar conteúdos para adultos**.
+- A lista é guardada 24 horas; **Ajustes > Fontes > Atualizar a lista** recarrega-a.
+- Ainda não há guia de TV para estes canais.
+<!--/pc-->
+
 # Reprodução
 
 ## O essencial {#lecture}

@@ -8,6 +8,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'core/world_tv.dart';
 import 'core/desk.dart';
 import 'core/window_placement.dart';
 import 'core/device.dart';
@@ -32,6 +33,7 @@ import 'l10n.dart';
 import 'core/playback.dart';
 import 'core/phone_media.dart';
 import 'theme.dart';
+import 'ui/world_view.dart';
 import 'ui/help_dialog.dart';
 import 'ui/home_screen.dart';
 import 'ui/library_view.dart';
@@ -206,6 +208,7 @@ Future<void> main(List<String> args) async {
   L10n.apply(settings.language);
   final watch = WatchProgressStore();
   await watch.load();
+  await WorldTv.shared.load();
   final library = LibraryStore()..settings = settings;
   LiveChannelGroup.qualityTarget = () => switch (settings.maxQuality) {
         'sd' => ChannelQuality.sd,
@@ -582,6 +585,7 @@ class _RootViewState extends State<RootView> {
                   Screen.multiview => Device.isTv ? const TvMultiViewScreen() : const MultiViewScreen(),
                   Screen.library => Device.isTv ? const TvCatalog(kind: MediaKind.movie, library: true) : const LibraryScreen(),
                   Screen.youtube => const YouTubeScreen(),
+                  Screen.world => Device.isTv ? const TvWorldScreen() : const WorldScreen(),
                 },
               )),
             ),
