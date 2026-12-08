@@ -258,7 +258,21 @@ struct HomeView: View {
                     navigation.showLibrary(.home)
                 }
             }
+            // Chaînes du monde : seulement quand la source iptv-org est activée (Réglages > Sources).
+            if WorldStore.shared.enabled {
+                HomeBigTile(title: "Chaînes du monde", icon: "globe.europe.africa.fill",
+                            subtitle: worldCount,
+                            colors: [Color(red: 0.05, green: 0.55, blue: 0.42), Color(red: 0.17, green: 0.42, blue: 0.85)], height: height) {
+                    navigation.go(.world)
+                }
+            }
         }
+    }
+
+    private var worldCount: String {
+        let world = WorldStore.shared
+        guard world.isLoaded else { return world.loading ? String(localized: "Chargement…") : "iptv-org" }
+        return "\(world.channels.count.formatted()) " + String(localized: "chaînes") + " · \(world.countries.count) " + String(localized: "pays")
     }
 
     private var libraryCount: String {

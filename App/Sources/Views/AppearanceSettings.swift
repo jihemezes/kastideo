@@ -40,7 +40,7 @@ enum InterfaceScope: String, CaseIterable, Identifiable {
             }
         case .favorites, .recents:
             return .other
-        case .home, .recordings, .guide, .themes, .library, .youtube:
+        case .home, .recordings, .guide, .themes, .library, .youtube, .world:
             return nil
         }
     }

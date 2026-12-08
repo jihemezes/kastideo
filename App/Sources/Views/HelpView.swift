@@ -22,6 +22,7 @@ final class HelpCenter {
         case .themes: return "direct-theme"
         case .library: return "mes-videos"
         case .youtube: return "youtube"
+        case .world: return "chaines-du-monde"
         }
     }
 }

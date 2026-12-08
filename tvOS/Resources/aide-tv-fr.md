@@ -70,6 +70,16 @@ Un bandeau d'information apparaît quelques secondes (chaîne, programme en cour
 - **Récents** : les derniers contenus regardés.
 - **Effacer** : Réglages > **Historiques** vide les **Récents** et les **Vus et reprise de lecture**, un par un ou avec **Tout effacer** (confirmation demandée). Les favoris et les sources ne sont pas touchés.
 
+## Chaînes du monde {#tv-monde}
+
+Des milliers de chaînes gratuites du monde entier (base libre iptv-org). Activez-les dans **Réglages > Chaînes du monde** : l'onglet **Monde** et la tuile **Chaînes du monde** apparaissent.
+
+- À gauche : **Pays** (avec drapeaux, la France d'abord), **Catégories**, **Langues** ou **Favoris**, puis la liste.
+- À droite : les chaînes. Pastille verte en ligne, grise hors ligne, orange test en cours.
+- **OK** lance la chaîne ; **Haut / Bas** zappe dans la liste affichée.
+- **Appui long sur OK** : ajouter ou retirer des favoris du Direct.
+- Les chaînes hors ligne sont masquées ; **Hors ligne aussi** les affiche.
+
 # Réglages
 
 ## Langue et affichage {#tv-reglages}

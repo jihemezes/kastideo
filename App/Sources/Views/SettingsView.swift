@@ -45,6 +45,12 @@ struct SourcesSettingsView: View {
                 .listStyle(.inset(alternatesRowBackgrounds: true))
             }
             Divider()
+            // Chaînes du monde (base libre iptv-org) : tuile d'accueil quand la source est activée.
+            VStack(alignment: .leading, spacing: 8) {
+                WorldSourceSettings()
+            }
+            .padding(12)
+            Divider()
             HStack {
                 Button {
                     showAdd = true

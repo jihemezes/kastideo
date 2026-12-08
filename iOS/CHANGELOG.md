@@ -2,6 +2,10 @@
 
 Versions envoyées à TestFlight avec les tags `vX.Y.Z-iosN` (le numéro X.Y.Z est celui de la version de référence).
 
+## [1.19.11-ios44] - 2026-12-08
+
+- **Chaînes du monde (iptv-org)** : à activer dans Réglages > Contenu ; tuile à l'accueil. iPhone : liste des pays (drapeaux), catégories ou langues, puis chaînes ; iPad : deux colonnes. Test en ligne (nuit + appareil), hors ligne masquées, favoris du Direct.
+
 ## [1.19.9-ios42] - 2026-12-05
 
 - Réglage **Forcer IPv4 pour joindre les fournisseurs** (Réglages > Application > Lecture).

@@ -89,6 +89,7 @@ struct KastideoIOSApp: App {
                     await store.start(autoRefresh: true)
                 }
                 .task { await cloud.run() }
+                .task { WorldStore.shared.start() }
                 .task {
                     // Alertes : notifications recalculées au lancement puis toutes les 10 minutes.
                     while !Task.isCancelled {

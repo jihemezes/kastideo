@@ -72,11 +72,13 @@ enum Browse: Hashable {
     case library
     /// YouTube : navigateur puis lecteur officiel (mode confidentialité avancée).
     case youtube
+    /// Chaînes du monde (base libre iptv-org), quand la source est activée.
+    case world
 
     var kind: MediaKind? {
         switch self {
         case .all(let kind), .category(let kind, _): return kind
-        case .home, .favorites, .recents, .recordings, .guide, .themes, .library, .youtube: return nil
+        case .home, .favorites, .recents, .recordings, .guide, .themes, .library, .youtube, .world: return nil
         }
     }
 
@@ -92,6 +94,7 @@ enum Browse: Hashable {
         case .themes: return String(localized: "Thèmes")
         case .library: return String(localized: "Mes vidéos")
         case .youtube: return "YouTube"
+        case .world: return String(localized: "Chaînes du monde")
         }
     }
 

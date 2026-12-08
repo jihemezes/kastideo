@@ -17,6 +17,7 @@ struct IOSRootView: View {
         case .movies: IOSCatalogHub(kind: .movie)
         case .series: IOSCatalogHub(kind: .series)
         case .youtube: IOSYouTubeView()
+        case .world: IOSWorldScreen()
         case .library: IOSLibraryScreen()
         case .resume: IOSCollectionScreen(kind: .resume)
         case .recents: IOSCollectionScreen(kind: .recents)

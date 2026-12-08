@@ -46,6 +46,8 @@ struct TVSettingsView: View {
                         Button("Tout actualiser") { store.refreshAll() }
                     }
                 }
+                // Chaînes du monde (base libre iptv-org) : 10e onglet et tuile d'accueil quand la source est activée.
+                TVWorldSettingsSection()
                 Section("Langue") {
                     TVChoiceRow(title: String(localized: "Langue de l'application"),
                                 options: TVLanguage.options.map { TVOption(value: $0.value, label: $0.label) },

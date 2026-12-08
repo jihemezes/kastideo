@@ -92,6 +92,11 @@ struct IOSSettingsView: View {
                             .disabled(!store.hasSources || store.isBusy)
                     }
 
+                    Section {
+                        WorldSourceSettings()
+                    } footer: {
+                        Text("La tuile « Chaînes du monde » apparaît à l'accueil quand la source est activée.")
+                    }
                     IOSActiveSourceSection()
                     IOSGallerySettingsSection()
 

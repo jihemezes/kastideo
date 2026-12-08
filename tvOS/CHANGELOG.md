@@ -2,6 +2,10 @@
 
 Versions envoyées à TestFlight avec les tags `vX.Y.Z-tvosN` (même app « fr.jmezes.kastideo » que l'iPhone, plateforme tvOS).
 
+## [1.19.11-tvos28] - 2026-12-08
+
+- **Chaînes du monde (iptv-org)** : à activer dans Réglages ; onglet **Monde** et tuile à l'accueil. Pays (drapeaux), catégories, langues, favoris ; OK regarde, Haut / Bas zappe dans la liste, appui long sur OK met en favori. Hors ligne masquées.
+
 ## [1.19.9-tvos26] - 2026-12-05
 
 - Réglage **Forcer IPv4 pour joindre les fournisseurs** (Réglages > Lecture). 3 essais espacés si une chaîne est refusée ; message précis pour une erreur 520/5xx.

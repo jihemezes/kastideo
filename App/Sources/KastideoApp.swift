@@ -66,6 +66,7 @@ struct KastideoApp: App {
                 .preferredColorScheme(Appearance(rawValue: appearance)?.colorScheme)
                 .tint(AccentChoice(rawValue: accent)?.color)
                 .task { await cloud.run() }
+                .task { WorldStore.shared.start() }
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
                     Task { await cloud.syncNow() }
                 }

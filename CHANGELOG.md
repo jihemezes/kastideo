@@ -3,6 +3,13 @@
 Toutes les évolutions notables de Kastideo sont consignées ici.
 Les notes de chaque version sont reprises automatiquement dans la GitHub Release correspondante.
 
+## [1.19.11] - 2026-12-08
+
+- **Chaînes du monde (iptv-org)** sur Mac, iPhone / iPad et Apple TV (déjà sur Windows, Linux et Android) : nouvelle source à activer dans **Réglages > Sources** (iPhone / iPad : Réglages > Contenu ; Apple TV : Réglages). Des milliers de chaînes gratuites du monde entier, tirées de la base libre iptv-org. Une fois activée, la tuile **Chaînes du monde** apparaît à l'accueil (Mac : aussi dans la barre latérale ; Apple TV : onglet **Monde**).
+- Écran façon TV Garden : **pays avec drapeaux** (France par défaut), **catégories** traduites, **langues**, **favoris**, recherche dans tous les pays, pastilles de catégorie.
+- **En ligne / hors ligne** : liste testée chaque nuit (GitHub Actions) et test des chaînes affichées depuis l'appareil (24 h) ; chaînes hors ligne masquées (« Hors ligne aussi » pour les voir) ; pastille verte, grise ou orange.
+- L'étoile ajoute la chaîne aux **favoris du Direct** ; contenus adultes selon le réglage existant. Sur Apple TV, Haut / Bas zappe dans la liste affichée et un appui long sur OK met en favori.
+
 ## [1.19.10] - 2026-12-05
 
 - Correctif de compilation iPhone/iPad/Apple TV (AccentSection.swift ajouté aux cibles iOS et tvOS).

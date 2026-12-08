@@ -454,12 +454,11 @@ Seitenleiste > **Themen**: **Gerade jetzt**, **Heute Abend** (20–23 Uhr) oder 
 
 ## Weltsender (iptv-org) {#chaines-du-monde}
 
-<!--pc-->
 Kastideo kann Tausende kostenlose Sender aus aller Welt anzeigen, aus der freien Datenbank **iptv-org** (ein Open-Source-Projekt, das Streams sammelt, die die Sender selbst öffentlich verbreiten). Kastideo stellt keine Streams bereit und hostet keine.
 
 ### Quelle aktivieren
 
-1. Öffne **Einstellungen > Quellen**.
+1. Öffne **Einstellungen > Quellen** (iPhone und iPad: **Einstellungen > Inhalte**; Apple TV: **Einstellungen**, Abschnitt Weltsender).
 2. Aktiviere **Weltsender (iptv-org)**.
 3. Die Kachel **Weltsender** erscheint auf der Startseite (auf dem Telefon auch im Tab **Mehr**). Deaktiviere die Quelle, um sie zu entfernen.
 
@@ -489,7 +488,6 @@ Der Stern (oder langes Drücken; am Fernseher langes Drücken auf OK) fügt den 
 - Inhalte für Erwachsene folgen der Einstellung **Inhalte für Erwachsene anzeigen**.
 - Die Liste wird 24 Stunden gespeichert; **Einstellungen > Quellen > Liste aktualisieren** lädt sie neu.
 - Für diese Sender gibt es noch keinen TV-Guide.
-<!--/pc-->
 
 # Wiedergabe
 

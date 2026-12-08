@@ -220,7 +220,19 @@ struct IOSHomeView: View {
                 IOSHomeTile(title: "Mes vidéos", icon: "photo.stack.fill", subtitle: libraryCount,
                             colors: [IOSBrand.orange, IOSBrand.violet], height: height * 0.78) { ui.tab = .library }
             }
+            // Chaînes du monde : seulement quand la source iptv-org est activée (Réglages > Contenu).
+            if WorldStore.shared.enabled {
+                IOSHomeTile(title: "Chaînes du monde", icon: "globe.europe.africa.fill", subtitle: worldCount,
+                            colors: [Color(red: 0.05, green: 0.55, blue: 0.42), Color(red: 0.17, green: 0.42, blue: 0.85)],
+                            height: height * 0.78) { ui.tab = .world }
+            }
         }
+    }
+
+    private var worldCount: String {
+        let world = WorldStore.shared
+        guard world.isLoaded else { return world.loading ? String(localized: "Chargement…") : "iptv-org" }
+        return "\(world.channels.count.formatted()) " + String(localized: "chaînes") + " · \(world.countries.count) " + String(localized: "pays")
     }
 
     private var libraryCount: String {

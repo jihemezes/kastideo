@@ -454,12 +454,11 @@ Barre latérale > **Thèmes** : **En ce moment**, **Ce soir** (20 h – 23 h) ou
 
 ## Chaînes du monde (iptv-org) {#chaines-du-monde}
 
-<!--pc-->
 Kastideo peut afficher des milliers de chaînes gratuites du monde entier, tirées de la base libre **iptv-org** (projet open source qui recense les flux diffusés publiquement par les chaînes elles-mêmes). Kastideo ne fournit ni n'héberge aucun flux.
 
 ### Activer la source
 
-1. Ouvrez **Réglages > Sources**.
+1. Ouvrez **Réglages > Sources** (iPhone et iPad : **Réglages > Contenu** ; Apple TV : **Réglages**, section Chaînes du monde).
 2. Activez **Chaînes du monde (iptv-org)**.
 3. La tuile **Chaînes du monde** apparaît sur l'accueil (sur téléphone : aussi dans l'onglet **Plus**). Désactivez la source pour la retirer.
 
@@ -489,7 +488,6 @@ L'étoile (ou un appui long ; sur la télévision, un appui long sur OK) ajoute 
 - Les contenus adultes suivent le réglage **Afficher les contenus adultes**.
 - La liste est gardée 24 heures ; **Réglages > Sources > Actualiser la liste** la recharge.
 - Pas de guide TV pour ces chaînes pour le moment.
-<!--/pc-->
 
 # Lecture
 

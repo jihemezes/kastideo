@@ -70,6 +70,16 @@ Ein Infobanner erscheint einige Sekunden lang (Sender, laufende Sendung).
 - **Zuletzt**: die zuletzt angesehenen Inhalte.
 - **Löschen**: Einstellungen > **Verläufe** leert die **Zuletzt-Liste** und **Gesehen und Fortsetzen**, einzeln oder mit **Alles löschen** (mit Bestätigung). Favoriten und Quellen bleiben unberührt.
 
+## Weltsender {#tv-monde}
+
+Tausende kostenlose Sender aus aller Welt (freie Datenbank iptv-org). Aktiviere sie unter **Einstellungen > Weltsender**: Der Tab **Welt** und die Kachel **Weltsender** erscheinen.
+
+- Links: **Länder** (mit Flaggen, Frankreich zuerst), **Kategorien**, **Sprachen** oder **Favoriten**, dann die Liste.
+- Rechts: die Sender. Grüner Punkt online, grau offline, orange wird geprüft.
+- **OK** startet den Sender; **Hoch / Runter** zappt durch die angezeigte Liste.
+- **Langes Drücken auf OK**: zu den Live-Favoriten hinzufügen oder entfernen.
+- Offline-Sender sind ausgeblendet; **Auch offline** zeigt sie.
+
 # Einstellungen
 
 ## Sprache und Anzeige {#tv-reglages}

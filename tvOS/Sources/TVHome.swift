@@ -46,13 +46,18 @@ struct TVHomeView: View {
 
     private var tiles: some View {
         let showLibrary = store.hasLibrary
-        let columns = Array(repeating: GridItem(.flexible(), spacing: 30), count: showLibrary ? 4 : 3)
+        let showWorld = WorldStore.shared.enabled
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 30), count: 3 + (showLibrary ? 1 : 0) + (showWorld ? 1 : 0))
         return LazyVGrid(columns: columns, spacing: 30) {
             tile("Direct", "tv.fill", count(.live, String(localized: "chaînes")), [TVBrand.magenta, TVBrand.orange]) { ui.tab = 1 }
             tile("Films", "film.fill", count(.movie, String(localized: "films")), [TVBrand.violet, TVBrand.magenta]) { ui.tab = 2 }
             tile("Séries", "rectangle.stack.fill", count(.series, String(localized: "séries")), [TVBrand.indigo, TVBrand.violet]) { ui.tab = 3 }
             if showLibrary {
                 tile("Mes vidéos", "photo.stack.fill", libraryCount, [TVBrand.orange, TVBrand.violet]) { ui.tab = 7 }
+            }
+            if showWorld {
+                tile("Chaînes du monde", "globe.europe.africa.fill", worldCount,
+                     [Color(red: 0.05, green: 0.55, blue: 0.42), Color(red: 0.17, green: 0.42, blue: 0.85)]) { ui.tab = 9 }
             }
         }
     }
@@ -72,6 +77,12 @@ struct TVHomeView: View {
                         in: RoundedRectangle(cornerRadius: 28, style: .continuous))
         }
         .buttonStyle(TVTileStyle(radius: 28))
+    }
+
+    private var worldCount: String {
+        let world = WorldStore.shared
+        guard world.isLoaded else { return world.loading ? String(localized: "Chargement…") : "iptv-org" }
+        return "\(world.countries.count) " + String(localized: "pays")
     }
 
     private func count(_ kind: MediaKind, _ label: String) -> String {

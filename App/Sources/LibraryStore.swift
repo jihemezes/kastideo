@@ -289,7 +289,7 @@ final class LibraryStore {
             return favoriteIDs.compactMap { item(id: $0) }
         case .recents:
             return recentIDs.compactMap { item(id: $0) }
-        case .home, .recordings, .guide, .themes, .library, .youtube:
+        case .home, .recordings, .guide, .themes, .library, .youtube, .world:
             return []
         }
     }
@@ -714,6 +714,11 @@ final class LibraryStore {
     }
 
     // MARK: - Favoris et historique
+
+    /// Garde un élément qui ne vient d'aucune source (chaînes du monde) pour les favoris et les récents.
+    func rememberExtra(_ item: MediaItem) {
+        if itemsByID[item.id] == nil { extraItems[item.id] = item }
+    }
 
     func toggleFavorite(_ id: String) {
         if let index = favoriteIDs.firstIndex(of: id) {

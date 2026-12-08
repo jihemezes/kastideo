@@ -31,6 +31,11 @@ struct TVRootView: View {
                         .tabItem { Text("Mes vidéos") }
                         .tag(7)
                 }
+                if WorldStore.shared.enabled {
+                    TVWorldView()
+                        .tabItem { Text("Monde") }
+                        .tag(9)
+                }
                 TVSearchView()
                     .tabItem { Text("Recherche") }
                     .tag(6)

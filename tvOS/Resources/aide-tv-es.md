@@ -70,6 +70,16 @@ Un banner de información aparece unos segundos (canal, programa en curso).
 - **Recientes**: los últimos contenidos vistos.
 - **Borrar**: Ajustes > **Historiales** borra los **Recientes** y los **Vistos y la reanudación**, uno por uno o con **Borrar todo** (se pide confirmación). Los favoritos y las fuentes no se tocan.
 
+## Canales del mundo {#tv-monde}
+
+Miles de canales gratuitos de todo el mundo (base libre iptv-org). Actívalos en **Ajustes > Canales del mundo**: aparecen la pestaña **Mundo** y el mosaico **Canales del mundo**.
+
+- A la izquierda: **Países** (con banderas, Francia primero), **Categorías**, **Idiomas** o **Favoritos**, y la lista.
+- A la derecha: los canales. Punto verde en línea, gris sin conexión, naranja probando.
+- **OK** inicia el canal; **Arriba / Abajo** cambia de canal en la lista mostrada.
+- **Pulsación larga en OK**: añadir o quitar de los favoritos de Directo.
+- Los canales sin conexión se ocultan; **También sin conexión** los muestra.
+
 # Ajustes
 
 ## Idioma y visualización {#tv-reglages}

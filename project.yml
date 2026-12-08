@@ -200,6 +200,8 @@ targets:
           - YouTube.swift
           - HistoriesSection.swift
           - AccentSection.swift
+          - WorldStore.swift
+          - WorldViews.swift
           - MultiViewModel.swift
           - MediaInfo.swift
           - CloudSync.swift
@@ -331,6 +333,7 @@ targets:
           - MediaInfo.swift
           - HistoriesSection.swift
           - AccentSection.swift
+          - WorldStore.swift
       - path: App/Resources
         includes:
           - fr.lproj/*

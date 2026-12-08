@@ -454,12 +454,11 @@ Sidebar > **Themes**: **Right now**, **Tonight** (8–11 pm) or **Channels**, fi
 
 ## World channels (iptv-org) {#chaines-du-monde}
 
-<!--pc-->
 Kastideo can show thousands of free channels from around the world, taken from the open **iptv-org** database (an open-source project listing streams that channels broadcast publicly themselves). Kastideo neither provides nor hosts any stream.
 
 ### Turn on the source
 
-1. Open **Settings > Sources**.
+1. Open **Settings > Sources** (iPhone and iPad: **Settings > Content**; Apple TV: **Settings**, World channels section).
 2. Turn on **World channels (iptv-org)**.
 3. The **World channels** tile appears on the home screen (on a phone: also in the **More** tab). Turn the source off to remove it.
 
@@ -489,7 +488,6 @@ The star (or a long press; on the TV, a long press on OK) adds the channel to **
 - Adult content follows the **Show adult content** setting.
 - The list is kept 24 hours; **Settings > Sources > Refresh list** reloads it.
 - No TV guide for these channels yet.
-<!--/pc-->
 
 # Playback
 

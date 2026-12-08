@@ -70,6 +70,16 @@ An information banner appears for a few seconds (channel, current programme).
 - **Recents**: the latest content you watched.
 - **Clear**: Settings > **History** clears **Recents** and **Watched and resume points**, one by one or with **Clear all** (confirmation required). Favourites and sources are not affected.
 
+## World channels {#tv-monde}
+
+Thousands of free channels from around the world (open iptv-org database). Turn them on in **Settings > World channels**: the **World** tab and the **World channels** tile appear.
+
+- Left: **Countries** (with flags, France first), **Categories**, **Languages** or **Favorites**, then the list.
+- Right: the channels. Green dot online, grey offline, orange checking.
+- **OK** starts the channel; **Up / Down** zaps through the displayed list.
+- **Long press on OK**: add to or remove from Live favorites.
+- Offline channels are hidden; **Offline too** shows them.
+
 # Settings
 
 ## Language and display {#tv-reglages}

@@ -454,12 +454,11 @@ Barra lateral > **Temas**: **Ahora mismo**, **Esta noche** (20:00–23:00) o **C
 
 ## Canales del mundo (iptv-org) {#chaines-du-monde}
 
-<!--pc-->
 Kastideo puede mostrar miles de canales gratuitos de todo el mundo, tomados de la base libre **iptv-org** (proyecto de código abierto que recopila las emisiones que los propios canales difunden públicamente). Kastideo no proporciona ni aloja ninguna emisión.
 
 ### Activar la fuente
 
-1. Abre **Ajustes > Fuentes**.
+1. Abre **Ajustes > Fuentes** (iPhone y iPad: **Ajustes > Contenido**; Apple TV: **Ajustes**, sección Canales del mundo).
 2. Activa **Canales del mundo (iptv-org)**.
 3. El mosaico **Canales del mundo** aparece en el inicio (en el teléfono: también en la pestaña **Más**). Desactiva la fuente para quitarlo.
 
@@ -489,7 +488,6 @@ La estrella (o una pulsación larga; en la tele, una pulsación larga en OK) añ
 - El contenido adulto sigue el ajuste **Mostrar contenido adulto**.
 - La lista se guarda 24 horas; **Ajustes > Fuentes > Actualizar la lista** la recarga.
 - Todavía no hay guía TV para estos canales.
-<!--/pc-->
 
 # Reproducción
 

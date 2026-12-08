@@ -27,6 +27,9 @@ struct SidebarView: View {
                     row(.library, icon: "photo.stack", count: store.libraryItems().count)
                 }
                 row(.youtube, icon: "play.rectangle", count: nil)
+                if WorldStore.shared.enabled {
+                    row(.world, icon: "globe", count: nil)
+                }
                 row(.recordings, icon: recordings.activeLive != nil ? "record.circle.fill" : "record.circle",
                     count: recordings.activityCount)
                 // Ouvre la fenêtre MultiVue (pas une page de la fenêtre principale).

@@ -26,6 +26,8 @@ struct RootView: View {
                     LibraryRootView()
                 } else if navigation.browse == .youtube {
                     YouTubeRootView()
+                } else if navigation.browse == .world {
+                    WorldRootView()
                 } else {
                     MainSplitView()
                 }

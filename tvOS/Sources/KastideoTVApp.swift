@@ -57,6 +57,7 @@ struct KastideoTVApp: App {
                     }
                     await store.start(autoRefresh: true)
                 }
+                .task { WorldStore.shared.start() }
         }
     }
 }

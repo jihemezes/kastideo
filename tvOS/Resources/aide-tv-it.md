@@ -70,6 +70,16 @@ Un banner informativo appare per qualche secondo (canale, programma in corso).
 - **Recenti**: gli ultimi contenuti guardati.
 - **Cancella**: Impostazioni > **Cronologie** cancella i **Recenti** e i **Visti e la ripresa**, uno alla volta o con **Cancella tutto** (con conferma). Preferiti e sorgenti non vengono toccati.
 
+## Canali del mondo {#tv-monde}
+
+Migliaia di canali gratuiti da tutto il mondo (database libero iptv-org). Attivali in **Impostazioni > Canali del mondo**: compaiono la scheda **Mondo** e il riquadro **Canali del mondo**.
+
+- A sinistra: **Paesi** (con bandiere, prima la Francia), **Categorie**, **Lingue** o **Preferiti**, poi l'elenco.
+- A destra: i canali. Punto verde online, grigio offline, arancione verifica in corso.
+- **OK** avvia il canale; **Su / Giù** cambia canale nell'elenco mostrato.
+- **Pressione lunga su OK**: aggiungi o togli dai preferiti della Diretta.
+- I canali offline sono nascosti; **Anche offline** li mostra.
+
 # Impostazioni
 
 ## Lingua e visualizzazione {#tv-reglages}
