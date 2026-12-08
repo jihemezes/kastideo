@@ -6,6 +6,21 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.13</title>
+      <pubDate>Tue, 08 Dec 2026 22:00:13 GMT</pubDate>
+      <sparkle:version>107</sparkle:version>
+      <sparkle:shortVersionString>1.19.13</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Écran au lancement&lt;/b&gt; : Accueil, Direct, Films, Séries, Guide TV, &lt;b&gt;Mes vidéos&lt;/b&gt;, &lt;b&gt;Chaînes du monde&lt;/b&gt; ou YouTube (l&amp;#x27;iPhone ne proposait pas Mes vidéos ni Monde ; Mac, Apple TV, Android et ordinateur n&amp;#x27;avaient pas ce réglage).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Replay&lt;/b&gt; : le guide XMLTV est complété par l&amp;#x27;&lt;b&gt;archive du fournisseur&lt;/b&gt; (Xtream get_simple_data_table) chaîne par chaîne, jusqu&amp;#x27;à 14 jours ; nouvelle &lt;b&gt;page Replay&lt;/b&gt; (chaîne → jour → programme) depuis l&amp;#x27;accueil ; jours passés du guide complétés automatiquement ; pastille replay dans les listes iPhone.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Code PIN facultatif&lt;/b&gt; des contenus adultes sur Mac, iPhone / iPad et Apple TV (même format qu&amp;#x27;Android), demandé seulement pour activer l&amp;#x27;affichage ; &lt;b&gt;Face ID / Touch ID&lt;/b&gt; en option (iPhone, iPad, Mac).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;YouTube&lt;/b&gt; : bouton &lt;b&gt;Ajouter une chaîne (@nom ou lien)&lt;/b&gt; ; sur iPhone, &lt;b&gt;Récupérer mes abonnements YouTube&lt;/b&gt; avec le pas-à-pas Google Takeout (sans compte, aucun effet sur la publicité).&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Accueil&lt;/b&gt; : Mes vidéos et Chaînes du monde en tuiles larges moins hautes (icône et nom sur une ligne, infos dessous) sur iPhone et petits écrans Android.&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.13/Kastideo-1.19.13.dmg" length="50183185" type="application/octet-stream" sparkle:edSignature="+dQo4kdR5NNY7zI9gr8L3mc1egN5P0ybwzLKH4n8rb+3aOOr9Qottwmii1qpy4Ug/xI7SRzrs+WdDuJYcX65DA==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.12</title>
       <pubDate>Tue, 08 Dec 2026 18:46:54 GMT</pubDate>
       <sparkle:version>106</sparkle:version>
@@ -433,15 +448,6 @@
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description>&lt;p&gt;&lt;b&gt;Cast sur Mac.&lt;/b&gt; Le bouton « Reprendre sur le Mac » de l&amp;#x27;écran de diffusion réagit enfin (un calque transparent interceptait le clic). Le Journal de lecture indique si VLC a bien accepté le téléviseur.&lt;/p&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.2/Kastideo-1.7.2.dmg" length="47628518" type="application/octet-stream" sparkle:edSignature="y1uQb4vrLrKn/sRGopcHOBlq95MQXH9PEQVF1Fchl+84I8sJLCr/cR813z8f7UU2iBwrU+AB62UT7vx+A4h6Cw==" />
-    </item>
-    <item>
-      <title>Kastideo 1.7.1</title>
-      <pubDate>Fri, 30 Oct 2026 22:19:53 GMT</pubDate>
-      <sparkle:version>64</sparkle:version>
-      <sparkle:shortVersionString>1.7.1</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;Cast sur Mac : recherche des téléviseurs plus fiable.&lt;/b&gt; La recherche est relancée à chaque ouverture du menu, le Journal de lecture détaille ce que VLC trouve, et un bouton « Autoriser Kastideo sur le réseau local… » ouvre le bon réglage macOS (sans cette autorisation, aucun Chromecast / TV Android n&amp;#x27;apparaît).&lt;/p&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.1/Kastideo-1.7.1.dmg" length="47627171" type="application/octet-stream" sparkle:edSignature="EXsHiACZBt4qEs7MwV/KUNLU+wrhMwBeJhcOJZHY6peQl3Ie47L/7cuq9zl4CqGhR8qmKrPOrQexepAg03r9CA==" />
     </item>
   </channel>
 </rss>
