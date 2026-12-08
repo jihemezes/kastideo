@@ -95,7 +95,8 @@ struct IOSGuideView: View {
             let list = channels
             VStack(spacing: 0) {
                 VStack(spacing: 8) {
-                    dayChips
+                    // Jours passés : le guide est complété par l'archive du fournisseur (replay jusqu'à 14 jours).
+                    dayChips.replayArchive(store, channels: list, active: dayOffset < 0)
                     if isGrid { gridHourChips } else { hourChips }
                 }
                 .padding(.top, 4).padding(.bottom, 6)

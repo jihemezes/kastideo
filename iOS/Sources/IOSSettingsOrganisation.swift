@@ -37,8 +37,8 @@ struct IOSAppearanceSection: View {
             Picker("Densité des listes", selection: $density) {
                 ForEach(IOSDensity.allCases) { Text($0.label).tag($0.rawValue) }
             }
-            Toggle("Afficher les chaînes pour adultes", isOn: $showAdult)
-                .onChange(of: showAdult) { _, _ in store.refreshAdultFilter() }
+            AdultToggle(title: "Afficher les chaînes pour adultes") { store.refreshAdultFilter() }
+            AdultPinSettings()
         }
 
         Section {
@@ -115,6 +115,9 @@ struct IOSOrganisationSection: View {
                 Text("Direct").tag("live")
                 Text("Films").tag("movies")
                 Text("Séries").tag("series")
+                Text("Mes vidéos").tag("library")
+                Text("Chaînes du monde").tag("world")
+                Text("YouTube").tag("youtube")
             }
             startPicker(.live, $startLive)
             startPicker(.movie, $startMovie)

@@ -71,6 +71,25 @@ class EPGIndex {
     }
   }
 
+  /// Ajoute les programmes de l'archive du fournisseur qui manquent au guide (même début à 3 minutes près : déjà connu).
+  int mergeMissing(Iterable<Programme> programmes) {
+    var added = 0;
+    final touched = <String>{};
+    for (final p in programmes) {
+      final k = key(p.channel);
+      final list = _byChannel[k] ?? const <Programme>[];
+      final overlaps = list.any((e) => (e.startS - p.startS).abs() < 180 || (e.startS < p.stopS - 180 && p.startS < e.stopS - 180));
+      if (overlaps) continue;
+      (_byChannel[k] ??= []).add(p);
+      touched.add(k);
+      added++;
+    }
+    for (final k in touched) {
+      _byChannel[k]!.sort((a, b) => a.startS.compareTo(b.startS));
+    }
+    return added;
+  }
+
   List<Programme> programmes(String? channel) => channel == null ? const [] : _byChannel[key(channel)] ?? const [];
   bool hasProgrammes(String? channel) => programmes(channel).isNotEmpty;
 

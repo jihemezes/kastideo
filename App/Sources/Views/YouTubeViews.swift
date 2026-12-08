@@ -84,6 +84,8 @@ struct YouTubeBrowser: View {
     @State private var searching = false
     @State private var message: String?
     @State private var working = false
+    @State private var addingChannel = false
+    @State private var newChannel = ""
 
     var body: some View {
         VStack(spacing: 0) {
@@ -131,6 +133,17 @@ struct YouTubeBrowser: View {
             .labelsHidden()
         }
         .padding(14)
+    }
+
+    /// Ajout d'une chaîne par @nom ou lien.
+    private var macAddChannel: MacAddChannel {
+        MacAddChannel(adding: $addingChannel, text: $newChannel) { text in
+            if let source = YouTube.parseSource(text) {
+                open(source)
+            } else {
+                message = String(localized: "Adresse non reconnue : collez un lien youtube.com ou un @nom.")
+            }
+        }
     }
 
     private func submit() {
@@ -184,6 +197,9 @@ struct YouTubeBrowser: View {
                 Text("Collez le lien d'une chaîne ou son @pseudo dans le champ ci-dessus : ses dernières vidéos s'afficheront ici, sans clé ni compte.")
             } actions: {
                 HStack(spacing: 16) {
+                    Button("Ajouter une chaîne (@nom ou lien)…") { addingChannel = true }
+                        .buttonStyle(.borderedProminent)
+                        .modifier(macAddChannel)
                     Button("Importer mes abonnements…") { importSubscriptions() }
                     HelpLink(title: "Comment obtenir mon fichier ?", page: "youtube-import")
                 }
@@ -191,6 +207,8 @@ struct YouTubeBrowser: View {
             .frame(maxWidth: .infinity, minHeight: 260)
         } else {
             HStack {
+                Button("Ajouter une chaîne…") { addingChannel = true }
+                    .modifier(macAddChannel)
                 Button("Importer mes abonnements…") { importSubscriptions() }
                     .help("Ajoute les chaînes de votre export Google Takeout (abonnements.csv)")
                 HelpLink(title: "Comment obtenir mon fichier ?", page: "youtube-import")
@@ -645,6 +663,27 @@ enum YouTubeWebCleanup {
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
             web.removeFromSuperview()
             dying.removeAll { $0 === web }
+        }
+    }
+}
+
+/// Mac : fenêtre « Ajouter une chaîne » (@nom ou lien youtube.com).
+struct MacAddChannel: ViewModifier {
+    @Binding var adding: Bool
+    @Binding var text: String
+    let add: (String) -> Void
+
+    func body(content: Content) -> some View {
+        content.alert("Ajouter une chaîne", isPresented: $adding) {
+            TextField("@nom ou lien youtube.com", text: $text)
+            Button("Suivre") {
+                let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                text = ""
+                if !value.isEmpty { add(value) }
+            }
+            Button("Annuler", role: .cancel) { text = "" }
+        } message: {
+            Text("Exemple : @arte ou https://www.youtube.com/@arte")
         }
     }
 }

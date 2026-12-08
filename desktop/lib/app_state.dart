@@ -31,6 +31,30 @@ extension ScreenKind on Screen {
       };
 }
 
+/// Choix de Réglages > Page de départ > Écran au lancement.
+List<(String, String)> launchScreenOptions() => [
+      ('home', tr('Accueil')),
+      ('live', tr('Direct')),
+      ('movies', tr('Films')),
+      ('series', tr('Séries')),
+      ('guide', tr('Guide TV')),
+      ('library', tr('Mes vidéos')),
+      ('world', tr('Chaînes du monde')),
+      ('youtube', 'YouTube'),
+    ];
+
+/// Écran ouvert au lancement d'après le réglage (Chaînes du monde : seulement si la source est activée).
+Screen launchScreenFor(String value) => switch (value) {
+      'live' => Screen.live,
+      'movies' => Screen.movies,
+      'series' => Screen.series,
+      'guide' => Screen.guide,
+      'library' => Screen.library,
+      'world' => WorldTv.shared.enabled ? Screen.world : Screen.home,
+      'youtube' => Screen.youtube,
+      _ => Screen.home,
+    };
+
 Screen screenFor(MediaKind kind) => switch (kind) {
       MediaKind.live => Screen.live,
       MediaKind.movie => Screen.movies,

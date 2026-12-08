@@ -39,6 +39,8 @@ Durante a reprodução, ↑ / ↓ trocam de canal. Conforme **Ajustes > Reprodu�
 
 ## Guia de TV e replay {#tv-guide}
 
+**Replay** button on the home screen: channel, day (up to 14 days) then programme; the guide is completed with your provider's archive. Settings > Start page > **Tab at launch** picks the tab opened at startup.
+
 A aba **Guia de TV** mostra uma grade de 3 horas. Clique em um programa: **Assistir ao canal**, ou **Rever este programa** quando o provedor guarda as transmissões passadas (replay). O ajuste **Ajustes > Guia de TV > Ao abrir o guia** escolhe entre **Agora** e **Última posição**.
 
 > O guia vem do seu provedor; um guia de reserva é usado se ele estiver incompleto.

@@ -2,6 +2,14 @@
 
 Versions envoyées à TestFlight avec les tags `vX.Y.Z-tvosN` (même app « fr.jmezes.kastideo » que l'iPhone, plateforme tvOS).
 
+## [1.19.13-tvos30] - 2026-12-08
+
+- **Écran au lancement** : Accueil, Direct, Films, Séries, Guide TV, **Mes vidéos**, **Chaînes du monde** ou YouTube (l'iPhone ne proposait pas Mes vidéos ni Monde ; Mac, Apple TV, Android et ordinateur n'avaient pas ce réglage).
+- **Replay** : le guide XMLTV est complété par l'**archive du fournisseur** (Xtream get_simple_data_table) chaîne par chaîne, jusqu'à 14 jours ; nouvelle **page Replay** (chaîne → jour → programme) depuis l'accueil ; jours passés du guide complétés automatiquement ; pastille replay dans les listes iPhone.
+- **Code PIN facultatif** des contenus adultes sur Mac, iPhone / iPad et Apple TV (même format qu'Android), demandé seulement pour activer l'affichage ; **Face ID / Touch ID** en option (iPhone, iPad, Mac).
+- **YouTube** : bouton **Ajouter une chaîne (@nom ou lien)** ; sur iPhone, **Récupérer mes abonnements YouTube** avec le pas-à-pas Google Takeout (sans compte, aucun effet sur la publicité).
+- **Accueil** : Mes vidéos et Chaînes du monde en tuiles larges moins hautes (icône et nom sur une ligne, infos dessous) sur iPhone et petits écrans Android.
+
 ## [1.19.12-tvos29] - 2026-12-08
 
 - **Chaînes du monde indépendantes des abonnements** : la chaîne se lit dans le **lecteur propre à l'écran Chaînes du monde** (plus de passage par le Direct de l'abonnement) ; le zapping reste dans la liste du Monde ; un enregistrement en cours sur l'abonnement ne bloque plus une chaîne du monde. Le Journal indique l'adresse réellement lue.

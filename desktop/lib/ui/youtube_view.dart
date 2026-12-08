@@ -101,6 +101,35 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
     }
   }
 
+  /// Ajout d'une chaîne par @nom ou lien youtube.com.
+  Future<void> _addChannel() async {
+    final controller = TextEditingController();
+    final text = await showDialog<String>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr('Ajouter une chaîne')),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(hintText: tr('@nom ou lien youtube.com'), helperText: tr('Exemple : @arte ou https://www.youtube.com/@arte')),
+          onSubmitted: (v) => Navigator.pop(c, v),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(tr('Annuler'))),
+          FilledButton(onPressed: () => Navigator.pop(c, controller.text), child: Text(tr('Suivre'))),
+        ],
+      ),
+    );
+    final value = text?.trim() ?? '';
+    if (value.isEmpty || !mounted) return;
+    final source = parseYouTubeSource(value);
+    if (source == null) {
+      setState(() => _message = tr('Adresse non reconnue : collez un lien youtube.com ou un @nom.'));
+      return;
+    }
+    _open(source);
+  }
+
   /// Lien collé : une vidéo se lit, une playlist devient la file, une chaîne est suivie.
   Future<void> _open(YouTubeSource source) async {
     setState(() => _working = true);
@@ -263,13 +292,17 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
           Text(tr('Collez le lien d\'une chaîne ou son @pseudo dans le champ ci-dessus : ses dernières vidéos s\'afficheront ici, sans clé ni compte.'),
               textAlign: TextAlign.center, style: kText(13, color: KPalette.secondaryText)),
           const SizedBox(height: 10),
-          Row(mainAxisSize: MainAxisSize.min, children: [
+          Wrap(spacing: 12, runSpacing: 8, alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            FilledButton.icon(
+              onPressed: _addChannel,
+              icon: const Icon(Icons.add_rounded, size: 18),
+              label: Text(tr('Ajouter une chaîne (@nom ou lien)…')),
+            ),
             OutlinedButton.icon(
               onPressed: _importSubscriptions,
               icon: const Icon(Icons.upload_file_rounded, size: 18),
               label: Text(tr('Importer mes abonnements…')),
             ),
-            const SizedBox(width: 12),
             HelpLink(label: tr('Comment obtenir mon fichier ?'), page: 'youtube-import'),
           ]),
         ]),
@@ -277,6 +310,11 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
+        TextButton.icon(
+          onPressed: _addChannel,
+          icon: const Icon(Icons.add_rounded, size: 18),
+          label: Text(tr('Ajouter une chaîne…')),
+        ),
         TextButton.icon(
           onPressed: _importSubscriptions,
           icon: const Icon(Icons.upload_file_rounded, size: 18),

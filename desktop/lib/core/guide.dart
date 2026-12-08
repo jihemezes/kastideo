@@ -14,6 +14,7 @@ import 'library.dart';
 import 'log.dart';
 import 'models.dart';
 import 'themes.dart';
+import 'xtream.dart';
 
 /// Guide de secours proposé (xmltvfr.fr).
 class GuidePreset {
@@ -74,6 +75,32 @@ class GuideStore extends ChangeNotifier {
   final fallbackStatus = FallbackStatus();
 
   EPGIndex epg = EPGIndex();
+
+  /// Archive du fournisseur déjà fusionnée (chaîne → date en secondes), vidée à chaque reconstruction du guide.
+  final Map<String, int> _archiveLoaded = {};
+
+  /// Fusionne dans le guide l'archive Xtream d'une chaîne (replay jusqu'à 14 jours, même si le XMLTV n'en garde qu'un ou deux).
+  Future<void> loadArchive(MediaItem channel, LibraryStore library) async {
+    if (library.replayDays(channel) <= 0) return;
+    final streamId = XtreamClient.streamIdOf(channel.stream);
+    if (streamId == null) return;
+    final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    final at = _archiveLoaded[channel.id];
+    if (at != null && now - at < 1800) return;
+    _archiveLoaded[channel.id] = now;
+    final client = await library.xtreamClient(channel.sourceId);
+    if (client == null) return;
+    try {
+      final list = await client.archive(streamId, guideKey(channel));
+      final added = epg.mergeMissing(list);
+      PlaybackLog.shared.note('Replay : archive du fournisseur pour ${channel.name} — ${list.length} programme(s), $added ajouté(s) au guide',
+          topic: LogTopic.sources, detail: LogDetail.detailed);
+      if (added > 0) notifyListeners();
+    } catch (e) {
+      _archiveLoaded.remove(channel.id);
+      PlaybackLog.shared.note('Replay : archive indisponible pour ${channel.name} ($e)', topic: LogTopic.sources);
+    }
+  }
   List<LiveChannelGroup> groups = [];
   Map<String, LiveChannelGroup> _groupByItem = {};
   Map<String, ContentTheme> themeOverrides = {};
@@ -407,6 +434,7 @@ class GuideStore extends ChangeNotifier {
     });
     if (generation != _generation) return;
     epg = result.$1;
+    _archiveLoaded.clear();
     fallbackStatus.matchedChannels = result.$2;
     groups = result.$3;
     final (total, fromProvider, _, auto, _) = result.$4;

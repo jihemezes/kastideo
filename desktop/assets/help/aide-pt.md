@@ -443,7 +443,7 @@ Os temas também são oferecidos em outros lugares: linhas «Esportes agora», �
 
 Em **Esportes**, uma segunda linha filtra por **modalidade**: Futebol, Rúgbi, Tênis, Basquete, Esportes de combate, Golfe, Ciclismo, Handebol, Automobilismo, Esportes de inverno, Hipismo, Atletismo e natação (a partir dos títulos, gêneros e descrições dos programas).
 
-**Conteúdo adulto**: os canais e conteúdos cujo nome contém «|XX|» (ou que estão em uma categoria adulta) ficam **ocultos em todos os lugares** por padrão. Para exibi-los, junto com o tema **Adulto**: Ajustes > Geral > Reprodução > **Mostrar conteúdo adulto**. Um **código PIN** opcional de 4 dígitos protege este ajuste: depois de definido (Ajustes > Conteúdo adulto > Código PIN, em todas as versões Android, Windows e Linux), ele é pedido para mostrar ou ocultar o conteúdo adulto e para alterá-lo ou removê-lo. Está incluído na exportação da configuração. No Android TV, o código é digitado com o **teclado numérico** do controle remoto, ou com ▲ ▼ ◀ ▶.
+**Conteúdo adulto**: os canais e conteúdos cujo nome contém «|XX|» (ou que estão em uma categoria adulta) ficam **ocultos em todos os lugares** por padrão. Para exibi-los, junto com o tema **Adulto**: Ajustes > Geral > Reprodução > **Mostrar conteúdo adulto**. Um **código PIN** opcional de 4 dígitos protege este ajuste: depois de definido (Ajustes > Conteúdo adulto > Código PIN, em todas as versões Android, Windows e Linux), ele é pedido para mostrar ou ocultar o conteúdo adulto e para alterá-lo ou removê-lo. Está incluído na exportação da configuração. No Android TV, o código é digitado com o **teclado numérico** do controle remoto, ou com ▲ ▼ ◀ ▶. No Mac, iPhone, iPad e Apple TV, o PIN opcional define-se sob o interruptor de conteúdo adulto: é pedido para o ativar; Face ID / Touch ID pode substituí-lo no iPhone, iPad e Mac.
 
 **Alertas de programas** (botão 🔔 da visualização Temas): o Kastideo avisa você dois minutos antes do início de um programa cujo título contenha uma palavra escolhida («PSG», «Fórmula 1»…), de um tema nos seus canais favoritos, ou de um programa específico. Uma notificação e um banner **Assistir** aparecem.
 <!--/mac-->
@@ -609,6 +609,8 @@ Pause um canal (ou volte com ← ou pela barra): ele continua sendo armazenado e
 <!--/pc-->
 
 ## Replay: assistir a um programa que já foi exibido {#replay}
+
+**Página Replay**: botão **Replay** do início. Escolha um canal, o dia (até 14 dias atrás conforme o fornecedor) e o programa. O Kastideo completa o guia XMLTV com o **arquivo do fornecedor** (Xtream Codes), canal a canal. Os canais com replay têm um pequeno ↺.
 
 <!--mac-->
 Algumas assinaturas IPTV guardam os canais por até **14 dias** (conforme o provedor e o canal). O Kastideo detecta isso sozinho: os canais com replay exibem um ícone **↺** nas listas e no Guia de TV.
@@ -970,6 +972,8 @@ Sua ordem, suas listas pessoais e seus movimentos fazem parte do **backup da con
 
 ## Página inicial de Ao vivo, Filmes e Séries {#page-depart}
 
+**Ecrã ao abrir**: Início, Direto, Filmes, Séries, Guia TV, Os meus vídeos, Canais do mundo ou YouTube.
+
 Por padrão, abrir **Ao vivo**, **Filmes** ou **Séries** mostra todos os canais ou todos os conteúdos, começando pela primeira categoria do provedor. Você pode escolher, em vez disso, o que é mostrado primeiro.
 
 ### Escolher a página inicial
@@ -1097,6 +1101,8 @@ A reprodução IPTV para enquanto o YouTube é reproduzido (a menos que uma grav
 > Sobre os anúncios e a sua conta Google: veja [Anúncios, conta e privacidade](help:youtube-confidentialite).
 
 ## Importar minhas inscrições do YouTube {#youtube-import}
+
+Sem conta: **Adicionar um canal (@nome ou ligação)** ou os passos abaixo para todas as subscrições. Importá-las não muda nada quanto à publicidade.
 
 O YouTube não permite que um aplicativo como o Kastideo entre na sua conta. O Google, porém, permite **exportar seus dados**: você pede apenas a lista das suas inscrições, um pequeno arquivo `subscriptions.csv` que o Kastideo lê **no seu computador**.
 

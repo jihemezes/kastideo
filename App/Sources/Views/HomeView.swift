@@ -35,8 +35,25 @@ struct HomeView: View {
     @Environment(\.openWindow) private var openWindow
     @State private var query = ""
     @State private var results: [MediaItem] = []
+    @State private var showReplay = false
 
     var body: some View {
+        content
+            .sheet(isPresented: $showReplay) {
+                ReplayBrowserView { channel, programme in
+                    guard let replay = store.makeReplay(channel: channel, programme: programme) else { return }
+                    showReplay = false
+                    navigation.watchReplay(replay)
+                }
+                .environment(store)
+                .frame(minWidth: 640, minHeight: 540)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Fermer") { showReplay = false } }
+                }
+            }
+    }
+
+    private var content: some View {
         GeometryReader { geo in
             ZStack {
                 background
@@ -296,6 +313,11 @@ struct HomeView: View {
             }
             HomeSmallButton(title: "Récents", icon: "clock.arrow.circlepath", badge: store.recentIDs.count) {
                 navigation.go(.recents)
+            }
+            if store.hasReplayChannels {
+                HomeSmallButton(title: "Replay", icon: "clock.arrow.circlepath", badge: 0) {
+                    showReplay = true
+                }
             }
             HomeSmallButton(title: "Guide TV", icon: "calendar", badge: 0) {
                 navigation.go(.guide)

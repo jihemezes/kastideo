@@ -30,15 +30,42 @@ enum StartPage {
     }
 }
 
+extension StartPage {
+    /// Écran affiché au lancement (Réglages > Général > Page de départ).
+    static let screenKey = "start.screen"
+
+    static var launchBrowse: Browse {
+        switch UserDefaults.standard.string(forKey: screenKey) {
+        case "live": return .all(.live)
+        case "movies": return .all(.movie)
+        case "series": return .all(.series)
+        case "library": return .library
+        case "world": return UserDefaults.standard.bool(forKey: "world.enabled") ? .world : .home
+        case "youtube": return .youtube
+        default: return .home
+        }
+    }
+}
+
 /// Réglages > Général > Page de départ.
 struct StartPageSettingsSection: View {
     @Environment(LibraryStore.self) private var store
     @AppStorage("start.live") private var live = "all"
     @AppStorage("start.movie") private var movie = "all"
     @AppStorage("start.series") private var series = "all"
+    @AppStorage(StartPage.screenKey) private var screen = "home"
 
     var body: some View {
         AccentSection("Page de départ") {
+            Picker("Écran au lancement", selection: $screen) {
+                Text("Accueil").tag("home")
+                Text("Direct").tag("live")
+                Text("Films").tag("movies")
+                Text("Séries").tag("series")
+                Text("Mes vidéos").tag("library")
+                Text("Chaînes du monde").tag("world")
+                Text("YouTube").tag("youtube")
+            }
             picker(.live, $live)
             picker(.movie, $movie)
             picker(.series, $series)

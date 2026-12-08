@@ -23,6 +23,7 @@ struct IOSRootView: View {
         case .recents: IOSCollectionScreen(kind: .recents)
         case .favorites: IOSCollectionScreen(kind: .favorites)
         case .guide: NavigationStack { IOSGuideView().navigationTitle("Guide TV") }
+        case .replay: IOSReplayScreen()
         case .recordings: NavigationStack { IOSRecordingsView().navigationTitle("Enregistrements") }
         case .settingsContent: IOSSettingsView(family: .content)
         case .settingsApp: IOSSettingsView(family: .app)

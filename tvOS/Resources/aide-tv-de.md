@@ -39,6 +39,8 @@ Während der Wiedergabe wechseln ↑ / ↓ den Sender. Je nach **Einstellungen >
 
 ## TV-Programm und Replay {#tv-guide}
 
+**Replay** button on the home screen: channel, day (up to 14 days) then programme; the guide is completed with your provider's archive. Settings > Start page > **Tab at launch** picks the tab opened at startup.
+
 Der Tab **TV-Programm** zeigt ein 3-Stunden-Raster. Klicken Sie auf eine Sendung: **Sender ansehen** oder **Sendung erneut ansehen**, wenn Ihr Anbieter vergangene Sendungen aufbewahrt (Replay). Mit **Einstellungen > TV-Programm > Beim Öffnen des Programms** wählen Sie zwischen **Jetzt** und **Letzte Position**.
 
 > Das Programm kommt von Ihrem Anbieter; ist es unvollständig, wird ein Ersatzprogramm verwendet.

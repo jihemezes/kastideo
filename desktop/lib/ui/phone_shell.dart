@@ -1,3 +1,4 @@
+import 'replay_view.dart';
 import 'package:flutter/material.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
@@ -121,6 +122,7 @@ class _PhoneTabBar extends StatelessWidget {
               item(Icons.star_rounded, tr('Favoris'), () => navigation.show(MediaKind.live, const FavoriteItems()), badge: library.favoriteIds.length),
               item(Icons.history_rounded, tr('Récents'), () => navigation.show(MediaKind.live, const RecentItems()), badge: library.recentIds.length),
               item(Icons.calendar_month_rounded, tr('Guide TV'), () => navigation.go(Screen.guide)),
+              if (hasReplayChannels(context)) item(Icons.replay_rounded, tr('Replay'), () => openReplay(context)),
               item(Icons.grid_view_rounded, tr('MultiVue'), () => openMultiView(context)),
               item(Icons.smart_display_rounded, 'YouTube', () => navigation.go(Screen.youtube)),
               item(Icons.radio_button_checked_rounded, tr('Enregistrements'), () => navigation.go(Screen.recordings)),

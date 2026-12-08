@@ -92,7 +92,9 @@ final class LibraryStore {
     private(set) var contents: [UUID: SourceContent] = [:]
     /// Replays ouverts pendant cette session (élément lu + chaîne d'origine).
     @ObservationIgnored var replays: [String: ReplayEntry] = [:]
-    private(set) var epg = EPGIndex()
+    /// Archive du fournisseur déjà fusionnée dans le guide (chaîne → date du chargement).
+    @ObservationIgnored var archiveLoaded: [String: Date] = [:]
+    var epg = EPGIndex()
     private(set) var favoriteIDs: [String] = []
     private(set) var recentIDs: [String] = []
     /// Historique avant la dernière suppression (pour pouvoir l'annuler).
@@ -1067,6 +1069,7 @@ final class LibraryStore {
             }.value
             guard generation == self.epgGeneration else { return }
             self.epg = result.index
+            self.archiveLoaded.removeAll()
             self.fallbackStatus.matchedChannels = result.matched
             let c = result.coverage
             var cover = "Guide : \(c.live) chaîne(s) en direct — \(c.provider) avec le guide du fournisseur, "

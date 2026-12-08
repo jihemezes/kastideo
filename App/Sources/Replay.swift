@@ -58,8 +58,53 @@ extension LibraryStore {
     /// Programmes que l'on peut revoir (le plus récent d'abord), y compris celui en cours.
     func replayProgrammes(of channel: MediaItem, limit: Int = 14, now: Date = Date()) -> [Programme] {
         guard replayDays(of: channel) > 0 else { return [] }
-        return Array(epg.programmes(for: channel.epgID).reversed()
+        return Array(epg.programmes(for: guideKey(of: channel)).reversed()
             .filter { canReplay(channel, programme: $0, now: now) }.prefix(limit))
+    }
+
+    /// Programmes revisionnables d'un jour donné (du plus ancien au plus récent).
+    func replayProgrammes(of channel: MediaItem, day: Date, now: Date = Date()) -> [Programme] {
+        guard replayDays(of: channel) > 0 else { return [] }
+        let calendar = Calendar.current
+        return epg.programmes(for: guideKey(of: channel))
+            .filter { calendar.isDate($0.start, inSameDayAs: day) && canReplay(channel, programme: $0, now: now) }
+    }
+
+    /// Identifiant de guide de la chaîne (à défaut, une clé propre à l'archive du fournisseur).
+    func guideKey(of channel: MediaItem) -> String {
+        if let id = channel.epgID, !id.isEmpty { return id }
+        return "archive:\(channel.id)"
+    }
+
+    /// Au moins une chaîne a un replay (affiche l'accès « Replay »).
+    var hasReplayChannels: Bool {
+        ReplaySettings.enabled && (itemsByKind[.live] ?? []).contains { ($0.archiveDays ?? 0) > 0 }
+    }
+
+    /// Chaînes qui ont un replay (toutes sources actives), par nom.
+    var replayChannels: [MediaItem] {
+        items(for: .all(.live)).filter { replayDays(of: $0) > 0 }
+    }
+
+    /// Fusionne dans le guide l'archive du fournisseur (Xtream get_simple_data_table) : jusqu'à 14 jours passés,
+    /// même quand le XMLTV n'en garde qu'un ou deux. Rechargée au plus toutes les 30 minutes par chaîne.
+    func loadArchive(for channel: MediaItem) async {
+        guard replayDays(of: channel) > 0,
+              let client = xtreamClient(for: channel.sourceID),
+              let streamID = XtreamAPI.streamID(of: channel.streamURL) else { return }
+        if let at = archiveLoaded[channel.id], Date().timeIntervalSince(at) < 1800 { return }
+        archiveLoaded[channel.id] = Date()
+        do {
+            let programmes = try await client.archive(streamID: streamID, channel: guideKey(of: channel))
+            var index = epg
+            let added = index.mergeMissing(programmes)
+            if added > 0 { epg = index }
+            PlaybackLog.shared.note("Replay : archive du fournisseur pour \(channel.name) — \(programmes.count) programme(s), \(added) ajouté(s) au guide",
+                                    topic: .sources, detail: .detailed)
+        } catch {
+            archiveLoaded[channel.id] = nil
+            PlaybackLog.shared.note("Replay : archive indisponible pour \(channel.name) (\(error.localizedDescription))", topic: .sources)
+        }
     }
 
     func replayItem(id: String) -> MediaItem? { replays[id]?.item }

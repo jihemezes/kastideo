@@ -1718,6 +1718,19 @@ class _StartPageSection extends StatelessWidget {
     }
 
     return _section(tr('Page de départ'), [
+      _settingRow(
+        context,
+        tr('Écran au lancement'),
+        labelWidth: 230,
+        vertical: 4,
+        expand: true,
+        PickerField<String>(
+          title: tr('Écran au lancement'),
+          value: settings.launchScreen,
+          options: launchScreenOptions(),
+          onChanged: (v) => settings.setString('start.screen', v),
+        ),
+      ),
       row(tr('Direct'), MediaKind.live),
       row(tr('Films'), MediaKind.movie),
       row(tr('Séries'), MediaKind.series),

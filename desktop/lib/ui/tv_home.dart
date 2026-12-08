@@ -1,3 +1,4 @@
+import 'replay_view.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -72,7 +73,7 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
 
   /// Boutons du bas : Recherche, Favoris, Récents, Guide TV, Enregistrements, [MultiVue], Aide, Réglages.
   int get _buttonCount => _buttonIds.length;
-  List<String> get _buttonIds => ['search', 'favorites', 'recents', 'guide', 'recordings', if (context.settings.multiviewAvailableFor(context.library.multiviewSources)) 'multiview', 'help', 'settings'];
+  List<String> get _buttonIds => ['search', 'favorites', 'recents', 'guide', if (hasReplayChannels(context)) 'replay', 'recordings', if (context.settings.multiviewAvailableFor(context.library.multiviewSources)) 'multiview', 'help', 'settings'];
   List<String> get _rows => ['tiles', if (_rail.isNotEmpty) 'rail', 'buttons'];
   int _count(String row) => switch (row) {
         'tiles' => _tiles,
@@ -128,6 +129,8 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
           Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TvItemsPage(title: 'Récents', items: _recents)));
         case 'guide':
           nav.go(Screen.guide);
+        case 'replay':
+          openReplay(context);
         case 'recordings':
           openTvRecordings(context);
         case 'multiview':
@@ -180,6 +183,7 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
           (Icons.star_rounded, tr('Favoris')),
           (Icons.history_rounded, tr('Récents')),
           (Icons.calendar_month_rounded, tr('Guide TV')),
+          if (hasReplayChannels(context)) (Icons.replay_rounded, tr('Replay')),
           (Icons.fiber_manual_record_rounded, tr('Enregistrements')),
           if (context.settings.multiviewAvailableFor(library.multiviewSources)) (Icons.grid_view_rounded, tr('MultiVue')),
           (Icons.help_outline_rounded, tr('Aide')),

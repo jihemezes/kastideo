@@ -105,6 +105,9 @@ extension IOSTab {
         case "live": return .live
         case "movies": return .movies
         case "series": return .series
+        case "library": return .library
+        case "world": return WorldStore.shared.enabled ? .world : .home
+        case "youtube": return .youtube
         default: return .home
         }
     }

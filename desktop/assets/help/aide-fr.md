@@ -443,7 +443,7 @@ Les thèmes sont aussi proposés ailleurs : rangées « Sport en ce moment », �
 
 Dans **Sport**, une seconde rangée filtre par **discipline** : Football, Rugby, Tennis, Basket, Sports de combat, Golf, Cyclisme, Handball, Sports mécaniques, Sports d'hiver, Hippisme, Athlétisme & natation (d'après le titre, le genre et la description des programmes).
 
-**Contenus adultes** : les chaînes et contenus dont le nom contient « |XX| » (ou rangés dans une catégorie adulte) sont **masqués partout** par défaut. Pour les afficher, et faire apparaître le thème **Adulte** : Réglages > Général > Lecture > **Afficher les contenus adultes**. Un **code PIN** à 4 chiffres, facultatif, protège ce réglage : une fois défini (Réglages > Contenus adultes > Code PIN, sur toutes les versions Android, Windows et Linux), il est demandé pour afficher ou masquer les contenus adultes, et pour le modifier ou le supprimer. Il est inclus dans l'export de configuration. Sur Android TV, le code se saisit avec le **pavé numérique** de la télécommande, ou avec ▲ ▼ ◀ ▶.
+**Contenus adultes** : les chaînes et contenus dont le nom contient « |XX| » (ou rangés dans une catégorie adulte) sont **masqués partout** par défaut. Pour les afficher, et faire apparaître le thème **Adulte** : Réglages > Général > Lecture > **Afficher les contenus adultes**. Un **code PIN** à 4 chiffres, facultatif, protège ce réglage : une fois défini (Réglages > Contenus adultes > Code PIN, sur toutes les versions Android, Windows et Linux), il est demandé pour afficher ou masquer les contenus adultes, et pour le modifier ou le supprimer. Il est inclus dans l'export de configuration. Sur Android TV, le code se saisit avec le **pavé numérique** de la télécommande, ou avec ▲ ▼ ◀ ▶. Sur Mac, iPhone, iPad et Apple TV, le code (facultatif) se règle sous l'interrupteur **Afficher les contenus adultes** : il est demandé pour l'activer ; Face ID / Touch ID peut le remplacer sur iPhone, iPad et Mac.
 
 **Alertes de programme** (bouton 🔔 de la vue Thèmes) : Kastideo vous prévient deux minutes avant le début d'un programme dont le titre contient un mot choisi (« PSG », « Formule 1 »…), d'un thème sur vos chaînes favorites, ou d'un programme précis. Une notification et un bandeau **Regarder** apparaissent.
 <!--/mac-->
@@ -610,6 +610,8 @@ Mettez une chaîne en pause (ou revenez en arrière avec ← ou la barre) : elle
 <!--/pc-->
 
 ## Replay : revoir un programme déjà diffusé {#replay}
+
+**Page Replay** : bouton **Replay** de l'accueil. Choisissez une chaîne, puis le jour (jusqu'à 14 jours en arrière selon votre fournisseur), puis le programme. Kastideo complète le guide XMLTV avec l'**archive de votre fournisseur** (Xtream Codes), chaîne par chaîne : les jours passés apparaissent même si le guide n'en garde qu'un ou deux. Les chaînes avec replay portent une petite pastille ↺ dans les listes.
 
 <!--mac-->
 Certains abonnements IPTV conservent les chaînes jusqu'à **14 jours** (selon le fournisseur et la chaîne). Kastideo le détecte tout seul : les chaînes concernées portent une icône **↺** dans les listes et dans le Guide TV.
@@ -971,6 +973,8 @@ Votre ordre, vos listes personnelles et vos déplacements font partie de la **sa
 
 ## Page de départ de Direct, Films et Séries {#page-depart}
 
+**Écran au lancement** : Accueil, Direct, Films, Séries, Guide TV, Mes vidéos, Chaînes du monde ou YouTube (iPhone : Réglages > Apparence ; Apple TV : Réglages > Page de départ).
+
 Par défaut, ouvrir **Direct**, **Films** ou **Séries** affiche toutes les chaînes ou tous les contenus, en commençant par la première catégorie du fournisseur. Vous pouvez choisir à la place ce qui s'affiche d'abord.
 
 ### Choisir la page de départ
@@ -1098,6 +1102,8 @@ La lecture IPTV s'arrête pendant que YouTube joue (sauf enregistrement en cours
 > À propos des publicités et de votre compte Google : voir [Publicités, compte et confidentialité](help:youtube-confidentialite).
 
 ## Importer mes abonnements YouTube {#youtube-import}
+
+Sans compte : bouton **Ajouter une chaîne (@nom ou lien)** pour suivre une chaîne, ou **Récupérer mes abonnements YouTube** (iPhone) pour le pas-à-pas ci-dessous. Le lecteur reste en mode confidentialité avancée : importer ses abonnements ne change rien à la publicité.
 
 YouTube ne permet pas à une application comme Kastideo de se connecter à votre compte. Google propose en revanche d'**exporter vos données** : on lui demande uniquement la liste de vos abonnements, un petit fichier `abonnements.csv` que Kastideo lit **sur votre ordinateur**.
 

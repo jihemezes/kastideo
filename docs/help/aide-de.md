@@ -443,7 +443,7 @@ Themen werden auch an anderer Stelle angeboten: Zeilen „Sport jetzt“, „Fil
 
 Unter **Sport** filtert eine zweite Zeile nach **Disziplin**: Fußball, Rugby, Tennis, Basketball, Kampfsport, Golf, Radsport, Handball, Motorsport, Wintersport, Pferdesport, Leichtathletik & Schwimmen (anhand von Sendungstiteln, Genres und Beschreibungen).
 
-**Inhalte für Erwachsene**: Sender und Inhalte, deren Name „|XX|“ enthält (oder die in einer Erwachsenenkategorie liegen), sind standardmäßig **überall ausgeblendet**. Um sie und das Thema **Erwachsene** anzuzeigen: Einstellungen > Allgemein > Wiedergabe > **Inhalte für Erwachsene anzeigen**. Ein optionaler 4-stelliger **PIN-Code** schützt diese Einstellung: Ist er festgelegt (Einstellungen > Inhalte für Erwachsene > PIN-Code, in allen Android-, Windows- und Linux-Versionen), wird er zum Ein- und Ausblenden der Inhalte sowie zum Ändern oder Entfernen verlangt. Er ist im Konfigurationsexport enthalten. Auf Android TV lässt sich der Code mit den **Zifferntasten** der Fernbedienung oder mit ▲ ▼ ◀ ▶ eingeben.
+**Inhalte für Erwachsene**: Sender und Inhalte, deren Name „|XX|“ enthält (oder die in einer Erwachsenenkategorie liegen), sind standardmäßig **überall ausgeblendet**. Um sie und das Thema **Erwachsene** anzuzeigen: Einstellungen > Allgemein > Wiedergabe > **Inhalte für Erwachsene anzeigen**. Ein optionaler 4-stelliger **PIN-Code** schützt diese Einstellung: Ist er festgelegt (Einstellungen > Inhalte für Erwachsene > PIN-Code, in allen Android-, Windows- und Linux-Versionen), wird er zum Ein- und Ausblenden der Inhalte sowie zum Ändern oder Entfernen verlangt. Er ist im Konfigurationsexport enthalten. Auf Android TV lässt sich der Code mit den **Zifferntasten** der Fernbedienung oder mit ▲ ▼ ◀ ▶ eingeben. Auf Mac, iPhone, iPad und Apple TV wird die optionale PIN unter dem Schalter für Erwachseneninhalte eingerichtet: Sie wird zum Einschalten verlangt; Face ID / Touch ID kann sie auf iPhone, iPad und Mac ersetzen.
 
 **Sendungserinnerungen** (Schaltfläche 🔔 der Themen-Ansicht): Kastideo erinnert Sie zwei Minuten vor Beginn einer Sendung, deren Titel ein gewähltes Wort enthält („PSG“, „Formel 1“ …), eines Themas auf Ihren Favoritensendern oder einer bestimmten Sendung. Es erscheinen eine Benachrichtigung und ein Banner **Ansehen**.
 <!--/mac-->
@@ -609,6 +609,8 @@ Pausieren Sie einen Sender (oder gehen Sie mit ← oder der Leiste zurück): Er 
 <!--/pc-->
 
 ## Replay: eine bereits gelaufene Sendung ansehen {#replay}
+
+**Replay-Seite**: Schaltfläche **Replay** auf der Startseite. Sender, dann Tag (bis zu 14 Tage zurück, je nach Anbieter), dann Sendung wählen. Kastideo ergänzt den XMLTV-Guide sender­weise mit dem **Archiv deines Anbieters** (Xtream Codes). Sender mit Replay tragen ein kleines ↺.
 
 <!--mac-->
 Manche IPTV-Abonnements halten Sender bis zu **14 Tage** lang vor (je nach Anbieter und Sender). Kastideo erkennt das von selbst: Sender mit Replay zeigen in Listen und im TV-Programm ein Symbol **↺**.
@@ -970,6 +972,8 @@ Ihre Reihenfolge, persönlichen Listen und Verschiebungen sind Teil der **Konfig
 
 ## Startseite für Live, Filme und Serien {#page-depart}
 
+**Bildschirm beim Start**: Start, Live, Filme, Serien, TV-Guide, Meine Videos, Weltsender oder YouTube.
+
 Standardmäßig zeigt das Öffnen von **Live**, **Filme** oder **Serien** alle Sender oder alle Inhalte, beginnend mit der ersten Kategorie des Anbieters. Sie können stattdessen wählen, was zuerst angezeigt wird.
 
 ### Die Startseite wählen
@@ -1097,6 +1101,8 @@ Die IPTV-Wiedergabe stoppt, solange YouTube läuft (außer wenn eine Aufnahme l�
 > Zu Werbung und Ihrem Google-Konto: siehe [Werbung, Konto und Datenschutz](help:youtube-confidentialite).
 
 ## Meine YouTube-Abos importieren {#youtube-import}
+
+Ohne Konto: **Kanal hinzufügen (@Name oder Link)** oder die Schritte unten für alle Abos. Das Importieren ändert nichts an der Werbung.
 
 YouTube erlaubt einer App wie Kastideo nicht, sich in Ihrem Konto anzumelden. Google erlaubt aber den **Export Ihrer Daten**: Sie fordern nur Ihre Abo-Liste an, eine kleine Datei `subscriptions.csv`, die Kastideo **auf Ihrem Computer** liest.
 

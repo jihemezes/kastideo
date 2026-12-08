@@ -218,7 +218,10 @@ struct ChannelRow: View {
                 .frame(width: 56, height: 40)
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 3) {
-                Text(item.name).font(.body.weight(.medium)).lineLimit(1)
+                HStack(spacing: 5) {
+                    Text(item.name).font(.body.weight(.medium)).lineLimit(1)
+                    if store.replayDays(of: item) > 0 { ReplayBadge() }
+                }
                 if let programme = store.epg.current(for: item.epgID) {
                     Text(programme.title).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     ProgressView(value: programme.progress()).tint(IOSPalette.orange)

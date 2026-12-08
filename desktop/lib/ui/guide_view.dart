@@ -255,6 +255,26 @@ class _GuideViewState extends State<GuideView> {
     if (choice != null) _jumpToDay(choice);
   }
 
+  String _archiveKey = '';
+
+  /// Heures passées : complète le guide avec l'archive du fournisseur (replay jusqu'à 14 jours) pour les chaînes affichées.
+  void _loadPastArchive(BuildContext context) {
+    final past = _start.isBefore(DateTime.now().subtract(const Duration(hours: 3)));
+    final channels = channelsFor(context, _filter, _search.text);
+    final key = past ? '${_filter.hashCode}|${channels.length}' : '';
+    if (key == _archiveKey) return;
+    _archiveKey = key;
+    if (!past) return;
+    final guide = context.guide;
+    final library = context.library;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      for (final c in channels.where((c) => library.replayDays(c) > 0).take(60)) {
+        if (!mounted || _archiveKey != key) return;
+        await guide.loadArchive(c, library);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -263,6 +283,7 @@ class _GuideViewState extends State<GuideView> {
         listenable: Listenable.merge([context.guide, context.library, context.recordings, context.alerts]),
         builder: (context, _) {
           final guide = context.guide;
+          _loadPastArchive(context);
           final rows = [
             for (final item in channelsFor(context, _filter, _search.text))
               if (guide.programmesOf(item).isNotEmpty) item,

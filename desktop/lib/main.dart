@@ -221,7 +221,8 @@ Future<void> main(List<String> args) async {
     ..watchProgress = watch;
   final navigation = NavigationModel()
     ..settings = settings
-    ..categoryNames = library.categories;
+    ..categoryNames = library.categories
+    ..screen = launchScreenFor(settings.launchScreen);
   PhoneMedia(playback, settings).start();
   // Fin d'un replay : retour au direct de la chaîne.
   playback.onReplayEnded = (item) {

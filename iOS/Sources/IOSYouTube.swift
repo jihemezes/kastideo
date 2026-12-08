@@ -41,6 +41,9 @@ struct IOSYouTubeView: View {
     @State private var message: String?
     @State private var working = false
     @State private var importing = false
+    @State private var addingChannel = false
+    @State private var newChannel = ""
+    @State private var showGuide = false
 
     var body: some View {
         NavigationStack {
@@ -140,6 +143,18 @@ struct IOSYouTubeView: View {
         }
     }
 
+    // MARK: Ajout d'une chaîne et import guidé
+
+    private var addChannelSheets: AddChannelSheets {
+        AddChannelSheets(adding: $addingChannel, text: $newChannel, guide: $showGuide, importing: $importing) { text in
+            if let source = YouTube.parseSource(text) {
+                open(source)
+            } else {
+                message = String(localized: "Adresse non reconnue : collez un lien youtube.com ou un @nom.")
+            }
+        }
+    }
+
     // MARK: Mes chaînes
 
     @ViewBuilder
@@ -150,12 +165,18 @@ struct IOSYouTubeView: View {
                 Text("Aucune chaîne suivie").font(.headline)
                 Text("Collez le lien d'une chaîne ou son @pseudo dans le champ de recherche : ses dernières vidéos s'afficheront ici, sans clé ni compte.")
                     .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                Button("Importer mes abonnements…") { importing = true }.buttonStyle(.borderedProminent)
+                Button("Ajouter une chaîne (@nom ou lien)…") { addingChannel = true }.buttonStyle(.borderedProminent)
+                Button("Récupérer mes abonnements YouTube…") { showGuide = true }.buttonStyle(.bordered)
             }
             .frame(maxWidth: .infinity).padding(.vertical, 30)
+            .modifier(addChannelSheets)
         } else {
             HStack {
-                Button("Importer mes abonnements…") { importing = true }
+                Menu {
+                    Button("Ajouter une chaîne (@nom ou lien)…", systemImage: "plus") { addingChannel = true }
+                    Button("Récupérer mes abonnements YouTube…", systemImage: "square.and.arrow.down") { showGuide = true }
+                } label: { Label("Ajouter", systemImage: "plus.circle") }
+                    .modifier(addChannelSheets)
                 Spacer()
                 Button {
                     Task { await youtube.refreshFeeds(force: true) }
@@ -558,5 +579,60 @@ enum YouTubeWebCleanup {
             web.removeFromSuperview()
             dying.removeAll { $0 === web }
         }
+    }
+}
+
+/// Ajout d'une chaîne par @nom ou lien, et guide pas à pas pour récupérer ses abonnements (Google Takeout), sans compte.
+struct AddChannelSheets: ViewModifier {
+    @Binding var adding: Bool
+    @Binding var text: String
+    @Binding var guide: Bool
+    @Binding var importing: Bool
+    let add: (String) -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .alert("Ajouter une chaîne", isPresented: $adding) {
+                TextField("@nom ou lien youtube.com", text: $text)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                Button("Suivre") {
+                    let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                    text = ""
+                    if !value.isEmpty { add(value) }
+                }
+                Button("Annuler", role: .cancel) { text = "" }
+            } message: {
+                Text("Exemple : @arte ou https://www.youtube.com/@arte")
+            }
+            .sheet(isPresented: $guide) {
+                NavigationStack {
+                    List {
+                        Section {
+                            Text("YouTube ne permet pas de connecter un compte à une application tierce. Google vous fournit un fichier de vos abonnements : Kastideo le lit, sans compte ni mot de passe. Le lecteur reste en mode confidentialité avancée : rien ne change pour la publicité.")
+                                .font(.callout)
+                        }
+                        Section("Étapes") {
+                            Label("Ouvrez takeout.google.com (connecté à votre compte Google).", systemImage: "1.circle")
+                            Label("Cliquez « Tout désélectionner », puis cochez « YouTube et YouTube Music ».", systemImage: "2.circle")
+                            Label("« Toutes les données YouTube incluses » : ne gardez que « abonnements ».", systemImage: "3.circle")
+                            Label("« Étape suivante », puis « Créer une exportation ». Google envoie un e-mail quand c'est prêt.", systemImage: "4.circle")
+                            Label("Téléchargez l'archive : l'app Fichiers l'ouvre d'un toucher.", systemImage: "5.circle")
+                            Label("Choisissez le fichier abonnements.csv (dossier YouTube et YouTube Music › abonnements).", systemImage: "6.circle")
+                        }
+                        Section {
+                            if let url = URL(string: "https://takeout.google.com/") {
+                                Link(destination: url) { Label("Ouvrir Google Takeout", systemImage: "safari") }
+                            }
+                            Button {
+                                guide = false
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { importing = true }
+                            } label: { Label("Choisir le fichier abonnements.csv…", systemImage: "doc") }
+                        }
+                    }
+                    .navigationTitle("Mes abonnements YouTube")
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Fermer") { guide = false } } }
+                }
+            }
     }
 }

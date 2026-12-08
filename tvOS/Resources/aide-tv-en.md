@@ -39,6 +39,8 @@ While playing, ↑ / ↓ change channel. Depending on **Settings > Playback > Za
 
 ## TV Guide and replay {#tv-guide}
 
+**Replay** button on the home screen: channel, day (up to 14 days) then programme; the guide is completed with your provider's archive. Settings > Start page > **Tab at launch** picks the tab opened at startup.
+
 The **TV Guide** tab shows a 3-hour grid. Click a programme: **Watch the channel**, or **Watch this programme again** when your provider keeps past broadcasts (replay). **Settings > TV Guide > When opening the guide** chooses between **Now** and **Last position**.
 
 > The guide comes from your provider; a backup guide is used if it is incomplete.

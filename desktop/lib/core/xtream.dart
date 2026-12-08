@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'epg.dart';
 import 'net.dart';
 
 import '../l10n.dart';
@@ -102,6 +103,47 @@ class XtreamClient {
   String streamUrl(String type, String id, String ext) {
     final base = credentials.server.toString();
     return '$base/$type/${Uri.encodeComponent(credentials.username)}/${Uri.encodeComponent(credentials.password)}/$id.${ext.isEmpty ? 'mp4' : ext}';
+  }
+
+  /// Programmes archivés d'une chaîne (replay, jusqu'à 14 jours) : get_simple_data_table.
+  Future<List<Programme>> archive(String streamId, String channel) async {
+    final root = await _json(api('get_simple_data_table', {'stream_id': streamId}));
+    return parseArchive(root, channel);
+  }
+
+  /// Analyse get_simple_data_table (titres et descriptions en base64) ; garde les programmes déjà commencés.
+  static List<Programme> parseArchive(dynamic root, String channel, {int? nowS}) {
+    final now = nowS ?? DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    if (root is! Map || root['epg_listings'] is! List) return const [];
+    String? text(Object? v) {
+      final raw = str(v);
+      if (raw == null || raw.isEmpty) return null;
+      try {
+        return utf8.decode(base64.decode(raw));
+      } catch (_) {
+        return raw;
+      }
+    }
+
+    final out = <Programme>[];
+    for (final e in root['epg_listings'] as List) {
+      if (e is! Map) continue;
+      final start = int.tryParse(str(e['start_timestamp']) ?? '');
+      final stop = int.tryParse(str(e['stop_timestamp']) ?? '');
+      final title = text(e['title']);
+      if (start == null || stop == null || stop <= start || title == null || start > now) continue;
+      out.add(Programme(channel, start, stop, title, desc: text(e['description'])));
+    }
+    out.sort((a, b) => a.startS.compareTo(b.startS));
+    return out;
+  }
+
+  /// Numéro de flux Xtream d'une chaîne, lu dans son adresse (…/live/utilisateur/mot-de-passe/123.ts).
+  static String? streamIdOf(String? url) {
+    final last = Uri.tryParse(url ?? '')?.pathSegments.lastOrNull;
+    if (last == null) return null;
+    final id = last.contains('.') ? last.substring(0, last.lastIndexOf('.')) : last;
+    return id.isNotEmpty && RegExp(r'^\d+$').hasMatch(id) ? id : null;
   }
 
   String get xmltvUrl => credentials.server

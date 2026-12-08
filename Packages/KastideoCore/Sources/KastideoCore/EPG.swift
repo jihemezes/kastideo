@@ -58,6 +58,26 @@ public struct EPGIndex: Sendable {
         }
     }
 
+    /// Ajoute les programmes de l'archive du fournisseur qui manquent au guide (même début à 3 minutes près : déjà connu).
+    /// Renvoie le nombre de programmes ajoutés.
+    @discardableResult
+    public mutating func mergeMissing(_ programmes: [Programme]) -> Int {
+        var added = 0
+        var touched = Set<String>()
+        for p in programmes {
+            let key = Self.key(p.channel)
+            let existing = byChannel[key] ?? []
+            let overlaps = existing.contains { abs($0.start.timeIntervalSince(p.start)) < 180
+                || ($0.start < p.stop.addingTimeInterval(-180) && p.start < $0.stop.addingTimeInterval(-180)) }
+            if overlaps { continue }
+            byChannel[key, default: []].append(p)
+            touched.insert(key)
+            added += 1
+        }
+        for key in touched { byChannel[key]!.sort { $0.start < $1.start } }
+        return added
+    }
+
     static func key(_ channel: String) -> String { channel.lowercased().trimmingCharacters(in: .whitespaces) }
 
     public func programmes(for channel: String?) -> [Programme] {

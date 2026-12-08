@@ -111,7 +111,7 @@ enum Browse: Hashable {
 @MainActor
 @Observable
 final class NavigationModel {
-    var browse: Browse? = .home {
+    var browse: Browse? = StartPage.launchBrowse {
         didSet {
             browseChangedAt = Date()
             marked.removeAll()

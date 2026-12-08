@@ -39,6 +39,8 @@ Durante la reproducción, ↑ / ↓ cambian de canal. Según **Ajustes > Reprodu
 
 ## Guía TV y replay {#tv-guide}
 
+**Replay** button on the home screen: channel, day (up to 14 days) then programme; the guide is completed with your provider's archive. Settings > Start page > **Tab at launch** picks the tab opened at startup.
+
 La pestaña **Guía TV** muestra una cuadrícula de 3 horas. Haga clic en un programa: **Ver el canal**, o **Volver a ver este programa** cuando su proveedor conserva las emisiones pasadas (replay). El ajuste **Ajustes > Guía TV > Al abrir la guía** elige entre **Ahora** y **Última posición**.
 
 > La guía procede de su proveedor; se usa una guía de respaldo si está incompleta.

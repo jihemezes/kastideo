@@ -21,6 +21,7 @@ struct TVSettingsView: View {
     @AppStorage("tv.interface.movie") private var styleMovie = "classic"
     @AppStorage("tv.interface.series") private var styleSeries = "classic"
     @AppStorage("tv.autoStart") private var autoStart = true
+    @AppStorage("tv.startTab") private var startTab = "home"
 
     var body: some View {
         NavigationStack {
@@ -61,6 +62,15 @@ struct TVSettingsView: View {
                     Text("Le changement s'applique tout de suite.").font(.callout).foregroundStyle(.secondary)
                 }
                 Section("Page de départ") {
+                    TVChoiceRow(title: String(localized: "Onglet au lancement"), options: [
+                        TVOption(value: "home", label: String(localized: "Accueil")),
+                        TVOption(value: "live", label: String(localized: "Direct")),
+                        TVOption(value: "movies", label: String(localized: "Films")),
+                        TVOption(value: "series", label: String(localized: "Séries")),
+                        TVOption(value: "guide", label: String(localized: "Guide TV")),
+                        TVOption(value: "library", label: String(localized: "Mes vidéos")),
+                        TVOption(value: "world", label: String(localized: "Chaînes du monde")),
+                    ], selection: $startTab)
                     startPicker(.live, $startLive)
                     startPicker(.movie, $startMovie)
                     startPicker(.series, $startSeries)
@@ -81,7 +91,8 @@ struct TVSettingsView: View {
                     NavigationLink("Catégories du direct") { TVCategoriesView(kind: .live) }
                     NavigationLink("Catégories des films") { TVCategoriesView(kind: .movie) }
                     NavigationLink("Catégories des séries") { TVCategoriesView(kind: .series) }
-                    Toggle("Afficher les chaînes adultes", isOn: Binding(get: { adult }, set: { adult = $0; ui.perform { store.refreshAdultFilter() } }))
+                    AdultToggle(title: "Afficher les chaînes adultes") { ui.perform { store.refreshAdultFilter() } }
+                    AdultPinSettings()
                 }
                 Section("Lecture") {
                     TVChoiceRow(title: String(localized: "Zapping ↑ / ↓"), options: [

@@ -39,6 +39,8 @@ Pendant la lecture, ↑ / ↓ changent de chaîne. Selon **Réglages > Lecture >
 
 ## Guide TV et replay {#tv-guide}
 
+Bouton **Replay** de l'accueil : chaîne, jour (jusqu'à 14 jours) puis programme ; le guide est complété par l'archive du fournisseur. Réglages > Page de départ > **Onglet au lancement** choisit l'onglet ouvert au démarrage.
+
 L'onglet **Guide TV** affiche une grille de 3 heures. Cliquez sur un programme : **Regarder la chaîne**, ou **Revoir ce programme** quand votre fournisseur conserve les émissions passées (replay). Le réglage **Réglages > Guide TV > À l'ouverture du guide** choisit entre **Maintenant** et **Dernière position**.
 
 > Le guide vient de votre fournisseur ; un guide de secours est utilisé s'il est incomplet.

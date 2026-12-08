@@ -82,7 +82,20 @@ final class TVUI {
     var detail: MediaItem?
     var showDisclaimer = LegalNotice.needsAcceptance
     /// Onglet affiché (0 Accueil, 1 Direct, 2 Films, 3 Séries, 4 Guide TV, 5 Réglages).
-    var tab = 0
+    var tab = TVUI.launchTab
+
+    /// Onglet affiché au lancement (Réglages > Page de départ).
+    static var launchTab: Int {
+        switch UserDefaults.standard.string(forKey: "tv.startTab") {
+        case "live": return 1
+        case "movies": return 2
+        case "series": return 3
+        case "guide": return 4
+        case "library": return 7
+        case "world": return UserDefaults.standard.bool(forKey: "world.enabled") ? 9 : 0
+        default: return 0
+        }
+    }
     /// Nombre de calculs longs en cours (affichage recalculé) : le bandeau de chargement reste visible.
     var working = 0
 

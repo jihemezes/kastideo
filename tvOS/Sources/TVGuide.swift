@@ -47,7 +47,7 @@ struct TVGuideView: View {
                 ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
-                        chips
+                        chips.replayArchive(store, channels: channels, active: windowStart < Date().addingTimeInterval(-3 * 3600))
                         controls
                         header(gridWidth: gridWidth)
                         let list = channels

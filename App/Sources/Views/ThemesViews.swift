@@ -288,8 +288,8 @@ struct AdultSettingsRow: View {
     @AppStorage("adult.show") private var showAdult = false
 
     var body: some View {
-        Toggle("Afficher les contenus adultes", isOn: $showAdult)
-            .onChange(of: showAdult) { _, _ in store.refreshAdultFilter() }
+        AdultToggle(title: "Afficher les contenus adultes") { store.refreshAdultFilter() }
+        AdultPinSettings()
         Text("Chaînes et contenus dont le nom contient « |XX| » ou rangés dans une catégorie adulte : masqués partout (listes, recherche, thèmes, guide) tant que l'option est désactivée.")
             .font(.caption)
             .foregroundStyle(.secondary)

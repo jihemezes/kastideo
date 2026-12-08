@@ -1,3 +1,4 @@
+import 'replay_view.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -436,18 +437,36 @@ class _HomeScreenState extends State<HomeScreen> {
     return _tileGrid(tiles);
   }
 
-  /// Tuiles en une rangée, ou en grille 2 colonnes sur petit écran.
+  /// Tuiles en une rangée, ou en grille 2 colonnes sur petit écran (Mes vidéos et Chaînes du monde : en largeur, moins hautes).
   Widget _tileGrid(List<Widget> items) {
-    final tiles = items.whereType<Expanded>().toList();
+    var tiles = items.whereType<Expanded>().toList();
     if (!_compact) return Row(children: items);
+    final wide = <Widget>[];
+    tiles = [
+      for (final t in tiles)
+        if (t.child is HomeBigTile && (t.child as HomeBigTile).title == tr('Mes vidéos') || t.child is HomeBigTile && (t.child as HomeBigTile).title == tr('Chaînes du monde'))
+          ...() {
+            final tile = t.child as HomeBigTile;
+            wide.add(HomeBigTile(
+                title: tile.title, icon: tile.icon, subtitle: tile.subtitle, colors: tile.colors,
+                height: (tile.height * 0.55).clamp(80.0, 120.0), onTap: tile.onTap, inline: true));
+            return const <Expanded>[];
+          }()
+        else
+          t,
+    ];
     final rows = <Widget>[];
     for (var i = 0; i < tiles.length; i += 2) {
       if (i > 0) rows.add(const SizedBox(height: 12));
       rows.add(Row(children: [
         tiles[i],
-        const SizedBox(width: 12),
-        i + 1 < tiles.length ? tiles[i + 1] : const Expanded(child: SizedBox()),
+        if (i + 1 < tiles.length) ...[const SizedBox(width: 12), tiles[i + 1]],
       ]));
+    }
+    for (final w in wide) {
+      rows
+        ..add(const SizedBox(height: 12))
+        ..add(w);
     }
     return Column(children: rows);
   }
@@ -461,6 +480,8 @@ class _HomeScreenState extends State<HomeScreen> {
       HomeSmallButton(title: tr('Récents'), icon: Icons.history_rounded, badge: library.recentIds.length,
           onTap: () => navigation.show(MediaKind.live, const RecentItems())),
       HomeSmallButton(title: tr('Guide TV'), icon: Icons.calendar_month_rounded, badge: 0, onTap: () => navigation.go(Screen.guide)),
+      if (hasReplayChannels(context))
+        HomeSmallButton(title: tr('Replay'), icon: Icons.replay_rounded, badge: 0, onTap: () => openReplay(context)),
       HomeSmallButton(title: tr('MultiVue'), icon: Icons.grid_view_rounded, badge: context.multiview.channels.length, onTap: () => openMultiView(context)),
       HomeSmallButton(title: 'YouTube', icon: Icons.smart_display_rounded, badge: 0, onTap: () => navigation.go(Screen.youtube)),
       HomeSmallButton(
@@ -546,6 +567,7 @@ class HomeBigTile extends StatelessWidget {
     required this.colors,
     required this.height,
     required this.onTap,
+    this.inline = false,
   });
 
   final String title;
@@ -554,6 +576,9 @@ class HomeBigTile extends StatelessWidget {
   final List<Color> colors;
   final double height;
   final VoidCallback onTap;
+
+  /// Tuile en largeur (Mes vidéos, Chaînes du monde sur petit écran) : icône et nom sur une ligne, infos dessous.
+  final bool inline;
 
   @override
   Widget build(BuildContext context) {
@@ -595,12 +620,20 @@ class HomeBigTile extends StatelessWidget {
               ),
               Positioned(
                 left: 22,
-                bottom: 22,
+                bottom: inline ? 14 : 22,
                 right: 22,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Icon(icon, size: 30, color: Colors.white),
-                  const SizedBox(height: 4),
-                  Text(title, style: kRoundedD(32, FontWeight.w800)),
+                  if (inline)
+                    Row(children: [
+                      Icon(icon, size: 26, color: Colors.white),
+                      const SizedBox(width: 10),
+                      Flexible(child: Text(title, style: kRoundedD(24, FontWeight.w800), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                    ])
+                  else ...[
+                    Icon(icon, size: 30, color: Colors.white),
+                    const SizedBox(height: 4),
+                    Text(title, style: kRoundedD(32, FontWeight.w800)),
+                  ],
                   const SizedBox(height: 4),
                   SizedBox(
                     height: 18,

@@ -188,6 +188,9 @@ void _openCategoryKinds(BuildContext context) {
       footer: tr('Les changements sont appliqués en quittant ce menu.'),
       onClose: library.releaseRebuild,
       entries: (context) => [
+        TvEntry(tr('Écran au lancement'), (c) {
+          _choose(c, tr('Écran au lancement'), launchScreenOptions(), c.settings.launchScreen, (v) => c.settings.setString('start.screen', v));
+        }, detail: launchScreenOptions().firstWhere((o) => o.$1 == context.settings.launchScreen, orElse: () => ('home', tr('Accueil'))).$2),
         for (final (kind, label) in [(MediaKind.live, tr('Direct')), (MediaKind.movie, tr('Films')), (MediaKind.series, tr('Séries'))])
           TvEntry(label, (c) => _openCategories(c, kind, label), detail: '${context.library.allCategories(kind).length}'),
       ],

@@ -47,14 +47,23 @@ struct IOSHomeTile: View {
     let subtitle: String
     let colors: [Color]
     let height: CGFloat
+    /// Tuile en largeur (Mes vidéos, Chaînes du monde) : icône et nom sur une ligne, infos dessous, moins haute.
+    var inline = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 4) {
-                Image(systemName: icon).font(.system(size: 28, weight: .semibold))
-                Spacer(minLength: 0)
-                Text(title).font(.system(size: 22, weight: .bold, design: .rounded))
+                if inline {
+                    HStack(spacing: 10) {
+                        Image(systemName: icon).font(.system(size: 24, weight: .semibold))
+                        Text(title).font(.system(size: 21, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.8)
+                    }
+                } else {
+                    Image(systemName: icon).font(.system(size: 28, weight: .semibold))
+                    Spacer(minLength: 0)
+                    Text(title).font(.system(size: 22, weight: .bold, design: .rounded))
+                }
                 Text(subtitle.isEmpty ? " " : subtitle)
                     .font(.caption).foregroundStyle(.white.opacity(0.8)).lineLimit(1)
             }
@@ -218,13 +227,13 @@ struct IOSHomeView: View {
             }
             if store.hasLibrary {
                 IOSHomeTile(title: "Mes vidéos", icon: "photo.stack.fill", subtitle: libraryCount,
-                            colors: [IOSBrand.orange, IOSBrand.violet], height: height * 0.78) { ui.tab = .library }
+                            colors: [IOSBrand.orange, IOSBrand.violet], height: max(height * 0.52, 70), inline: true) { ui.tab = .library }
             }
             // Chaînes du monde : seulement quand la source iptv-org est activée (Réglages > Contenu).
             if WorldStore.shared.enabled {
                 IOSHomeTile(title: "Chaînes du monde", icon: "globe.europe.africa.fill", subtitle: worldCount,
                             colors: [Color(red: 0.05, green: 0.55, blue: 0.42), Color(red: 0.17, green: 0.42, blue: 0.85)],
-                            height: height * 0.78) { ui.tab = .world }
+                            height: max(height * 0.52, 70), inline: true) { ui.tab = .world }
             }
         }
     }
@@ -253,6 +262,9 @@ struct IOSHomeView: View {
             IOSHomeSmallButton(title: "Récents", icon: "clock.arrow.circlepath", badge: store.recentIDs.count) { ui.tab = .recents }
             IOSHomeSmallButton(title: "Favoris", icon: "star.fill", badge: store.favoriteIDs.count) { ui.tab = .favorites }
             IOSHomeSmallButton(title: "Guide TV", icon: "calendar") { ui.tab = .guide }
+            if store.hasReplayChannels {
+                IOSHomeSmallButton(title: "Replay", icon: "clock.arrow.circlepath") { ui.tab = .replay }
+            }
             IOSHomeSmallButton(title: "Enregistrements",
                                icon: recorder.isRecording ? "record.circle.fill" : "record.circle",
                                badge: downloads.jobs.count, alert: recorder.isRecording) { ui.tab = .recordings }

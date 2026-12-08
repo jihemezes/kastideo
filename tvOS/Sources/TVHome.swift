@@ -8,6 +8,7 @@ struct TVHomeView: View {
     @Environment(WatchProgressStore.self) private var watch
     @Environment(TVUI.self) private var ui
     @State private var collection: TVCollection?
+    @State private var showReplay = false
 
     private var resumeItems: [MediaItem] {
         watch.entries
@@ -47,6 +48,13 @@ struct TVHomeView: View {
             }
             .padding(.horizontal, 100)
             .fullScreenCover(item: $collection) { TVCollectionView(collection: $0) }
+            .fullScreenCover(isPresented: $showReplay) {
+                ReplayBrowserView { channel, programme in
+                    guard let replay = store.makeReplay(channel: channel, programme: programme) else { return }
+                    showReplay = false
+                    ui.play(replay, playback: playback)
+                }
+            }
         }
     }
 
@@ -113,6 +121,9 @@ struct TVHomeView: View {
             small("Récents", "clock.arrow.circlepath", recentItems.count) { collection = TVCollection(title: String(localized: "Récents"), items: recentItems) }
             small("Favoris", "star.fill", favoriteItems.count) { collection = TVCollection(title: String(localized: "Favoris"), items: favoriteItems) }
             small("Guide TV", "calendar", 0) { ui.tab = 4 }
+            if store.hasReplayChannels {
+                small("Replay", "clock.arrow.circlepath", 0) { showReplay = true }
+            }
             small("Recherche", "magnifyingglass", 0) { ui.tab = 6 }
             small("Réglages", "gearshape.fill", 0) { ui.tab = 5 }
             small("Aide", "questionmark.circle.fill", 0) { ui.tab = 8 }

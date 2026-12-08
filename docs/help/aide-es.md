@@ -443,7 +443,7 @@ Los temas se ofrecen también en otros lugares: filas «Deportes ahora», «Pel�
 
 En **Deportes**, una segunda fila filtra por **disciplina**: Fútbol, Rugby, Tenis, Baloncesto, Deportes de combate, Golf, Ciclismo, Balonmano, Motor, Deportes de invierno, Hípica, Atletismo y natación (a partir de los títulos, géneros y descripciones de los programas).
 
-**Contenido para adultos**: los canales y contenidos cuyo nombre contiene «|XX|» (o que están en una categoría para adultos) se **ocultan en todas partes** por defecto. Para mostrarlos, junto con el tema **Adultos**: Ajustes > General > Reproducción > **Mostrar contenido para adultos**. Un **código PIN** opcional de 4 dígitos protege este ajuste: una vez definido (Ajustes > Contenido adulto > Código PIN, en todas las versiones de Android, Windows y Linux), se pide para mostrar u ocultar el contenido adulto y para cambiarlo o eliminarlo. Se incluye en la exportación de la configuración. En Android TV, el código se introduce con el **teclado numérico** del mando, o con ▲ ▼ ◀ ▶.
+**Contenido para adultos**: los canales y contenidos cuyo nombre contiene «|XX|» (o que están en una categoría para adultos) se **ocultan en todas partes** por defecto. Para mostrarlos, junto con el tema **Adultos**: Ajustes > General > Reproducción > **Mostrar contenido para adultos**. Un **código PIN** opcional de 4 dígitos protege este ajuste: una vez definido (Ajustes > Contenido adulto > Código PIN, en todas las versiones de Android, Windows y Linux), se pide para mostrar u ocultar el contenido adulto y para cambiarlo o eliminarlo. Se incluye en la exportación de la configuración. En Android TV, el código se introduce con el **teclado numérico** del mando, o con ▲ ▼ ◀ ▶. En Mac, iPhone, iPad y Apple TV, el PIN opcional se configura bajo el interruptor de contenido para adultos: se pide para activarlo; Face ID / Touch ID puede sustituirlo en iPhone, iPad y Mac.
 
 **Alertas de programas** (botón 🔔 de la vista Temas): Kastideo le avisa dos minutos antes de que empiece un programa cuyo título contenga una palabra elegida («PSG», «Fórmula 1»…), de un tema en sus canales favoritos, o un programa concreto. Aparecen una notificación y un banner **Ver**.
 <!--/mac-->
@@ -609,6 +609,8 @@ Ponga un canal en pausa (o retroceda con ← o la barra): sigue almacenándose e
 <!--/pc-->
 
 ## Replay: ver un programa que ya se emitió {#replay}
+
+**Página Replay**: botón **Replay** del inicio. Elige un canal, el día (hasta 14 días atrás según tu proveedor) y el programa. Kastideo completa la guía XMLTV con el **archivo de tu proveedor** (Xtream Codes), canal por canal. Los canales con diferido llevan una pequeña pastilla ↺.
 
 <!--mac-->
 Algunas suscripciones IPTV conservan los canales hasta **14 días** (según el proveedor y el canal). Kastideo lo detecta por sí mismo: los canales con replay muestran un icono **↺** en las listas y en la Guía TV.
@@ -970,6 +972,8 @@ Su orden, sus listas personales y sus movimientos forman parte de la **copia de 
 
 ## Página de inicio de Directo, Películas y Series {#page-depart}
 
+**Pantalla al iniciar**: Inicio, Directo, Películas, Series, Guía TV, Mis vídeos, Canales del mundo o YouTube.
+
 Por defecto, al abrir **Directo**, **Películas** o **Series** se muestran todos los canales o todos los contenidos, empezando por la primera categoría del proveedor. Puede elegir en su lugar qué se muestra primero.
 
 ### Elegir la página de inicio
@@ -1097,6 +1101,8 @@ La reproducción IPTV se detiene mientras se reproduce YouTube (salvo que haya u
 > Sobre los anuncios y su cuenta de Google: véase [Anuncios, cuenta y privacidad](help:youtube-confidentialite).
 
 ## Importar mis suscripciones de YouTube {#youtube-import}
+
+Sin cuenta: **Añadir un canal (@nombre o enlace)**, o los pasos de abajo para importar todas tus suscripciones. Importarlas no cambia nada respecto a la publicidad.
 
 YouTube no permite que una aplicación como Kastideo inicie sesión en su cuenta. Google sí permite **exportar sus datos**: solo pide su lista de suscripciones, un pequeño archivo `subscriptions.csv` que Kastideo lee **en su ordenador**.
 

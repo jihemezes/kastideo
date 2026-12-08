@@ -201,6 +201,8 @@ targets:
           - HistoriesSection.swift
           - AccentSection.swift
           - WorldStore.swift
+          - ReplayViews.swift
+          - AdultLock.swift
           - WorldViews.swift
           - MultiViewModel.swift
           - MediaInfo.swift
@@ -276,6 +278,7 @@ targets:
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         NSLocalNetworkUsageDescription: "Kastideo recherche les serveurs Jellyfin, Emby et Plex de votre réseau, ainsi que votre Apple TV pour lui envoyer votre configuration."
+        NSFaceIDUsageDescription: "Kastideo peut utiliser Face ID pour déverrouiller l'affichage des contenus adultes, si vous l'activez dans les réglages."
         NSPhotoLibraryUsageDescription: "Kastideo lit les vidéos de votre galerie (albums de votre choix) pour les ranger dans « Mes vidéos » et les lire. Rien n'est copié ni envoyé ailleurs."
         NSBonjourServices:
           - _airplay._tcp
@@ -334,6 +337,8 @@ targets:
           - HistoriesSection.swift
           - AccentSection.swift
           - WorldStore.swift
+          - ReplayViews.swift
+          - AdultLock.swift
       - path: App/Resources
         includes:
           - fr.lproj/*

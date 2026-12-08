@@ -27,7 +27,8 @@ struct GuideView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            controls
+            // Heures passées : le guide est complété par l'archive du fournisseur (replay jusqu'à 14 jours).
+            controls.replayArchive(store, channels: rows, active: windowStart < Date().addingTimeInterval(-3 * 3600))
             Divider()
             content
         }

@@ -127,6 +127,9 @@ class AppSettings extends ChangeNotifier {
   /// Page de départ d'une section : « all », « favorites », « recents », « last » ou « cat: suivi du nom de la catégorie ».
   String startPage(MediaKind kind) => _prefs.getString('start.${kind.name}') ?? 'all';
 
+  /// Écran au lancement : « home », « live », « movies », « series », « library », « world », « youtube », « guide ».
+  String get launchScreen => _prefs.getString('start.screen') ?? 'home';
+
   /// Dernière page consultée d'une section (même codage, sans « last »).
   String startLast(MediaKind kind) => _prefs.getString('start.last.${kind.name}') ?? 'all';
 

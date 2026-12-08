@@ -443,7 +443,7 @@ I temi sono proposti anche altrove: righe «Sport in onda ora», «Film in onda 
 
 In **Sport**, una seconda riga filtra per **disciplina**: Calcio, Rugby, Tennis, Pallacanestro, Sport da combattimento, Golf, Ciclismo, Pallamano, Motorismo, Sport invernali, Ippica, Atletica e nuoto (dai titoli, generi e descrizioni dei programmi).
 
-**Contenuti per adulti**: i canali e i contenuti il cui nome contiene «|XX|» (o che si trovano in una categoria per adulti) sono **nascosti ovunque** per impostazione predefinita. Per mostrarli, insieme al tema **Adulti**: Impostazioni > Generali > Riproduzione > **Mostra i contenuti per adulti**. Un **codice PIN** facoltativo a 4 cifre protegge questa impostazione: una volta definito (Impostazioni > Contenuti per adulti > Codice PIN, in tutte le versioni Android, Windows e Linux), viene richiesto per mostrare o nascondere i contenuti per adulti e per modificarlo o rimuoverlo. È incluso nell'esportazione della configurazione. Su Android TV il codice si inserisce con il **tastierino numerico** del telecomando, o con ▲ ▼ ◀ ▶.
+**Contenuti per adulti**: i canali e i contenuti il cui nome contiene «|XX|» (o che si trovano in una categoria per adulti) sono **nascosti ovunque** per impostazione predefinita. Per mostrarli, insieme al tema **Adulti**: Impostazioni > Generali > Riproduzione > **Mostra i contenuti per adulti**. Un **codice PIN** facoltativo a 4 cifre protegge questa impostazione: una volta definito (Impostazioni > Contenuti per adulti > Codice PIN, in tutte le versioni Android, Windows e Linux), viene richiesto per mostrare o nascondere i contenuti per adulti e per modificarlo o rimuoverlo. È incluso nell'esportazione della configurazione. Su Android TV il codice si inserisce con il **tastierino numerico** del telecomando, o con ▲ ▼ ◀ ▶. Su Mac, iPhone, iPad e Apple TV, il PIN facoltativo si imposta sotto l'interruttore dei contenuti per adulti: viene chiesto per attivarlo; Face ID / Touch ID può sostituirlo su iPhone, iPad e Mac.
 
 **Avvisi sui programmi** (pulsante 🔔 della vista Temi): Kastideo ti avvisa due minuti prima dell'inizio di un programma il cui titolo contiene una parola scelta («PSG», «Formula 1»…), di un tema sui tuoi canali preferiti, oppure di un programma specifico. Compaiono una notifica e un banner **Guarda**.
 <!--/mac-->
@@ -609,6 +609,8 @@ Metti in pausa un canale (oppure torna indietro con ← o con la barra): continu
 <!--/pc-->
 
 ## Replay: guardare un programma già trasmesso {#replay}
+
+**Pagina Replay**: pulsante **Replay** della home. Scegli un canale, il giorno (fino a 14 giorni indietro secondo il fornitore) e il programma. Kastideo completa la guida XMLTV con l'**archivio del fornitore** (Xtream Codes), canale per canale. I canali con replay hanno un piccolo ↺.
 
 <!--mac-->
 Alcuni abbonamenti IPTV conservano i canali fino a **14 giorni** (a seconda del fornitore e del canale). Kastideo lo rileva da solo: i canali con replay mostrano un'icona **↺** negli elenchi e nella Guida TV.
@@ -970,6 +972,8 @@ Il tuo ordine, le liste personali e gli spostamenti fanno parte del **backup del
 
 ## Pagina iniziale per Diretta, Film e Serie {#page-depart}
 
+**Schermata all'avvio**: Home, Diretta, Film, Serie, Guida TV, I miei video, Canali del mondo o YouTube.
+
 Per impostazione predefinita, aprire **Diretta**, **Film** o **Serie** mostra tutti i canali o tutti i contenuti, a partire dalla prima categoria del fornitore. Puoi scegliere invece cosa mostrare per primo.
 
 ### Scegliere la pagina iniziale
@@ -1097,6 +1101,8 @@ La riproduzione IPTV si ferma mentre YouTube è in riproduzione (a meno che non 
 > A proposito di pubblicità e del tuo account Google: vedi [Pubblicità, account e privacy](help:youtube-confidentialite).
 
 ## Importare le mie iscrizioni YouTube {#youtube-import}
+
+Senza account: **Aggiungi un canale (@nome o link)** oppure i passaggi qui sotto per tutte le iscrizioni. Importarle non cambia nulla per la pubblicità.
 
 YouTube non permette a un'app come Kastideo di accedere al tuo account. Google però permette di **esportare i tuoi dati**: chiedi solo l'elenco delle tue iscrizioni, un piccolo file `subscriptions.csv` che Kastideo legge **sul tuo computer**.
 

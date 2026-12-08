@@ -1309,6 +1309,16 @@ class L10n {
     'Toutes vos sources sont désactivées': 'All your sources are turned off',
     'Ajoutez votre abonnement IPTV (Xtream Codes ou playlist M3U), ou regardez tout de suite les chaînes gratuites du monde entier.': 'Add your IPTV subscription (Xtream Codes or M3U playlist), or watch free channels from around the world right away.',
     'Sans abonnement : activez les Chaînes du monde dans Réglages > Sources.': 'No subscription? Turn on World channels in Settings > Sources.',
+    '@nom ou lien youtube.com': '@name or youtube.com link',
+    'Adresse non reconnue : collez un lien youtube.com ou un @nom.': 'Address not recognized: paste a youtube.com link or an @name.',
+    'Ajouter une chaîne (@nom ou lien)…': 'Add a channel (@name or link)…',
+    'Ajouter une chaîne…': 'Add a channel…',
+    'Aucun programme revisionnable ce jour-là.': 'No replayable programme that day.',
+    'Aucune chaîne avec replay. Le replay dépend de votre fournisseur (chaînes marquées « archive » dans un abonnement Xtream Codes) et du réglage Replay.': 'No channel with replay. Replay depends on your provider (channels marked “archive” in an Xtream Codes subscription) and on the Replay setting.',
+    'Chargement de l\'archive du fournisseur…': 'Loading the provider\'s archive…',
+    'Exemple : @arte ou https://www.youtube.com/@arte': 'Example: @arte or https://www.youtube.com/@arte',
+    'Suivre': 'Follow',
+    'Écran au lancement': 'Screen at launch',
   };
 
   static String tr(String french) {

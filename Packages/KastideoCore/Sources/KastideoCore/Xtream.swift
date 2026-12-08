@@ -93,6 +93,37 @@ public enum XtreamAPI {
         return components.url!
     }
 
+    /// Programmes d'une chaîne, archives comprises (jusqu'à 14 jours) : get_simple_data_table.
+    public static func archiveURL(_ c: XtreamCredentials, streamID: String) -> URL {
+        apiURL(c, action: "get_simple_data_table", extra: [URLQueryItem(name: "stream_id", value: streamID)])
+    }
+
+    /// Numéro de flux d'une chaîne Xtream, lu dans son adresse (…/live/utilisateur/mot-de-passe/123.ts).
+    public static func streamID(of url: URL?) -> String? {
+        guard let url else { return nil }
+        let id = url.deletingPathExtension().lastPathComponent
+        return !id.isEmpty && id.allSatisfy(\.isNumber) ? id : nil
+    }
+
+    /// Analyse get_simple_data_table : titres et descriptions en base64, horodatages Unix.
+    /// Ne garde que les programmes passés ou en cours (`onlyPast`), rattachés à l'identifiant de guide `channel`.
+    public static func parseArchive(_ data: Data, channel: String, now: Date = Date(), onlyPast: Bool = true) -> [Programme] {
+        guard let root = try? json(data) as? [String: Any], let list = root["epg_listings"] as? [[String: Any]] else { return [] }
+        func text(_ any: Any?) -> String? {
+            guard let raw = string(any), !raw.isEmpty else { return nil }
+            if let decoded = Data(base64Encoded: raw), let s = String(data: decoded, encoding: .utf8) { return s }
+            return raw
+        }
+        var result: [Programme] = []
+        for entry in list {
+            guard let start = timestamp(entry["start_timestamp"]), let stop = timestamp(entry["stop_timestamp"]), stop > start,
+                  let title = text(entry["title"]) else { continue }
+            if onlyPast && start > now { continue }
+            result.append(Programme(channel: channel, start: start, stop: stop, title: title, desc: text(entry["description"])))
+        }
+        return result.sorted { $0.start < $1.start }
+    }
+
     public static func xmltvURL(_ c: XtreamCredentials) -> URL {
         var components = URLComponents(url: c.server.appendingPathComponent("xmltv.php"), resolvingAgainstBaseURL: false)!
         components.queryItems = [URLQueryItem(name: "username", value: c.username), URLQueryItem(name: "password", value: c.password)]
@@ -286,6 +317,11 @@ public struct XtreamClient: Sendable {
 
     public func account() async throws -> XtreamAccount {
         try XtreamAPI.parseAccount(try await HTTP.get(XtreamAPI.apiURL(credentials)))
+    }
+
+    /// Programmes archivés d'une chaîne (replay), à fusionner avec le guide XMLTV.
+    public func archive(streamID: String, channel: String) async throws -> [Programme] {
+        XtreamAPI.parseArchive(try await HTTP.get(XtreamAPI.archiveURL(credentials, streamID: streamID), timeout: 30), channel: channel)
     }
 
     /// Informations du compte telles que le fournisseur les indique (statut, expiration, connexions) : diagnostic.

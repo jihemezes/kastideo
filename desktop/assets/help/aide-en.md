@@ -443,7 +443,7 @@ Themes are also offered elsewhere: “Sports On Now”, “Movies On Now”… r
 
 In **Sports**, a second row filters by **discipline**: Football, Rugby, Tennis, Basketball, Combat sports, Golf, Cycling, Handball, Motorsport, Winter sports, Horse racing, Athletics & swimming (from program titles, genres and descriptions).
 
-**Adult content**: channels and content whose name contains “|XX|” (or in an adult category) are **hidden everywhere** by default. To show them, and the **Adult** theme: Settings > General > Playback > **Show adult content**. An optional 4-digit **PIN code** protects this setting: once set (Settings > Adult content > PIN code, on all Android, Windows and Linux versions), it is asked to show or hide adult content, and to change or remove it. It is included in the configuration export. On Android TV, the code can be entered with the remote's **number keys**, or with ▲ ▼ ◀ ▶.
+**Adult content**: channels and content whose name contains “|XX|” (or in an adult category) are **hidden everywhere** by default. To show them, and the **Adult** theme: Settings > General > Playback > **Show adult content**. An optional 4-digit **PIN code** protects this setting: once set (Settings > Adult content > PIN code, on all Android, Windows and Linux versions), it is asked to show or hide adult content, and to change or remove it. It is included in the configuration export. On Android TV, the code can be entered with the remote's **number keys**, or with ▲ ▼ ◀ ▶. On Mac, iPhone, iPad and Apple TV, the optional PIN is set under the **Show adult content** switch: it is asked to turn it on; Face ID / Touch ID can replace it on iPhone, iPad and Mac.
 
 **Program alerts** (🔔 button of the Themes view): Kastideo alerts you two minutes before a program starts whose title contains a chosen word (“PSG”, “Formula 1”…), of a theme on your favorite channels, or a specific program. A notification and a **Watch** banner appear.
 <!--/mac-->
@@ -610,6 +610,8 @@ Pause a channel (or go back with ← or the bar): it keeps being buffered (up to
 <!--/pc-->
 
 ## Replay: watching a programme that already aired {#replay}
+
+**Replay page**: **Replay** button on the home screen. Pick a channel, then the day (up to 14 days back depending on your provider), then the programme. Kastideo completes the XMLTV guide with your **provider's archive** (Xtream Codes), channel by channel: past days appear even when the guide only keeps one or two. Channels with replay show a small ↺ badge in lists.
 
 <!--mac-->
 Some IPTV subscriptions keep channels for up to **14 days** (depending on the provider and the channel). Kastideo detects this by itself: channels with replay show a **↺** icon in lists and in the TV Guide.
@@ -971,6 +973,8 @@ Your order, personal lists and moves are part of the **configuration backup** (S
 
 ## Start page for Live, Movies and Series {#page-depart}
 
+**Screen at launch**: Home, Live, Movies, Series, TV guide, My videos, World channels or YouTube (iPhone: Settings > Appearance; Apple TV: Settings > Start page).
+
 By default, opening **Live**, **Movies** or **Series** shows all channels or all content, starting with the provider's first category. You can choose what is shown first instead.
 
 ### Choose the start page
@@ -1098,6 +1102,8 @@ IPTV playback stops while YouTube plays (unless a recording is in progress).
 > About ads and your Google account: see [Ads, account and privacy](help:youtube-confidentialite).
 
 ## Import my YouTube subscriptions {#youtube-import}
+
+No account needed: **Add a channel (@name or link)** to follow one channel, or **Get my YouTube subscriptions** (iPhone) for the steps below. The player stays in privacy-enhanced mode: importing subscriptions changes nothing about ads.
 
 YouTube does not let an app like Kastideo sign in to your account. Google does let you **export your data**, though: you ask only for your list of subscriptions, a small `subscriptions.csv` file that Kastideo reads **on your computer**.
 
