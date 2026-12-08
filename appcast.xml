@@ -6,6 +6,20 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.12</title>
+      <pubDate>Tue, 08 Dec 2026 18:46:54 GMT</pubDate>
+      <sparkle:version>106</sparkle:version>
+      <sparkle:shortVersionString>1.19.12</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Chaînes du monde indépendantes des abonnements&lt;/b&gt; : la chaîne se lit dans le &lt;b&gt;lecteur propre à l&amp;#x27;écran Chaînes du monde&lt;/b&gt; (plus de passage par le Direct de l&amp;#x27;abonnement) ; le zapping reste dans la liste du Monde ; un enregistrement en cours sur l&amp;#x27;abonnement ne bloque plus une chaîne du monde. Le Journal indique l&amp;#x27;adresse réellement lue.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;MultiVue&lt;/b&gt; : les Chaînes du monde y sont proposées comme une source à part (jusqu&amp;#x27;à 4 écrans), à côté de la chaîne de l&amp;#x27;abonnement. Image dans l&amp;#x27;image comme pour les autres chaînes.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Sans abonnement&lt;/b&gt; (aucune source ou toutes désactivées) : l&amp;#x27;écran de bienvenue propose &lt;b&gt;Chaînes du monde&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Activer / désactiver une source d&amp;#x27;un clic&lt;/b&gt; sur toutes les versions : interrupteur dans la liste des sources ; une source désactivée est grisée avec l&amp;#x27;étiquette « Désactivée », n&amp;#x27;est plus actualisée, et ses favoris et récents sont masqués jusqu&amp;#x27;à sa réactivation.&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.12/Kastideo-1.19.12.dmg" length="49995133" type="application/octet-stream" sparkle:edSignature="AjKTXzuN7DYklc08ITFoEW+8ZdX4Y+OcvDTFbx5bx+D0OQfATQfOtCt6XiRX4vEHz2pPwa+30qTy7hJHpTPeBA==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.11</title>
       <pubDate>Tue, 08 Dec 2026 06:15:35 GMT</pubDate>
       <sparkle:version>105</sparkle:version>
@@ -428,22 +442,6 @@
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description>&lt;p&gt;&lt;b&gt;Cast sur Mac : recherche des téléviseurs plus fiable.&lt;/b&gt; La recherche est relancée à chaque ouverture du menu, le Journal de lecture détaille ce que VLC trouve, et un bouton « Autoriser Kastideo sur le réseau local… » ouvre le bon réglage macOS (sans cette autorisation, aucun Chromecast / TV Android n&amp;#x27;apparaît).&lt;/p&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.1/Kastideo-1.7.1.dmg" length="47627171" type="application/octet-stream" sparkle:edSignature="EXsHiACZBt4qEs7MwV/KUNLU+wrhMwBeJhcOJZHY6peQl3Ie47L/7cuq9zl4CqGhR8qmKrPOrQexepAg03r9CA==" />
-    </item>
-    <item>
-      <title>Kastideo 1.7.0</title>
-      <pubDate>Fri, 30 Oct 2026 22:00:08 GMT</pubDate>
-      <sparkle:version>63</sparkle:version>
-      <sparkle:shortVersionString>1.7.0</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;Diffuser sur un téléviseur (Cast).&lt;/b&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;b&gt;Bouton téléviseur dans la barre de lecture&lt;/b&gt; : envoie la chaîne, le film, la série ou la vidéo en cours vers un &lt;b&gt;Chromecast, Google TV ou TV Android&lt;/b&gt; du réseau. La lecture reprend à la position atteinte, et la barre reste la télécommande (pause, avance / recul, position, volume). « Arrêter la diffusion » ramène la lecture sur le Mac.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;YouTube sur le téléviseur&lt;/b&gt; : clic droit sur une vidéo &amp;gt; « Lire sur un téléviseur » (et bouton dans le lecteur YouTube). Réglages &amp;gt; Général &amp;gt; Cast : application YouTube du téléviseur, ou navigateur (bouton Diffuser de Chrome).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Apple TV&lt;/b&gt; : raccourci vers la recopie d&amp;#x27;écran AirPlay de macOS (VLC n&amp;#x27;envoie pas la vidéo en AirPlay).&lt;/li&gt;
-&lt;li&gt;Au premier usage, macOS demande l&amp;#x27;autorisation de trouver des appareils sur le réseau local.&lt;/li&gt;
-&lt;li&gt;Nouvelle page d&amp;#x27;aide « Diffuser sur un téléviseur ». Fonction non testée avec un vrai téléviseur : vos retours sont bienvenus.&lt;/li&gt;
-&lt;/ul&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.0/Kastideo-1.7.0.dmg" length="47635275" type="application/octet-stream" sparkle:edSignature="tGULS/YV3i7agXhN93I2CGFM8Opqszi8VWDx6dR7rauU9N4k5etTLZQFBBlQxrkvK2QjtyRvU/2vFaSzZ4XBDw==" />
     </item>
   </channel>
 </rss>
