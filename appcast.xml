@@ -6,6 +6,17 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.15</title>
+      <pubDate>Wed, 09 Dec 2026 08:04:05 GMT</pubDate>
+      <sparkle:version>109</sparkle:version>
+      <sparkle:shortVersionString>1.19.15</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;Correction de la compilation (relais HLS : verrouillage compatible avec les tâches asynchrones).&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.15/Kastideo-1.19.15.dmg" length="50304758" type="application/octet-stream" sparkle:edSignature="aAMwyy5g8RwFBoa1T7kI/yYlyuJSxzLGOCD4oJBRwBfP/9rlWix+H3+TRygsK56Tdo1Rh3vM30jCn8s7rzP1BQ==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.13</title>
       <pubDate>Tue, 08 Dec 2026 22:00:13 GMT</pubDate>
       <sparkle:version>107</sparkle:version>
@@ -439,15 +450,6 @@
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description>&lt;p&gt;&lt;b&gt;Cast sur Mac : l&amp;#x27;image arrive sur le téléviseur.&lt;/b&gt; Pendant une diffusion, Kastideo changeait de piste son en croyant le son muet (VLC ne décode pas le son localement quand il l&amp;#x27;envoie au téléviseur), ce qui coupait le flux. Cette « réparation » est désormais suspendue pendant la diffusion.&lt;/p&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.3/Kastideo-1.7.3.dmg" length="47628532" type="application/octet-stream" sparkle:edSignature="eyvy2AKgF5pXuwvUoQAOqIENitMp+bri0u4rHGxlvwfNNHmkJNjMmAYdGOZ8W2rBsGOpS2UZCpEbKPNc6tfPAA==" />
-    </item>
-    <item>
-      <title>Kastideo 1.7.2</title>
-      <pubDate>Sat, 31 Oct 2026 08:25:38 GMT</pubDate>
-      <sparkle:version>65</sparkle:version>
-      <sparkle:shortVersionString>1.7.2</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;Cast sur Mac.&lt;/b&gt; Le bouton « Reprendre sur le Mac » de l&amp;#x27;écran de diffusion réagit enfin (un calque transparent interceptait le clic). Le Journal de lecture indique si VLC a bien accepté le téléviseur.&lt;/p&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.2/Kastideo-1.7.2.dmg" length="47628518" type="application/octet-stream" sparkle:edSignature="y1uQb4vrLrKn/sRGopcHOBlq95MQXH9PEQVF1Fchl+84I8sJLCr/cR813z8f7UU2iBwrU+AB62UT7vx+A4h6Cw==" />
     </item>
   </channel>
 </rss>
