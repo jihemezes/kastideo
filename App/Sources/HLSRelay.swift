@@ -41,7 +41,10 @@ final class HLSRelay: @unchecked Sendable {
     }
 
     func start() {
-        tasks.append(Task { [weak self] in await self?.run() })
+        tasks.append(Task { [weak self] in
+            guard let self else { return }
+            await self.run()
+        })
         watchClient()
     }
 
@@ -63,8 +66,8 @@ final class HLSRelay: @unchecked Sendable {
         }
     }
 
-    var sentBytes: Int64 { lock.lock(); defer { lock.unlock() }; return sent }
-    private var isStopped: Bool { lock.lock(); defer { lock.unlock() }; return stopped }
+    var sentBytes: Int64 { locked { sent } }
+    private var isStopped: Bool { locked { stopped } }
 
     // MARK: Démarrage
 
@@ -87,8 +90,11 @@ final class HLSRelay: @unchecked Sendable {
             let head = "HTTP/1.1 200 OK\r\nContent-Type: video/mp2t\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n"
             guard await send(Data(head.utf8)) else { return stop(reason: "lecteur fermé") }
             PlaybackLog.shared.note("Relais HLS : \(source.host ?? "?") servi en flux continu (pause et différé possibles)")
-            let consumer = Task { [weak self] in await self?.consume() }
-            lock.lock(); tasks.append(consumer); lock.unlock()
+            let consumer = Task { [weak self] in
+                guard let self else { return }
+                await self.consume()
+            }
+            locked { tasks.append(consumer) }
             await produce(first: media, url: mediaURL)
         } catch {
             if isStopped { return }
@@ -146,16 +152,23 @@ final class HLSRelay: @unchecked Sendable {
                 break
             }
         }
-        lock.lock(); finished = true; lock.unlock()
+        locked { finished = true }
     }
 
     private func append(_ data: Data) {
         guard !data.isEmpty, let writer else { return }
         writer.write(data)
-        lock.lock(); written += Int64(data.count); lock.unlock()
+        locked { written += Int64(data.count) }
     }
 
-    private func backlog() -> Int64 { lock.lock(); defer { lock.unlock() }; return written - sent }
+    private func backlog() -> Int64 { locked { written - sent } }
+
+    /// Accès protégé aux compteurs (fonction synchrone : utilisable depuis les tâches async).
+    private func locked<T>(_ body: () -> T) -> T {
+        lock.lock()
+        defer { lock.unlock() }
+        return body()
+    }
 
     // MARK: Envoi à VLC
 
@@ -164,10 +177,7 @@ final class HLSRelay: @unchecked Sendable {
         defer { try? reader.close() }
         var offset: Int64 = 0
         while !Task.isCancelled && !isStopped {
-            lock.lock()
-            let available = written
-            let done = finished
-            lock.unlock()
+            let (available, done) = locked { (written, finished) }
             if offset < available {
                 try? reader.seek(toOffset: UInt64(offset))
                 let chunk = reader.readData(ofLength: Int(min(available - offset, 262_144)))
@@ -175,7 +185,7 @@ final class HLSRelay: @unchecked Sendable {
                 // L'envoi attend que VLC lise : en pause, il reste en attente (c'est le différé).
                 guard await send(chunk) else { return stop(reason: "lecteur fermé") }
                 offset += Int64(chunk.count)
-                lock.lock(); sent = offset; lock.unlock()
+                locked { sent = offset }
             } else if done {
                 client.send(content: nil, isComplete: true, completion: .contentProcessed { [weak self] _ in self?.stop(reason: "fin du flux") })
                 return

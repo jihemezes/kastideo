@@ -2,6 +2,10 @@
 
 Versions envoyées à TestFlight avec les tags `vX.Y.Z-iosN` (le numéro X.Y.Z est celui de la version de référence).
 
+## [1.19.15-ios48] - 2026-12-09
+
+- Correction de la compilation (relais HLS : verrouillage compatible avec les tâches asynchrones).
+
 ## [1.19.14-ios47] - 2026-12-08
 
 - **Pause et différé sur les directs HLS** (chaînes du monde et flux .m3u8 des abonnements) sur Mac, iPhone / iPad et Apple TV : le relais de flux sert désormais aussi les listes HLS en flux continu (meilleure qualité), que VLC peut mettre en pause et reprendre en différé (jusqu'à la durée réglée ; 1,5 Go au plus sur iPhone et Apple TV). Les flux en fragments MP4 ou chiffrés restent lus en direct, sans pause.
