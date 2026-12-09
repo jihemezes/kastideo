@@ -476,6 +476,7 @@ Klicke auf einen Sender, um ihn im Live-Player anzusehen.
 - Ein Weltsender läuft **im Bildschirm Weltsender** (Player oben; Vollbild auf Apple TV und Android TV), nie über den Live-Bereich deines Abos: Sein öffentlicher Stream belegt **keine Verbindung** des Abos.
 - Vorheriger / nächster Sender: gezappt wird in der angezeigten Weltliste.
 - **MultiView**: Weltsender erscheinen als eigene Quelle (bis zu 4 Bildschirme), neben einem Sender deines Abos.
+- **Pause**: Auf Mac, iPhone, iPad und Apple TV laufen Weltsender (HLS) über das Stream-Relay von Kastideo, das Pause und Zeitversatz erlaubt. Einige Streams (fragmentiertes MP4, verschlüsselt) bleiben ohne Pause.
 - Bild-in-Bild funktioniert wie bei anderen Sendern.
 - Weltsender funktionieren **ohne Abo**: Der Begrüßungsbildschirm bietet eine Schaltfläche **Weltsender**.
 

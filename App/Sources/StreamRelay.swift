@@ -19,6 +19,17 @@ final class StreamRelay: NSObject, @unchecked Sendable {
     private var listener: NWListener?
     private var port: UInt16?
     private var routes: [String: URL] = [:]
+    /// Jetons des directs HLS (.m3u8), servis en flux continu par HLSRelay.
+    private var hlsTokens: Set<String> = []
+    /// Relais HLS en cours (un seul à la fois, comme la connexion au fournisseur).
+    private var activeHLS: HLSRelay?
+    /// Session des relais HLS (sans délégué : les réponses arrivent directement aux appels async).
+    private lazy var hlsDirectSession: URLSession = makeHLSSession(proxy: nil)
+    private lazy var hlsIPv4Session: URLSession? = IPv4Proxy.proxyDictionary().map { makeHLSSession(proxy: $0) }
+    private var hlsSession: URLSession {
+        if IPv4Proxy.isEnabled, let forced = hlsIPv4Session { return forced }
+        return hlsDirectSession
+    }
     private var directSession: URLSession!
     private lazy var ipv4Session: URLSession? = IPv4Proxy.proxyDictionary().map { makeSession(proxy: $0) }
 
@@ -48,6 +59,15 @@ final class StreamRelay: NSObject, @unchecked Sendable {
         configuration.httpMaximumConnectionsPerHost = 1
         if let proxy { configuration.connectionProxyDictionary = proxy }
         return URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
+    }
+
+    private func makeHLSSession(proxy: [AnyHashable: Any]?) -> URLSession {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.httpAdditionalHeaders = ["User-Agent": HTTP.userAgent, "Accept": "*/*"]
+        configuration.timeoutIntervalForRequest = 20
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+        if let proxy { configuration.connectionProxyDictionary = proxy }
+        return URLSession(configuration: configuration)
     }
 
     /// Démarre l'écoute sur 127.0.0.1 (port libre choisi par le système). Sans erreur bloquante :
@@ -88,15 +108,19 @@ final class StreamRelay: NSObject, @unchecked Sendable {
     }
 
     /// Adresse à donner au moteur VLC : le relais pour un flux réseau du direct, sinon l'adresse d'origine.
-    func playbackURL(for url: URL, live: Bool) -> URL {
+    /// `hls` : un direct HLS peut passer par le relais HLS (pas un replay, qui doit garder le déplacement dans le temps).
+    func playbackURL(for url: URL, live: Bool, hls allowHLS: Bool = false) -> URL {
         queue.sync { lastStatus = nil }
         guard live, Self.isEnabled, let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else { return url }
-        // Les listes HLS (.m3u8) contiennent des adresses de segments : le relais ne sert que les flux continus (.ts…).
-        guard url.pathExtension.lowercased() != "m3u8" else { return url }
+        // Les directs HLS (.m3u8) passent par le relais HLS, qui les sert en flux continu .ts (pause et différé).
+        let hls = url.pathExtension.lowercased() == "m3u8"
+        if hls && !allowHLS { return url }
         return queue.sync {
             guard let port else { return url }
             let token = UUID().uuidString.lowercased()
             routes = [token: url]
+            hlsTokens = hls ? [token] : []
+            if hls { return URL(string: "http://127.0.0.1:\(port)/s/\(token).ts") ?? url }
             lastStatus = nil   // seule la dernière chaîne demandée est servie
             let ext = url.pathExtension.isEmpty ? "ts" : url.pathExtension
             return URL(string: "http://127.0.0.1:\(port)/s/\(token).\(ext)") ?? url
@@ -143,6 +167,13 @@ final class StreamRelay: NSObject, @unchecked Sendable {
         guard let upstream = routes[token] else { return reply(connection, status: 404) }
         // Une seule connexion chez le fournisseur : la précédente est fermée avant d'ouvrir celle-ci.
         closeActive(reason: "nouvelle demande")
+        if hlsTokens.contains(token) {
+            let hls = HLSRelay(client: connection, source: upstream, session: hlsSession)
+            activeHLS = hls
+            PlaybackLog.shared.note("Relais HLS : ouverture (\(upstream.host ?? "?"))")
+            hls.start()
+            return
+        }
         let relay = RelaySession(client: connection, upstream: upstream)
         active = relay
         var request = URLRequest(url: upstream)
@@ -170,6 +201,10 @@ final class StreamRelay: NSObject, @unchecked Sendable {
     }
 
     private func closeActive(reason: String?) {
+        if let hls = activeHLS {
+            activeHLS = nil
+            hls.stop(reason: reason)
+        }
         guard let relay = active else { return }
         active = nil
         relay.task?.cancel()

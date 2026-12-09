@@ -192,6 +192,7 @@ targets:
           - PlaybackController.swift
           - PlaybackLog.swift
           - StreamRelay.swift
+          - HLSRelay.swift
           - ReleaseNotes.swift
           - SharedSettings.swift
           - ConfigModels.swift
@@ -328,6 +329,7 @@ targets:
           - PlaybackController.swift
           - PlaybackLog.swift
           - StreamRelay.swift
+          - HLSRelay.swift
           - ReleaseNotes.swift
           - SharedSettings.swift
           - ConfigModels.swift

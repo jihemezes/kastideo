@@ -103,7 +103,7 @@ final class WorldStore {
     }
 
     private static func buildFromAPI() async throws -> Data {
-        func get(_ name: String) async throws -> Data {
+        @Sendable func get(_ name: String) async throws -> Data {
             try await HTTP.get(WorldCatalog.apiBase.appendingPathComponent("\(name).json"), timeout: 120)
         }
         async let channels = get("channels")

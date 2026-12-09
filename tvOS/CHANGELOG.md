@@ -2,6 +2,11 @@
 
 Versions envoyées à TestFlight avec les tags `vX.Y.Z-tvosN` (même app « fr.jmezes.kastideo » que l'iPhone, plateforme tvOS).
 
+## [1.19.14-tvos31] - 2026-12-08
+
+- **Pause et différé sur les directs HLS** (chaînes du monde et flux .m3u8 des abonnements) sur Mac, iPhone / iPad et Apple TV : le relais de flux sert désormais aussi les listes HLS en flux continu (meilleure qualité), que VLC peut mettre en pause et reprendre en différé (jusqu'à la durée réglée ; 1,5 Go au plus sur iPhone et Apple TV). Les flux en fragments MP4 ou chiffrés restent lus en direct, sans pause.
+- Correction de la compilation iOS (accès au réglage Chaînes du monde depuis le choix de l'onglet au lancement).
+
 ## [1.19.13-tvos30] - 2026-12-08
 
 - **Écran au lancement** : Accueil, Direct, Films, Séries, Guide TV, **Mes vidéos**, **Chaînes du monde** ou YouTube (l'iPhone ne proposait pas Mes vidéos ni Monde ; Mac, Apple TV, Android et ordinateur n'avaient pas ce réglage).

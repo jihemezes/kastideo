@@ -476,6 +476,7 @@ Clique num canal para o ver no leitor do Direto.
 - Um canal do mundo é reproduzido **no ecrã Canais do mundo** (leitor em cima; ecrã inteiro na Apple TV e Android TV), nunca pelo Direto da sua subscrição: a transmissão pública não usa **nenhuma ligação** da subscrição.
 - Canal anterior / seguinte: muda dentro da lista do Mundo apresentada.
 - **MultiVisão**: os Canais do mundo aparecem como uma fonte à parte (até 4 ecrãs), ao lado de um canal da subscrição.
+- **Pausa**: no Mac, iPhone, iPad e Apple TV, os canais do mundo (HLS) passam pelo relé do Kastideo, que permite pausa e diferido. Alguns fluxos (MP4 fragmentado, cifrados) continuam sem pausa.
 - A imagem na imagem funciona como para os outros canais.
 - Os Canais do mundo funcionam **sem subscrição**: o ecrã de boas-vindas propõe um botão **Canais do mundo**.
 

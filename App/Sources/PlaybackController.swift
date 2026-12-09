@@ -665,7 +665,8 @@ final class PlaybackController {
         resetTimeline()
 
         let caching = BufferingMode.current.networkCaching
-        let source = StreamRelay.shared.playbackURL(for: url, live: current?.kind == .live || current?.isReplay == true)
+        let source = StreamRelay.shared.playbackURL(for: url, live: current?.kind == .live || current?.isReplay == true,
+                                                    hls: current?.kind == .live && current?.isReplay != true)
         PlaybackLog.shared.note("Ouverture de \(url.absoluteString) — tampon \(caching) ms\(source == url ? "" : " (via le relais)")")
         let media = VLCMedia(url: source)
         media.addOption(":network-caching=\(caching)")
