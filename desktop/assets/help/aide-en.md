@@ -476,6 +476,7 @@ Click a channel to watch it in the Live player.
 - A world channel plays **in the World channels screen** (player at the top; full screen on Apple TV and Android TV), never through your subscription's Live section: its public stream uses **no connection** of the subscription.
 - Previous / next channel zaps through the displayed World list.
 - **MultiView**: World channels appear as a separate source (up to 4 screens), next to a channel from your subscription.
+- Full screen / cinema mode: player button, double-click or F11; Esc returns to the list (and restores the window size).
 - **Pause**: on Mac, iPhone, iPad and Apple TV, world channels (HLS streams) go through Kastideo's stream relay, which allows pause and time-shift as with a subscription. A few streams (fragmented MP4, encrypted) still can't pause.
 - Picture in picture works as for other channels.
 - World channels work **without any subscription**: the welcome screen offers a **World channels** button.

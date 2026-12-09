@@ -476,6 +476,7 @@ Cliquez sur une chaîne pour la regarder dans le lecteur du Direct.
 - Une chaîne du monde se lit **dans l'écran Chaînes du monde** (lecteur en haut ; plein écran sur Apple TV et Android TV), jamais par le Direct de votre abonnement : son flux public ne prend **aucune connexion** de l'abonnement.
 - Chaîne précédente / suivante : on zappe dans la liste du Monde affichée.
 - **MultiVue** : les Chaînes du monde y apparaissent comme une source à part (jusqu'à 4 écrans), à côté d'une chaîne de votre abonnement.
+- Plein écran / mode cinéma : bouton du lecteur, double-clic ou F11 ; Échap revient à la liste (et rend à la fenêtre sa taille).
 - **Pause** : sur Mac, iPhone, iPad et Apple TV, les chaînes du monde (flux HLS) passent par le relais de flux de Kastideo, qui permet la pause et le différé comme pour un abonnement. Quelques flux (fragments MP4, chiffrés) restent sans pause.
 - L'image dans l'image fonctionne comme pour les autres chaînes.
 - Les Chaînes du monde fonctionnent **sans aucun abonnement** : l'écran de bienvenue propose un bouton **Chaînes du monde**.

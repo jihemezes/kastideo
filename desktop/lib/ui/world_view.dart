@@ -116,8 +116,10 @@ class WorldScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         body: ListenableBuilder(
-          listenable: WorldTv.shared,
-          builder: (context, _) => SidebarShell(
+          listenable: Listenable.merge([WorldTv.shared, context.navigation, context.playback]),
+          builder: (context, _) => worldPlaying(context) && context.navigation.theater
+              ? const PlayerPane()
+              : SidebarShell(
             title: tr('Chaînes du monde'),
             sidebar: const _WorldSidebar(),
             child: const _WorldBrowser(),
@@ -346,7 +348,7 @@ class _WorldBrowserState extends State<_WorldBrowser> {
   Widget build(BuildContext context) {
     final world = WorldTv.shared;
     return ListenableBuilder(
-      listenable: Listenable.merge([context.library, _WorldState.changed, context.playback]),
+      listenable: Listenable.merge([context.library, _WorldState.changed, context.playback, context.navigation]),
       builder: (context, _) {
         if (!world.isLoaded) {
           return Center(
@@ -367,7 +369,8 @@ class _WorldBrowserState extends State<_WorldBrowser> {
         final narrow = MediaQuery.sizeOf(context).width < 600;
         final playing = worldPlaying(context);
         final landscapePhone = Device.isPhone && MediaQuery.orientationOf(context) == Orientation.landscape;
-        if (playing && landscapePhone) return const PlayerPane();
+        // Mode cinéma / plein écran (bouton du lecteur, double-clic, F11) : le lecteur occupe tout l'écran Monde.
+        if (playing && (landscapePhone || context.navigation.theater)) return const PlayerPane();
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           // Lecteur propre au Monde : la chaîne se lit ici, le Direct de l'abonnement reste libre (MultiVue possible).
           if (playing)

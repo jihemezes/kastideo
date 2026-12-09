@@ -2,6 +2,12 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.15-desktop13 / android50] - 2026-12-09
+
+- **Plein écran / mode cinéma dans Chaînes du monde** : les boutons du lecteur (et double-clic, F11) agrandissent maintenant le lecteur du Monde à tout l'écran ; Échap revient à la liste.
+- **Sortie du plein écran** (Linux, Windows) : Échap, le bouton du mode cinéma ou la fermeture du lecteur font aussi quitter le plein écran de la fenêtre, qui retrouve sa taille.
+- Entrée **Chaînes du monde** dans la barre latérale (quand la source est activée).
+
 ## [1.19.13-android49 / desktop12] - 2026-12-08
 
 - **Écran au lancement** : Accueil, Direct, Films, Séries, Guide TV, **Mes vidéos**, **Chaînes du monde** ou YouTube (l'iPhone ne proposait pas Mes vidéos ni Monde ; Mac, Apple TV, Android et ordinateur n'avaient pas ce réglage).

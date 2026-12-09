@@ -476,6 +476,7 @@ Fai clic su un canale per guardarlo nel lettore della Diretta.
 - Un canale del mondo si guarda **nella schermata Canali del mondo** (lettore in alto; schermo intero su Apple TV e Android TV), mai tramite la Diretta dell'abbonamento: il suo flusso pubblico non usa **alcuna connessione** dell'abbonamento.
 - Canale precedente / successivo: si cambia nell'elenco del Mondo mostrato.
 - **MultiVista**: i Canali del mondo compaiono come sorgente a parte (fino a 4 schermi), accanto a un canale dell'abbonamento.
+- Schermo intero / modalità cinema: pulsante del lettore, doppio clic o F11; Esc torna all'elenco.
 - **Pausa**: su Mac, iPhone, iPad e Apple TV i canali del mondo (HLS) passano dal relay di Kastideo, che consente pausa e differita. Alcuni flussi (MP4 frammentato, cifrati) restano senza pausa.
 - Il picture in picture funziona come per gli altri canali.
 - I Canali del mondo funzionano **senza abbonamento**: la schermata di benvenuto offre un pulsante **Canali del mondo**.

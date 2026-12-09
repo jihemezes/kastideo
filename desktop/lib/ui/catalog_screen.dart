@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
+import '../core/world_tv.dart';
 import '../core/epg.dart';
 import '../core/models.dart';
 import '../core/paths.dart';
@@ -243,6 +244,13 @@ class Sidebar extends StatelessWidget {
                     selected: youtube,
                     onTap: () => navigation.go(Screen.youtube),
                   ),
+                  if (WorldTv.shared.enabled)
+                    SidebarRow(
+                      icon: Icons.public_rounded,
+                      label: tr('Chaînes du monde'),
+                      selected: false,
+                      onTap: () => navigation.go(Screen.world),
+                    ),
                   if (library.hasLibrary && kind != MediaKind.live) ...[
                     const SizedBox(height: 10),
                     // Films et séries de l'IPTV, de « Mes vidéos » (dossiers, serveurs), ou des deux.

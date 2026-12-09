@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'l10n.dart';
 import 'theme.dart';
 import 'core/world_tv.dart';
+import 'core/desk.dart';
+import 'core/device.dart';
 import 'core/alerts.dart';
 import 'core/cast_controller.dart';
 import 'core/details.dart' show SeriesSeason;
@@ -292,7 +294,10 @@ class NavigationModel extends ChangeNotifier {
     }
     screen = value;
     editingRecents = false;
-    if (value != Screen.live) theater = false;
+    if (value != Screen.live && theater) {
+      theater = false;
+      _leaveWindowFullScreen();
+    }
     showPlayer = false;
     search = '';
     notifyListeners();
@@ -339,18 +344,30 @@ class NavigationModel extends ChangeNotifier {
   void closePlayer() {
     showPlayer = false;
     theater = false;
+    _leaveWindowFullScreen();
     notifyListeners();
   }
 
   void toggleTheater() {
     theater = !theater;
+    if (!theater) _leaveWindowFullScreen();
     notifyListeners();
   }
 
   void exitTheater() {
     if (!theater) return;
     theater = false;
+    _leaveWindowFullScreen();
     notifyListeners();
+  }
+
+  /// En quittant le mode cinéma (Échap, bouton, fermeture du lecteur), la fenêtre quitte aussi le plein écran
+  /// du système : sinon elle restait plein écran sans bouton pour revenir à sa taille (Linux, Windows).
+  void _leaveWindowFullScreen() {
+    if (Device.isTouch || Device.isTv) return;
+    () async {
+      if (await windowManager.isFullScreen()) await windowManager.setFullScreen(false);
+    }();
   }
 }
 
