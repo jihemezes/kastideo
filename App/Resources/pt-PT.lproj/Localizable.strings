@@ -1564,3 +1564,26 @@
 "Ouvrir Google Takeout" = "Abrir o Google Takeout";
 "Choisir le fichier abonnements.csv…" = "Escolher o ficheiro subscrições.csv…";
 "Étapes" = "Passos";
+
+/* YouTube « Pour vous » */
+"Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande votre clé API Google, gratuite (environ 100 recherches par jour). Le fil « Pour vous » (tendances, rangées par thème) l'utilise aussi, ou à défaut la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans votre trousseau et n'est jamais publiée." = "Sem chave, pode seguir canais (cole o link ou @utilizador) e reproduzir vídeos ou playlists colados. A pesquisa exige uma chave de API do Google, gratuita (cerca de 100 pesquisas por dia). O feed «Para si» (tendências, filas por tema) também a usa ou, na falta dela, a chave partilhada do Kastideo, cuja quota comum pode esgotar-se ao fim do dia:\n1. Abra console.cloud.google.com e crie um projeto.\n2. Ative a “YouTube Data API v3”.\n3. Crie credenciais > Chave de API e cole-a aqui.\nA chave fica no seu porta-chaves e nunca é publicada.";
+"Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande votre clé API Google, gratuite (environ 100 recherches par jour). Le fil « Pour vous » (tendances, rangées par thème) l'utilise aussi, ou à défaut la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans le trousseau de l'iPhone. La lecture utilise le lecteur officiel de YouTube en « mode confidentialité avancée » : ce n'est pas un bloqueur de publicités et rien n'est garanti." = "Sem chave, pode seguir canais (cole o link ou @utilizador) e reproduzir vídeos ou playlists colados. A pesquisa exige uma chave de API do Google, gratuita (cerca de 100 pesquisas por dia). O feed «Para si» (tendências, filas por tema) também a usa ou, na falta dela, a chave partilhada do Kastideo, cuja quota comum pode esgotar-se ao fim do dia:\n1. Abra console.cloud.google.com e crie um projeto.\n2. Ative a “YouTube Data API v3”.\n3. Crie credenciais > Chave de API e cole-a aqui.\nA chave fica no porta-chaves do iPhone. A reprodução usa o leitor oficial do YouTube no “modo de privacidade avançada”: não é um bloqueador de anúncios e nada é garantido.";
+"Pour vous" = "Para si";
+"Nouveautés de mes chaînes" = "Novidades dos meus canais";
+"Suivez des chaînes pour voir ici leurs dernières vidéos, classées selon ce que vous regardez le plus." = "Siga canais para ver aqui os vídeos mais recentes, ordenados pelo que mais vê.";
+"Rien de nouveau ces trois dernières semaines." = "Nada de novo nas últimas três semanas.";
+"Tendances" = "Tendências";
+"Les tendances et les rangées par thème demandent une clé API Google gratuite (à saisir une fois dans les réglages YouTube)." = "As tendências e as filas por tema exigem uma chave de API do Google gratuita (introduza-a uma vez nas definições do YouTube).";
+"Ajouter ma clé d'API YouTube" = "Adicionar a minha chave de API do YouTube";
+"Masquer cette rangée" = "Ocultar esta fila";
+"Options de la rangée" = "Opções da fila";
+"Réafficher les rangées masquées" = "Voltar a mostrar as filas ocultas";
+"Le fil est calculé sur votre appareil à partir de vos chaînes et de votre historique Kastideo : aucun compte Google, aucun suivi. Lecteur officiel en mode confidentialité avancée : moins de publicités, sans garantie." = "O feed é calculado no seu dispositivo a partir dos seus canais e do seu histórico do Kastideo: sem conta Google, sem rastreio. Leitor oficial em modo de privacidade melhorada: menos anúncios, sem garantia.";
+"Moins" = "Menos";
+"Jeux vidéo" = "Videojogos";
+"Actualité" = "Atualidade";
+"Sciences et techno" = "Ciência e tecnologia";
+"Films et animation" = "Filmes e animação";
+"Quota du jour atteint ou clé refusée par Google. Ajoutez votre propre clé dans les réglages YouTube." = "Quota diária atingida ou chave recusada pela Google. Adicione a sua própria chave nas definições do YouTube.";
+"Tendances indisponibles : " = "Tendências indisponíveis: ";
+"Réinitialiser le fil « Pour vous »" = "Repor o feed «Para si»";

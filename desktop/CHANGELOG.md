@@ -2,6 +2,12 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.16-desktop14 / android51] - 2026-12-12
+
+- **YouTube : fil « Pour vous »**, nouvelle page d'ouverture de la section YouTube : **Reprendre** (vidéos entamées), **Nouveautés de mes chaînes** (3 dernières semaines, chaînes les plus regardées en tête, 3 vidéos au plus par chaîne), **Tendances** du pays et **rangées par thème** (Musique, Jeux vidéo, Actualité, Sport…) qui s'ordonnent selon vos habitudes ; menu pour masquer une rangée. Tout est calculé sur l'appareil, sans compte Google.
+- Clé API : la vôtre si elle est saisie, sinon une clé partagée de Kastideo (secret GitHub `YOUTUBE_API_KEY`, facultatif) ; tendances et thèmes en cache 3 h (1 unité de quota par rangée). Réglage **Réinitialiser le fil « Pour vous »**.
+- Sur téléphone, présentation de l'appli YouTube : grandes vignettes pleine largeur, titre sur deux lignes, chaîne et date dessous, zones tactiles d'au moins 44 points, onglets en pastilles défilantes, tirer pour actualiser.
+
 ## [1.19.15-desktop13 / android50] - 2026-12-09
 
 - **Plein écran / mode cinéma dans Chaînes du monde** : les boutons du lecteur (et double-clic, F11) agrandissent maintenant le lecteur du Monde à tout l'écran ; Échap revient à la liste.

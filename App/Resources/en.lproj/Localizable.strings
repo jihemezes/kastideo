@@ -1671,3 +1671,26 @@
 "Ouvrir Google Takeout" = "Open Google Takeout";
 "Choisir le fichier abonnements.csv…" = "Choose the subscriptions.csv file…";
 "Étapes" = "Steps";
+
+/* YouTube « Pour vous » */
+"Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande votre clé API Google, gratuite (environ 100 recherches par jour). Le fil « Pour vous » (tendances, rangées par thème) l'utilise aussi, ou à défaut la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans votre trousseau et n'est jamais publiée." = "Without a key you can follow channels (paste their link or @handle) and play pasted videos or playlists. Search needs a free Google API key (about 100 searches a day). The “For you” feed (trending, topic rows) uses it too, or otherwise Kastideo's shared key, whose common quota may run out late in the day:\n1. Open console.cloud.google.com and create a project.\n2. Enable “YouTube Data API v3”.\n3. Create credentials > API key, then paste it here.\nThe key stays in your keychain and is never published.";
+"Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande votre clé API Google, gratuite (environ 100 recherches par jour). Le fil « Pour vous » (tendances, rangées par thème) l'utilise aussi, ou à défaut la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans le trousseau de l'iPhone. La lecture utilise le lecteur officiel de YouTube en « mode confidentialité avancée » : ce n'est pas un bloqueur de publicités et rien n'est garanti." = "Without a key you can follow channels (paste their link or @handle) and play pasted videos or playlists. Search needs a free Google API key (about 100 searches a day). The “For you” feed (trending, topic rows) uses it too, or otherwise Kastideo's shared key, whose common quota may run out late in the day:\n1. Open console.cloud.google.com and create a project.\n2. Enable “YouTube Data API v3”.\n3. Create credentials > API key, then paste it here.\nThe key stays in the iPhone keychain. Playback uses YouTube's official player in “privacy-enhanced mode”: it is not an ad blocker and nothing is guaranteed.";
+"Pour vous" = "For you";
+"Nouveautés de mes chaînes" = "New from my channels";
+"Suivez des chaînes pour voir ici leurs dernières vidéos, classées selon ce que vous regardez le plus." = "Follow channels to see their latest videos here, ranked by what you watch most.";
+"Rien de nouveau ces trois dernières semaines." = "Nothing new in the last three weeks.";
+"Tendances" = "Trending";
+"Les tendances et les rangées par thème demandent une clé API Google gratuite (à saisir une fois dans les réglages YouTube)." = "Trending and topic rows need a free Google API key (enter it once in the YouTube settings).";
+"Ajouter ma clé d'API YouTube" = "Add my YouTube API key";
+"Masquer cette rangée" = "Hide this row";
+"Options de la rangée" = "Row options";
+"Réafficher les rangées masquées" = "Show hidden rows again";
+"Le fil est calculé sur votre appareil à partir de vos chaînes et de votre historique Kastideo : aucun compte Google, aucun suivi. Lecteur officiel en mode confidentialité avancée : moins de publicités, sans garantie." = "The feed is built on your device from your channels and your Kastideo history: no Google account, no tracking. Official player in privacy-enhanced mode: fewer ads, no guarantee.";
+"Moins" = "Less";
+"Jeux vidéo" = "Gaming";
+"Actualité" = "News";
+"Sciences et techno" = "Science & tech";
+"Films et animation" = "Film & animation";
+"Quota du jour atteint ou clé refusée par Google. Ajoutez votre propre clé dans les réglages YouTube." = "Daily quota reached or key rejected by Google. Add your own key in the YouTube settings.";
+"Tendances indisponibles : " = "Trending unavailable: ";
+"Réinitialiser le fil « Pour vous »" = "Reset the “For you” feed";

@@ -1084,6 +1084,7 @@ La section **YouTube** (barre latérale, bouton de l'accueil,
 
 ### Le navigateur
 
+- **Pour vous** : la page d'ouverture, un fil de vidéos choisi d'après vos habitudes ([Le fil « Pour vous »](help:youtube-pour-vous)).
 - **Mes chaînes** : collez le lien d'une chaîne ou son @pseudo dans le champ du haut pour la suivre. Ses dernières vidéos s'affichent en rangée, sans clé ni compte. Pour reprendre tous vos abonnements d'un coup : [Importer mes abonnements](help:youtube-import).
 - **Recherche** : tapez votre recherche dans le même champ (résultats en vignettes, tri par pertinence, date ou vues, pages suivantes). Elle demande une **clé API Google gratuite** : [le guide pas à pas](help:youtube-cle).
 - **Liens collés** : une vidéo se lit, une playlist devient la file de lecture, une chaîne est suivie.
@@ -1102,6 +1103,21 @@ Un clic sur une vidéo ouvre le lecteur dans **sa propre fenêtre** (Edge ou Chr
 La lecture IPTV s'arrête pendant que YouTube joue (sauf enregistrement en cours).
 
 > À propos des publicités et de votre compte Google : voir [Publicités, compte et confidentialité](help:youtube-confidentialite).
+
+## Le fil « Pour vous » {#youtube-pour-vous}
+
+La section YouTube s'ouvre sur **Pour vous**, un fil composé sur votre appareil, sans compte Google :
+
+- **Reprendre** : les vidéos commencées et pas terminées, la plus récente d'abord.
+- **Nouveautés de mes chaînes** : les vidéos des trois dernières semaines de vos chaînes suivies, pas encore regardées. Les chaînes que vous regardez le plus passent devant ; trois vidéos au plus par chaîne pour garder de la variété. **Tout afficher** déroule la liste complète.
+- **Tendances** : les vidéos populaires du moment dans votre pays (code affiché à côté du titre).
+- **Rangées par thème** (Musique, Jeux vidéo, Actualité, Sport…) : les plus regardées remontent ; le menu **⋯** d'une rangée la masque, **Réafficher les rangées masquées** les rend toutes.
+
+Sur téléphone, les vidéos s'affichent comme dans l'appli YouTube : grande vignette pleine largeur, titre sur deux lignes, chaîne et date dessous ; seules Reprendre et les thèmes défilent de côté. Tirez la page vers le bas pour l'actualiser.
+
+**Clé API** : les tendances et les thèmes utilisent votre clé si vous en avez saisi une ([le guide](help:youtube-cle)), sinon la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée : un message vous le signale alors. Chaque rangée coûte 1 unité de quota et reste en cache 3 heures ; les nouveautés de vos chaînes ne consomment aucun quota. Réglages > YouTube > **Réinitialiser le fil « Pour vous »** oublie l'ordre appris des thèmes.
+
+Rien n'est envoyé à Google à part ces demandes de listes : votre historique reste dans Kastideo. La lecture garde le lecteur officiel en mode confidentialité avancée (moins de publicités, sans garantie).
 
 ## Importer mes abonnements YouTube {#youtube-import}
 

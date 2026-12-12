@@ -95,10 +95,10 @@ jobs:
         run: |
           flutter build apk --release --split-per-abi -Pforce-version-code-ignoring-abi=true \
             --build-name="${{ steps.version.outputs.name }}" --build-number="${{ steps.version.outputs.code }}" \
-            --dart-define=KASTIDEO_VERSION="${{ steps.version.outputs.version }}"
+            --dart-define=KASTIDEO_VERSION="${{ steps.version.outputs.version }}" --dart-define=YOUTUBE_API_KEY="${{ secrets.YOUTUBE_API_KEY }}"
           flutter build apk --release -Pforce-version-code-ignoring-abi=true \
             --build-name="${{ steps.version.outputs.name }}" --build-number="${{ steps.version.outputs.code }}" \
-            --dart-define=KASTIDEO_VERSION="${{ steps.version.outputs.version }}"
+            --dart-define=KASTIDEO_VERSION="${{ steps.version.outputs.version }}" --dart-define=YOUTUBE_API_KEY="${{ secrets.YOUTUBE_API_KEY }}"
 
       - name: Noms des fichiers et vérification de la signature
         run: |

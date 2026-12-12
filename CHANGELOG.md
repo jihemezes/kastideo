@@ -3,6 +3,11 @@
 Toutes les évolutions notables de Kastideo sont consignées ici.
 Les notes de chaque version sont reprises automatiquement dans la GitHub Release correspondante.
 
+## [1.19.16] - 2026-12-12
+
+- **YouTube : fil « Pour vous »**, nouvelle page d'ouverture de la section YouTube : **Reprendre** (vidéos entamées), **Nouveautés de mes chaînes** (3 dernières semaines, chaînes les plus regardées en tête, 3 vidéos au plus par chaîne), **Tendances** du pays et **rangées par thème** (Musique, Jeux vidéo, Actualité, Sport…) qui s'ordonnent selon vos habitudes ; menu pour masquer une rangée. Tout est calculé sur l'appareil, sans compte Google.
+- Clé API : la vôtre si elle est saisie, sinon une clé partagée de Kastideo (secret GitHub `YOUTUBE_API_KEY`, facultatif) ; tendances et thèmes en cache 3 h (1 unité de quota par rangée). Réglage **Réinitialiser le fil « Pour vous »**.
+
 ## [1.19.15] - 2026-12-09
 
 - Correction de la compilation (relais HLS : verrouillage compatible avec les tâches asynchrones).

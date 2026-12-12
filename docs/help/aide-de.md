@@ -1083,6 +1083,7 @@ Der Bereich **YouTube** (Seitenleiste, Schaltfläche auf der Startseite,
 
 ### Der Browser
 
+- **Für dich**: die Startseite, ein nach Ihren Gewohnheiten zusammengestellter Video-Feed ([Der Feed „Für dich“](help:youtube-pour-vous)).
 - **Meine Kanäle**: Fügen Sie im Feld oben einen Kanallink oder seinen @Handle ein, um ihm zu folgen. Seine neuesten Videos erscheinen in einer Reihe, ohne Schlüssel und ohne Konto. Um alle Ihre Abos auf einmal zu übernehmen: [Meine Abos importieren](help:youtube-import).
 - **Suche**: Geben Sie Ihre Suche im selben Feld ein (Ergebnisse mit Miniaturen, sortiert nach Relevanz, Datum oder Aufrufen, weitere Seiten). Dafür ist ein **kostenloser Google-API-Schlüssel** nötig: [die Schritt-für-Schritt-Anleitung](help:youtube-cle).
 - **Eingefügte Links**: Ein Video wird abgespielt, eine Playlist wird zur Wiedergabeliste, einem Kanal wird gefolgt.
@@ -1101,6 +1102,21 @@ Ein Klick auf ein Video öffnet den Player in **einem eigenen Fenster** (Edge od
 Die IPTV-Wiedergabe stoppt, solange YouTube läuft (außer wenn eine Aufnahme läuft).
 
 > Zu Werbung und Ihrem Google-Konto: siehe [Werbung, Konto und Datenschutz](help:youtube-confidentialite).
+
+## Der Feed „Für dich“ {#youtube-pour-vous}
+
+Der YouTube-Bereich öffnet sich mit **Für dich**, einem auf Ihrem Gerät berechneten Feed, ohne Google-Konto:
+
+- **Fortsetzen**: begonnene, nicht beendete Videos, das neueste zuerst.
+- **Neu von meinen Kanälen**: Videos der letzten drei Wochen Ihrer abonnierten Kanäle, die Sie noch nicht gesehen haben. Am häufigsten geschaute Kanäle stehen vorn; höchstens drei Videos pro Kanal für Abwechslung. **Alle anzeigen** klappt die ganze Liste aus.
+- **Trends**: aktuell beliebte Videos in Ihrem Land (Kürzel neben dem Titel).
+- **Themenreihen** (Musik, Gaming, Nachrichten, Sport…): die meistgeschauten rücken nach oben; das Menü **⋯** einer Reihe blendet sie aus, **Ausgeblendete Reihen wieder anzeigen** holt alle zurück.
+
+Auf dem Smartphone sehen Videos aus wie in der YouTube-App: großes Vorschaubild über die ganze Breite, Titel auf zwei Zeilen, Kanal und Datum darunter; nur Fortsetzen und die Themen scrollen seitlich. Ziehen Sie die Seite nach unten, um sie zu aktualisieren.
+
+**API-Schlüssel**: Trends und Themen nutzen Ihren Schlüssel, falls eingegeben ([die Anleitung](help:youtube-cle)), sonst den gemeinsamen Schlüssel von Kastideo, dessen Kontingent gegen Tagesende erschöpft sein kann: Eine Meldung weist dann darauf hin. Jede Reihe kostet 1 Kontingenteinheit und bleibt 3 Stunden im Cache; Neuigkeiten Ihrer Kanäle verbrauchen kein Kontingent. Einstellungen > YouTube > **Feed „Für dich“ zurücksetzen** vergisst die gelernte Themenreihenfolge.
+
+An Google wird außer diesen Listenabfragen nichts gesendet: Ihr Verlauf bleibt in Kastideo. Die Wiedergabe nutzt weiterhin den offiziellen Player im erweiterten Datenschutzmodus (weniger Werbung, ohne Gewähr).
 
 ## Meine YouTube-Abos importieren {#youtube-import}
 

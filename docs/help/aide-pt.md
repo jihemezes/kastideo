@@ -1083,6 +1083,7 @@ A seção **YouTube** (barra lateral, botão Início,
 
 ### O navegador
 
+- **Para você**: a página inicial, um feed de vídeos escolhido a partir dos seus hábitos ([O feed “Para você”](help:youtube-pour-vous)).
 - **Meus canais**: cole um link de canal ou o seu @identificador no campo superior para segui-lo. Os últimos vídeos dele aparecem em uma linha, sem chave e sem conta. Para trazer todas as suas inscrições de uma vez: [Importar minhas inscrições](help:youtube-import).
 - **Busca**: digite a busca no mesmo campo (resultados com miniaturas, ordenados por relevância, data ou visualizações, mais páginas). Requer uma **chave de API do Google gratuita**: [o guia passo a passo](help:youtube-cle).
 - **Links colados**: um vídeo é reproduzido, uma playlist vira a fila de reprodução, um canal é seguido.
@@ -1101,6 +1102,21 @@ Ao clicar em um vídeo, o player abre **em sua própria janela** (Edge ou Chrome
 A reprodução IPTV para enquanto o YouTube é reproduzido (a menos que uma gravação esteja em andamento).
 
 > Sobre os anúncios e a sua conta Google: veja [Anúncios, conta e privacidade](help:youtube-confidentialite).
+
+## O feed “Para você” {#youtube-pour-vous}
+
+A seção YouTube abre em **Para você**, um feed montado no seu aparelho, sem conta Google:
+
+- **Retomar**: os vídeos começados e não terminados, o mais recente primeiro.
+- **Novidades dos meus canais**: os vídeos das últimas três semanas dos canais que você segue, ainda não assistidos. Os canais que você mais assiste vêm primeiro; no máximo três vídeos por canal para manter a variedade. **Mostrar tudo** abre a lista completa.
+- **Em alta**: os vídeos populares do momento no seu país (código ao lado do título).
+- **Fileiras por tema** (Música, Games, Notícias, Esportes…): as mais assistidas sobem; o menu **⋯** de uma fileira a oculta, **Mostrar novamente as fileiras ocultas** traz todas de volta.
+
+No celular, os vídeos aparecem como no app do YouTube: miniatura grande em toda a largura, título em duas linhas, canal e data abaixo; só Retomar e os temas rolam para o lado. Puxe a página para baixo para atualizá-la.
+
+**Chave de API**: as tendências e os temas usam a sua chave, se você inseriu uma ([o guia](help:youtube-cle)), senão a chave compartilhada do Kastideo, cuja cota comum pode se esgotar no fim do dia: uma mensagem avisa quando isso acontece. Cada fileira custa 1 unidade de cota e fica 3 horas em cache; as novidades dos seus canais não consomem cota. Ajustes > YouTube > **Redefinir o feed “Para você”** esquece a ordem aprendida dos temas.
+
+Nada é enviado ao Google além desses pedidos de listas: seu histórico fica no Kastideo. A reprodução mantém o player oficial em modo de privacidade aprimorada (menos anúncios, sem garantia).
 
 ## Importar minhas inscrições do YouTube {#youtube-import}
 

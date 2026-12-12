@@ -52,10 +52,11 @@ struct YouTubeRootView: View {
 // MARK: - Navigateur
 
 private enum YouTubeTab: String, CaseIterable, Identifiable {
-    case channels, search, later, favorites, history
+    case foryou, channels, search, later, favorites, history
     var id: String { rawValue }
     var label: LocalizedStringKey {
         switch self {
+        case .foryou: return "Pour vous"
         case .channels: return "Mes chaînes"
         case .search: return "Recherche"
         case .later: return "À regarder"
@@ -69,7 +70,7 @@ struct YouTubeBrowser: View {
     private let youtube = YouTubeStore.shared
     // Onglet, saisie et résultats de recherche : conservés dans le magasin (retour de la lecture sans tout perdre).
     private var tab: YouTubeTab {
-        get { YouTubeTab.allCases.indices.contains(youtube.browser.tab) ? YouTubeTab.allCases[youtube.browser.tab] : .channels }
+        get { YouTubeTab.allCases.indices.contains(youtube.browser.tab) ? YouTubeTab.allCases[youtube.browser.tab] : .foryou }
         nonmutating set { youtube.browser.tab = YouTubeTab.allCases.firstIndex(of: newValue) ?? 0 }
     }
     private var field: String { get { youtube.browser.field } nonmutating set { youtube.browser.field = newValue } }
@@ -99,6 +100,9 @@ struct YouTubeBrowser: View {
                             .foregroundStyle(.orange)
                     }
                     switch tab {
+                    case .foryou:
+                        MacYouTubeForYou(onAddChannel: { addingChannel = true }, onImport: importSubscriptions)
+                            .modifier(macAddChannel)
                     case .channels: channelsTab
                     case .search: searchTab
                     case .later: laterTab
@@ -592,10 +596,12 @@ struct YouTubeSettingsSection: View {
                 if let status { Text(status).font(.caption).foregroundStyle(.secondary) }
                 Spacer()
             }
-            Text("Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande une clé API Google, gratuite (environ 100 recherches par jour) :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans votre trousseau et n'est jamais publiée.")
+            Text("Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande votre clé API Google, gratuite (environ 100 recherches par jour). Le fil « Pour vous » (tendances, rangées par thème) l'utilise aussi, ou à défaut la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans votre trousseau et n'est jamais publiée.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Link("Ouvrir la console Google Cloud", destination: URL(string: "https://console.cloud.google.com/apis/library/youtube.googleapis.com")!)
+                .font(.caption)
+            Button("Réinitialiser le fil « Pour vous »") { YouTubeFeedStore.shared.reset(); YouTubeFeedStore.shared.showAllThemes() }
                 .font(.caption)
             Text("La lecture utilise le lecteur officiel de YouTube en « mode confidentialité avancée » : pas de cookie de suivi, donc le plus souvent aucune publicité personnalisée. Ce n'est pas un bloqueur de publicités et rien n'est garanti : YouTube reste libre d'y diffuser des annonces, qui financent les créateurs.")
                 .font(.caption)

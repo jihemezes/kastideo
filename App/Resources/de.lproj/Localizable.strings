@@ -1563,3 +1563,26 @@
 "Ouvrir Google Takeout" = "Google Takeout öffnen";
 "Choisir le fichier abonnements.csv…" = "Datei abonnements.csv wählen…";
 "Étapes" = "Schritte";
+
+/* YouTube « Pour vous » */
+"Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande votre clé API Google, gratuite (environ 100 recherches par jour). Le fil « Pour vous » (tendances, rangées par thème) l'utilise aussi, ou à défaut la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans votre trousseau et n'est jamais publiée." = "Ohne Schlüssel können Sie Kanälen folgen (Link oder @Name einfügen) und eingefügte Videos oder Playlists abspielen. Die Suche erfordert einen kostenlosen Google-API-Schlüssel (etwa 100 Suchen pro Tag). Der Feed „Für dich“ (Trends, Themenreihen) nutzt ihn ebenfalls, sonst den gemeinsamen Schlüssel von Kastideo, dessen Kontingent gegen Tagesende erschöpft sein kann:\n1. Öffnen Sie console.cloud.google.com und erstellen Sie ein Projekt.\n2. Aktivieren Sie „YouTube Data API v3“.\n3. Erstellen Sie Anmeldedaten > API-Schlüssel und fügen Sie ihn hier ein.\nDer Schlüssel bleibt in Ihrem Schlüsselbund und wird nie veröffentlicht.";
+"Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande votre clé API Google, gratuite (environ 100 recherches par jour). Le fil « Pour vous » (tendances, rangées par thème) l'utilise aussi, ou à défaut la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans le trousseau de l'iPhone. La lecture utilise le lecteur officiel de YouTube en « mode confidentialité avancée » : ce n'est pas un bloqueur de publicités et rien n'est garanti." = "Ohne Schlüssel können Sie Kanälen folgen (Link oder @Name einfügen) und eingefügte Videos oder Playlists abspielen. Die Suche erfordert einen kostenlosen Google-API-Schlüssel (etwa 100 Suchen pro Tag). Der Feed „Für dich“ (Trends, Themenreihen) nutzt ihn ebenfalls, sonst den gemeinsamen Schlüssel von Kastideo, dessen Kontingent gegen Tagesende erschöpft sein kann:\n1. Öffnen Sie console.cloud.google.com und erstellen Sie ein Projekt.\n2. Aktivieren Sie „YouTube Data API v3“.\n3. Erstellen Sie Anmeldedaten > API-Schlüssel und fügen Sie ihn hier ein.\nDer Schlüssel bleibt im Schlüsselbund des iPhone. Die Wiedergabe nutzt den offiziellen YouTube-Player im „erweiterten Datenschutzmodus“: Das ist kein Werbeblocker und nichts ist garantiert.";
+"Pour vous" = "Für dich";
+"Nouveautés de mes chaînes" = "Neu von meinen Kanälen";
+"Suivez des chaînes pour voir ici leurs dernières vidéos, classées selon ce que vous regardez le plus." = "Folgen Sie Kanälen, um hier ihre neuesten Videos zu sehen, sortiert nach dem, was Sie am meisten schauen.";
+"Rien de nouveau ces trois dernières semaines." = "Nichts Neues in den letzten drei Wochen.";
+"Tendances" = "Trends";
+"Les tendances et les rangées par thème demandent une clé API Google gratuite (à saisir une fois dans les réglages YouTube)." = "Trends und Themenreihen benötigen einen kostenlosen Google-API-Schlüssel (einmalig in den YouTube-Einstellungen einzugeben).";
+"Ajouter ma clé d'API YouTube" = "Meinen YouTube-API-Schlüssel hinzufügen";
+"Masquer cette rangée" = "Diese Reihe ausblenden";
+"Options de la rangée" = "Reihenoptionen";
+"Réafficher les rangées masquées" = "Ausgeblendete Reihen wieder anzeigen";
+"Le fil est calculé sur votre appareil à partir de vos chaînes et de votre historique Kastideo : aucun compte Google, aucun suivi. Lecteur officiel en mode confidentialité avancée : moins de publicités, sans garantie." = "Der Feed wird auf Ihrem Gerät aus Ihren Kanälen und Ihrem Kastideo-Verlauf berechnet: kein Google-Konto, kein Tracking. Offizieller Player im erweiterten Datenschutzmodus: weniger Werbung, ohne Gewähr.";
+"Moins" = "Weniger";
+"Jeux vidéo" = "Gaming";
+"Actualité" = "Nachrichten";
+"Sciences et techno" = "Wissenschaft & Technik";
+"Films et animation" = "Film & Animation";
+"Quota du jour atteint ou clé refusée par Google. Ajoutez votre propre clé dans les réglages YouTube." = "Tageskontingent erreicht oder Schlüssel von Google abgelehnt. Fügen Sie in den YouTube-Einstellungen Ihren eigenen Schlüssel hinzu.";
+"Tendances indisponibles : " = "Trends nicht verfügbar: ";
+"Réinitialiser le fil « Pour vous »" = "Feed „Für dich“ zurücksetzen";

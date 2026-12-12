@@ -21,6 +21,7 @@ import '../core/system_integration.dart';
 import '../core/text.dart';
 import '../core/updater.dart';
 import '../core/youtube.dart';
+import '../core/youtube_feed.dart';
 import '../l10n.dart';
 import '../theme.dart';
 import 'widgets.dart';
@@ -1963,11 +1964,12 @@ class _YouTubeSectionState extends State<_YouTubeSection> {
           FilledButton(style: FilledButton.styleFrom(backgroundColor: KPalette.accent), onPressed: _save, child: Text(tr('Enregistrer'))),
         ]),
         if (_status != null) _caption(_status!),
-        _caption(tr('Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande une clé API Google, gratuite (environ 100 recherches par jour) :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans le coffre du système et n\'est jamais publiée.')),
+        _caption(tr('Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande votre clé API Google, gratuite (environ 100 recherches par jour). Le fil « Pour vous » (tendances, rangées par thème) l\'utilise aussi, ou à défaut la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans le coffre du système et n\'est jamais publiée.')),
         TextButton(
           onPressed: () => launchUrl(Uri.parse('https://console.cloud.google.com/apis/library/youtube.googleapis.com')),
           child: Text(tr('Ouvrir la console Google Cloud')),
         ),
+        TextButton(onPressed: YouTubeFeedStore.shared.reset, child: Text(tr('Réinitialiser le fil « Pour vous »'))),
         _caption(tr('La lecture utilise le lecteur officiel de YouTube en « mode confidentialité avancée » : pas de cookie de suivi, donc le plus souvent aucune publicité personnalisée. Ce n\'est pas un bloqueur de publicités et rien n\'est garanti : YouTube reste libre d\'y diffuser des annonces, qui financent les créateurs. La vidéo s\'ouvre dans une fenêtre dédiée de votre navigateur (Edge, Chrome ou Chromium).')),
       ]);
 }

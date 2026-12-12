@@ -31,6 +31,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 75
     env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
       APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -125,7 +126,7 @@ jobs:
                  -clonedSourcePackagesDirPath ~/spm-cache \
                  -destination 'generic/platform=macOS' \
                  -archivePath "$RUNNER_TEMP/Kastideo.xcarchive" \
-                 MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+                 MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" KASTIDEO_YT_KEY="${YOUTUBE_API_KEY:-}" \
                  DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Manual \
                  CODE_SIGN_IDENTITY="$SIGN_IDENTITY" PROVISIONING_PROFILE_SPECIFIER="" \
                  OTHER_CODE_SIGN_FLAGS="--timestamp --keychain $KEYCHAIN_PATH" \

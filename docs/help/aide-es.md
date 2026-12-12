@@ -1083,6 +1083,7 @@ La sección **YouTube** (barra lateral, botón de Inicio,
 
 ### El explorador
 
+- **Para ti**: la página de inicio, un canal de vídeos elegido según sus hábitos ([El canal «Para ti»](help:youtube-pour-vous)).
 - **Mis canales**: pegue un enlace de canal o su @identificador en el campo superior para seguirlo. Sus últimos vídeos aparecen en una fila, sin clave ni cuenta. Para traer todas sus suscripciones de una vez: [Importar mis suscripciones](help:youtube-import).
 - **Búsqueda**: escriba su búsqueda en el mismo campo (resultados con miniaturas, ordenados por relevancia, fecha o visualizaciones, más páginas). Requiere una **clave de API de Google gratuita**: [la guía paso a paso](help:youtube-cle).
 - **Enlaces pegados**: un vídeo se reproduce, una lista de reproducción pasa a ser la cola de reproducción, un canal se sigue.
@@ -1101,6 +1102,21 @@ Al hacer clic en un vídeo, el reproductor se abre en **su propia ventana** (Edg
 La reproducción IPTV se detiene mientras se reproduce YouTube (salvo que haya una grabación en curso).
 
 > Sobre los anuncios y su cuenta de Google: véase [Anuncios, cuenta y privacidad](help:youtube-confidentialite).
+
+## El canal «Para ti» {#youtube-pour-vous}
+
+La sección YouTube se abre en **Para ti**, un canal creado en su dispositivo, sin cuenta de Google:
+
+- **Reanudar**: los vídeos empezados y no terminados, el más reciente primero.
+- **Novedades de mis canales**: los vídeos de las tres últimas semanas de los canales que sigue, aún no vistos. Los canales que más ve van primero; tres vídeos como máximo por canal para mantener la variedad. **Mostrar todo** despliega la lista completa.
+- **Tendencias**: los vídeos populares del momento en su país (código junto al título).
+- **Filas por tema** (Música, Videojuegos, Actualidad, Deportes…): las más vistas suben; el menú **⋯** de una fila la oculta, **Volver a mostrar las filas ocultas** las recupera todas.
+
+En el teléfono, los vídeos se muestran como en la app de YouTube: miniatura grande a todo el ancho, título en dos líneas, canal y fecha debajo; solo Reanudar y los temas se desplazan de lado. Deslice la página hacia abajo para actualizarla.
+
+**Clave de API**: las tendencias y los temas usan su clave si ha introducido una ([la guía](help:youtube-cle)), si no la clave compartida de Kastideo, cuya cuota común puede agotarse al final del día: un mensaje se lo indicará. Cada fila cuesta 1 unidad de cuota y se guarda 3 horas en caché; las novedades de sus canales no consumen cuota. Ajustes > YouTube > **Restablecer el canal «Para ti»** olvida el orden aprendido de los temas.
+
+No se envía nada a Google aparte de estas peticiones de listas: su historial se queda en Kastideo. La reproducción mantiene el reproductor oficial en modo de privacidad mejorada (menos anuncios, sin garantía).
 
 ## Importar mis suscripciones de YouTube {#youtube-import}
 

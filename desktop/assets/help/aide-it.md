@@ -1083,6 +1083,7 @@ La sezione **YouTube** (barra laterale, pulsante Home,
 
 ### Il browser
 
+- **Per te**: la pagina iniziale, un feed di video scelto in base alle tue abitudini ([Il feed «Per te»](help:youtube-pour-vous)).
 - **I miei canali**: incolla un link di canale o il suo @nome nel campo in alto per seguirlo. I suoi ultimi video compaiono in una riga, senza chiave e senza account. Per portare tutte le tue iscrizioni in una volta: [Importa le mie iscrizioni](help:youtube-import).
 - **Ricerca**: digita la tua ricerca nello stesso campo (risultati con miniature, ordinati per pertinenza, data o visualizzazioni, altre pagine). Serve una **chiave API Google gratuita**: [la guida passo passo](help:youtube-cle).
 - **Link incollati**: un video viene riprodotto, una playlist diventa la coda di riproduzione, un canale viene seguito.
@@ -1101,6 +1102,21 @@ Facendo clic su un video, il player si apre in **una finestra propria** (Edge o 
 La riproduzione IPTV si ferma mentre YouTube è in riproduzione (a meno che non sia in corso una registrazione).
 
 > A proposito di pubblicità e del tuo account Google: vedi [Pubblicità, account e privacy](help:youtube-confidentialite).
+
+## Il feed «Per te» {#youtube-pour-vous}
+
+La sezione YouTube si apre su **Per te**, un feed creato sul tuo dispositivo, senza account Google:
+
+- **Riprendi**: i video iniziati e non finiti, il più recente per primo.
+- **Novità dai miei canali**: i video delle ultime tre settimane dei canali che segui, non ancora visti. I canali che guardi di più vengono prima; al massimo tre video per canale per mantenere la varietà. **Mostra tutto** apre l'elenco completo.
+- **Tendenze**: i video popolari del momento nel tuo paese (codice accanto al titolo).
+- **Righe per tema** (Musica, Videogiochi, Attualità, Sport…): le più guardate salgono; il menu **⋯** di una riga la nasconde, **Mostra di nuovo le righe nascoste** le ripristina tutte.
+
+Sul telefono i video appaiono come nell'app YouTube: grande miniatura a tutta larghezza, titolo su due righe, canale e data sotto; solo Riprendi e i temi scorrono di lato. Trascina la pagina verso il basso per aggiornarla.
+
+**Chiave API**: tendenze e temi usano la tua chiave se ne hai inserita una ([la guida](help:youtube-cle)), altrimenti la chiave condivisa di Kastideo, la cui quota comune può esaurirsi a fine giornata: un messaggio te lo segnala. Ogni riga costa 1 unità di quota e resta in cache 3 ore; le novità dei tuoi canali non consumano quota. Impostazioni > YouTube > **Reimposta il feed «Per te»** dimentica l'ordine appreso dei temi.
+
+A Google non viene inviato nulla oltre a queste richieste di elenchi: la tua cronologia resta in Kastideo. La riproduzione mantiene il lettore ufficiale in modalità privacy avanzata (meno pubblicità, senza garanzia).
 
 ## Importare le mie iscrizioni YouTube {#youtube-import}
 

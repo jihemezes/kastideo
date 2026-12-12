@@ -5,7 +5,9 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
 import '../core/models.dart';
+import '../core/device.dart';
 import '../core/youtube.dart';
+import '../core/youtube_feed.dart';
 import '../l10n.dart';
 import '../theme.dart';
 import 'cast_ui.dart';
@@ -39,7 +41,7 @@ class YouTubeScreen extends StatelessWidget {
       );
 }
 
-enum _Tab { channels, search, later, favorites, history }
+enum _Tab { forYou, channels, search, later, favorites, history }
 
 class YouTubeBrowser extends StatefulWidget {
   const YouTubeBrowser({super.key});
@@ -52,7 +54,8 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
   final _store = YouTubeStore.shared;
   // État conservé quand on revient de la lecture ou d'une autre section.
   static final _field = TextEditingController();
-  static _Tab _tab = _Tab.channels;
+  static _Tab _tab = _Tab.forYou;
+  final Set<String> _expanded = {};
   static String _query = '';
   static YouTubeOrder _order = YouTubeOrder.relevance;
   static List<YouTubeVideo> _results = [];
@@ -70,7 +73,7 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
       if (mounted) setState(() => _nowPlaying = v);
     };
     YouTubePlayerHost.shared.onProgress = _store.didProgress;
-    _store.load().then((_) => _store.refreshFeeds());
+    YouTubeFeedStore.shared.refresh();
   }
 
   @override
@@ -188,13 +191,15 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: _store,
+      listenable: Listenable.merge([_store, YouTubeFeedStore.shared]),
       builder: (context, _) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _header(context),
         Divider(height: 1, color: KPalette.separator),
         if (_nowPlaying != null) _nowPlayingBar(),
         Expanded(
-          child: ListView(padding: const EdgeInsets.all(20), children: [
+          child: RefreshIndicator(
+            onRefresh: () => _tab == _Tab.forYou ? YouTubeFeedStore.shared.refresh(force: true) : _store.refreshFeeds(force: true),
+            child: ListView(padding: EdgeInsets.all(Device.isPhone ? 14 : 20), children: [
             if (_message != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 14),
@@ -205,6 +210,7 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
                 ]),
               ),
             switch (_tab) {
+              _Tab.forYou => _forYouTab(),
               _Tab.channels => _channelsTab(),
               _Tab.search => _searchTab(),
               _Tab.later => _laterTab(),
@@ -212,6 +218,7 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
               _Tab.history => _historyTab(),
             },
           ]),
+          ),
         ),
       ]),
     );
@@ -247,18 +254,7 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
             if (_working || _store.loadingFeeds) const Padding(padding: EdgeInsets.only(left: 10), child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))),
           ]),
           const SizedBox(height: 10),
-          SegmentedButton<_Tab>(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(value: _Tab.channels, label: Text(tr('Mes chaînes'))),
-              ButtonSegment(value: _Tab.search, label: Text(tr('Recherche'))),
-              ButtonSegment(value: _Tab.later, label: Text(tr('À regarder'))),
-              ButtonSegment(value: _Tab.favorites, label: Text(tr('Favoris'))),
-              ButtonSegment(value: _Tab.history, label: Text(tr('Historique'))),
-            ],
-            selected: {_tab},
-            onSelectionChanged: (s) => setState(() => _tab = s.first),
-          ),
+          _tabs(),
         ]),
       );
 
@@ -277,6 +273,176 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
           TextButton(onPressed: () => _play([_nowPlaying!], 0), child: Text(tr('Rouvrir la fenêtre'))),
         ]),
       );
+
+
+  /// Onglets : pastilles défilantes (6 onglets ne tiennent pas sur un téléphone), 44 points de haut au moins.
+  Widget _tabs() {
+    String label(_Tab t) => switch (t) {
+          _Tab.forYou => tr('Pour vous'),
+          _Tab.channels => tr('Mes chaînes'),
+          _Tab.search => tr('Recherche'),
+          _Tab.later => tr('À regarder'),
+          _Tab.favorites => tr('Favoris'),
+          _Tab.history => tr('Historique'),
+        };
+    return SizedBox(
+      height: 48,
+      child: ListView(scrollDirection: Axis.horizontal, children: [
+        for (final t in _Tab.values)
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ChoiceChip(
+              label: Text(label(t)),
+              selected: _tab == t,
+              showCheckmark: false,
+              materialTapTargetSize: MaterialTapTargetSize.padded,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              selectedColor: KPalette.accent,
+              labelStyle: kText(14, weight: FontWeight.w600, color: _tab == t ? Colors.white : null),
+              onSelected: (_) => setState(() => _tab = t),
+            ),
+          ),
+      ]),
+    );
+  }
+
+  // Pour vous
+
+  static const _collapsed = 6;
+
+  Widget _forYouTab() {
+    final feed = YouTubeFeedStore.shared;
+    final resume = feed.resume;
+    final fresh = feed.newVideos;
+    final phone = Device.isPhone;
+    Widget header(String title, IconData icon, {String? id, int count = 0, String? suffix, Widget? trailing}) => Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Row(children: [
+            Icon(icon, size: 22, color: KPalette.accent),
+            const SizedBox(width: 8),
+            Flexible(child: Text(title, style: kRounded(phone ? 19 : 18, FontWeight.w800), overflow: TextOverflow.ellipsis)),
+            if (suffix != null) Padding(padding: const EdgeInsets.only(left: 8), child: Text(suffix, style: kText(12, color: KPalette.secondaryText))),
+            const Spacer(),
+            if (id != null && count > _collapsed)
+              TextButton(
+                style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                onPressed: () => setState(() => _expanded.contains(id) ? _expanded.remove(id) : _expanded.add(id)),
+                child: Text(_expanded.contains(id) ? tr('Moins') : tr('Tout afficher')),
+              ),
+            ?trailing,
+          ]),
+        );
+    Widget box(List<Widget> children) => Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: KPalette.ink.withValues(alpha: 0.05), borderRadius: BorderRadius.circular(12)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: children),
+        );
+    Widget bigButton(Widget button) => Padding(padding: const EdgeInsets.only(top: 8), child: SizedBox(width: phone ? double.infinity : null, height: 48, child: button));
+    List<YouTubeVideo> shown(List<YouTubeVideo> all, String id) => _expanded.contains(id) ? all : all.take(_collapsed).toList();
+    String? error = feed.error == null
+        ? null
+        : feed.error == 'quota'
+            ? tr('Quota du jour atteint ou clé refusée par Google. Ajoutez votre propre clé dans les réglages YouTube.')
+            : '${tr('Erreur de l\'API YouTube :')} ${feed.error}';
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        if (error != null) Expanded(child: Text(error, style: kText(13, color: KPalette.orange))) else const Spacer(),
+        if (feed.loading) const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+        if (!Device.isTouch)
+          TextButton.icon(
+            onPressed: feed.loading ? null : () => feed.refresh(force: true),
+            icon: const Icon(Icons.refresh_rounded, size: 18),
+            label: Text(tr('Actualiser')),
+          ),
+      ]),
+      if (resume.isNotEmpty) ...[
+        header(tr('Reprendre'), Icons.play_circle_outline_rounded),
+        _row(resume, null),
+        const SizedBox(height: 22),
+      ],
+      header(tr('Nouveautés de mes chaînes'), Icons.subscriptions_rounded, id: 'new', count: fresh.length),
+      if (_store.channels.isEmpty)
+        box([
+          Text(tr('Suivez des chaînes pour voir ici leurs dernières vidéos, classées selon ce que vous regardez le plus.'), style: kText(14, color: KPalette.secondaryText)),
+          bigButton(FilledButton.icon(onPressed: _addChannel, icon: const Icon(Icons.add_rounded), label: Text(tr('Ajouter une chaîne (@nom ou lien)…')))),
+          bigButton(OutlinedButton.icon(onPressed: _importSubscriptions, icon: const Icon(Icons.upload_file_rounded), label: Text(tr('Importer mes abonnements…')))),
+        ])
+      else if (fresh.isEmpty)
+        Text(_store.loadingFeeds ? tr('Chargement…') : tr('Rien de nouveau ces trois dernières semaines.'), style: kText(14, color: KPalette.secondaryText))
+      else
+        _grid(shown(fresh, 'new'), '', all: fresh, large: true),
+      const SizedBox(height: 22),
+      header(tr('Tendances'), Icons.local_fire_department_rounded, id: 'trend', count: feed.trending.length, suffix: feed.region),
+      if (!feed.hasAnyKey)
+        box([
+          Text(tr('Les tendances et les rangées par thème demandent une clé API Google gratuite (à saisir une fois dans les réglages YouTube).'), style: kText(14, color: KPalette.secondaryText)),
+          bigButton(OutlinedButton.icon(onPressed: () => showSettingsDialog(context), icon: const Icon(Icons.key_rounded), label: Text(tr('Ajouter ma clé d\'API YouTube')))),
+        ])
+      else if (feed.trending.isNotEmpty)
+        _grid(shown(feed.trending, 'trend'), '', all: feed.trending, large: true),
+      for (final theme in feed.themes)
+        if (feed.videosOf(theme).isNotEmpty) ...[
+          const SizedBox(height: 22),
+          header(tr(theme.label), _themeIcon(theme.id),
+              trailing: PopupMenuButton<String>(
+                tooltip: tr('Options de la rangée'),
+                icon: const Icon(Icons.more_vert_rounded),
+                onSelected: (_) => feed.hide(theme),
+                itemBuilder: (_) => [PopupMenuItem(value: 'hide', child: Text(tr('Masquer cette rangée')))],
+              )),
+          _row(feed.videosOf(theme), theme),
+        ],
+      if (feed.hidden.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 14),
+          child: TextButton.icon(
+            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: feed.showAllThemes,
+            icon: const Icon(Icons.visibility_rounded),
+            label: Text(tr('Réafficher les rangées masquées')),
+          ),
+        ),
+      const SizedBox(height: 18),
+      Text(tr('Le fil est calculé sur votre appareil à partir de vos chaînes et de votre historique Kastideo : aucun compte Google, aucun suivi. Lecteur officiel en mode confidentialité avancée : moins de publicités, sans garantie.'),
+          style: kText(11, color: KPalette.secondaryText)),
+    ]);
+  }
+
+  static IconData _themeIcon(String id) => switch (id) {
+        '10' => Icons.music_note_rounded,
+        '20' => Icons.sports_esports_rounded,
+        '25' => Icons.newspaper_rounded,
+        '17' => Icons.sports_soccer_rounded,
+        '23' => Icons.sentiment_very_satisfied_rounded,
+        '28' => Icons.science_rounded,
+        '1' => Icons.movie_rounded,
+        _ => Icons.auto_awesome_rounded,
+      };
+
+  /// Rangée horizontale (Reprendre, thèmes).
+  Widget _row(List<YouTubeVideo> videos, YouTubeTheme? theme) {
+    final width = Device.isPhone ? 250.0 : 230.0;
+    return SizedBox(
+      height: width * 9 / 16 + 64,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: videos.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 12),
+        itemBuilder: (_, i) => SizedBox(
+          width: width,
+          child: _VideoCard(
+            video: videos[i],
+            onTap: () {
+              if (theme != null) YouTubeFeedStore.shared.playedFrom(theme);
+              _play(videos, i);
+            },
+          ),
+        ),
+      ),
+    );
+  }
 
   // Mes chaînes
 
@@ -427,15 +593,17 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
         _grid(_store.history, tr('Les vidéos que vous regardez apparaîtront ici.')),
       ]);
 
-  Widget _grid(List<YouTubeVideo> videos, String empty) {
+  /// Grille ; sur téléphone, une vidéo par ligne en pleine largeur (comme l'appli YouTube). `all` : file de lecture
+  /// si elle dépasse ce qui est affiché.
+  Widget _grid(List<YouTubeVideo> videos, String empty, {List<YouTubeVideo>? all, bool large = false}) {
     if (videos.isEmpty) {
       return _searching ? const SizedBox.shrink() : Padding(padding: const EdgeInsets.symmetric(vertical: 50), child: Center(child: Text(empty, style: kText(13, color: KPalette.secondaryText))));
     }
     return LayoutBuilder(builder: (context, c) {
-      final columns = (c.maxWidth / 250).floor().clamp(1, 6);
+      final columns = (c.maxWidth / (large ? 300 : 250)).floor().clamp(1, 6);
       final width = (c.maxWidth - (columns - 1) * 16) / columns;
       return Wrap(spacing: 16, runSpacing: 18, children: [
-        for (var i = 0; i < videos.length; i++) SizedBox(width: width, child: _VideoCard(video: videos[i], onTap: () => _play(videos, i))),
+        for (var i = 0; i < videos.length; i++) SizedBox(width: width, child: _VideoCard(video: videos[i], large: large && columns == 1, onTap: () => _play(all ?? videos, i))),
       ]);
     });
   }
@@ -443,8 +611,9 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
 
 /// Vignette d'une vidéo : clic = lecture (la liste affichée devient la file), clic droit = favori, copie du lien.
 class _VideoCard extends StatelessWidget {
-  const _VideoCard({required this.video, required this.onTap});
+  const _VideoCard({required this.video, required this.onTap, this.large = false});
   final YouTubeVideo video;
+  final bool large;
   final VoidCallback onTap;
 
   String? _date() {
@@ -492,9 +661,9 @@ class _VideoCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Text(video.title, style: kText(13, weight: FontWeight.w600), maxLines: 2, overflow: TextOverflow.ellipsis),
+          Text(video.title, style: kText(large ? 16 : 13, weight: FontWeight.w600), maxLines: 2, overflow: TextOverflow.ellipsis),
           Text([video.channel, ?date].where((s) => s.isNotEmpty).join(' · '),
-              style: kText(11, color: KPalette.secondaryText), maxLines: 1, overflow: TextOverflow.ellipsis),
+              style: kText(large ? 13 : 11, color: KPalette.secondaryText), maxLines: 1, overflow: TextOverflow.ellipsis),
         ]),
       ),
     );

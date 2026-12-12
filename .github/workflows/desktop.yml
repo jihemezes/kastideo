@@ -58,7 +58,7 @@ jobs:
         run: |
           flutter build windows --release \
             --build-name "${{ steps.version.outputs.name }}" --build-number "${{ github.run_number }}" \
-            --dart-define=KASTIDEO_VERSION="${{ steps.version.outputs.version }}"
+            --dart-define=KASTIDEO_VERSION="${{ steps.version.outputs.version }}" --dart-define=YOUTUBE_API_KEY="${{ secrets.YOUTUBE_API_KEY }}"
       - name: ffmpeg (Cast)
         continue-on-error: true
         shell: pwsh
@@ -155,7 +155,7 @@ jobs:
         run: |
           flutter build linux --release \
             --build-name "${{ steps.version.outputs.name }}" --build-number "${{ github.run_number }}" \
-            --dart-define=KASTIDEO_VERSION="${{ steps.version.outputs.version }}"
+            --dart-define=KASTIDEO_VERSION="${{ steps.version.outputs.version }}" --dart-define=YOUTUBE_API_KEY="${{ secrets.YOUTUBE_API_KEY }}"
       - name: Paquet .deb
         run: |
           VERSION="${{ steps.version.outputs.version }}"
@@ -250,7 +250,7 @@ jobs:
         run: |
           flutter build macos --release \
             --build-name "${{ steps.version.outputs.name }}" --build-number "${{ github.run_number }}" \
-            --dart-define=KASTIDEO_VERSION="${{ steps.version.outputs.version }}"
+            --dart-define=KASTIDEO_VERSION="${{ steps.version.outputs.version }}" --dart-define=YOUTUBE_API_KEY="${{ secrets.YOUTUBE_API_KEY }}"
           ls -la build/macos/Build/Products/Release
       - name: Importer le certificat Developer ID
         run: |

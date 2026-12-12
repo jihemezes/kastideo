@@ -6,10 +6,11 @@ import KastideoCore
 // MARK: - Onglet YouTube
 
 private enum IOSYouTubeTab: String, CaseIterable, Identifiable {
-    case channels, search, later, favorites, history
+    case foryou, channels, search, later, favorites, history
     var id: String { rawValue }
     var label: LocalizedStringKey {
         switch self {
+        case .foryou: return "Pour vous"
         case .channels: return "Mes chaînes"
         case .search: return "Recherche"
         case .later: return "À regarder"
@@ -25,7 +26,7 @@ struct IOSYouTubeView: View {
     private let youtube = YouTubeStore.shared
     // Onglet, saisie et résultats de recherche : conservés dans le magasin (retour de la lecture sans tout perdre).
     private var tab: IOSYouTubeTab {
-        get { IOSYouTubeTab.allCases.indices.contains(youtube.browser.tab) ? IOSYouTubeTab.allCases[youtube.browser.tab] : .channels }
+        get { IOSYouTubeTab.allCases.indices.contains(youtube.browser.tab) ? IOSYouTubeTab.allCases[youtube.browser.tab] : .foryou }
         nonmutating set { youtube.browser.tab = IOSYouTubeTab.allCases.firstIndex(of: newValue) ?? 0 }
     }
     private var field: String { get { youtube.browser.field } nonmutating set { youtube.browser.field = newValue } }
@@ -61,6 +62,10 @@ struct IOSYouTubeView: View {
                         Label(message, systemImage: "exclamationmark.triangle").font(.callout).foregroundStyle(.orange)
                     }
                     switch tab {
+                    case .foryou:
+                        IOSYouTubeForYou(onAddChannel: { addingChannel = true }, onImport: { showGuide = true },
+                                         onSettings: { NotificationCenter.default.post(name: IOSYouTubeView.openSettingsName, object: nil) })
+                            .modifier(addChannelSheets)
                     case .channels: channelsTab
                     case .search: searchTab
                     case .later:
@@ -83,6 +88,9 @@ struct IOSYouTubeView: View {
             .searchable(text: fieldBinding, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Rechercher ou coller un lien (vidéo, playlist, chaîne, @pseudo)")
             .onSubmit(of: .search) { submit() }
+            .refreshable {
+                if tab == .foryou { await YouTubeFeedStore.shared.refresh(force: true) } else { await youtube.refreshFeeds(force: true) }
+            }
             .task { await youtube.refreshFeeds() }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.commaSeparatedText, .json, .plainText]) { result in
                 importFile(result)
@@ -94,7 +102,8 @@ struct IOSYouTubeView: View {
         Button { tab = item } label: {
             Text(item.label)
                 .font(.subheadline.weight(.semibold))
-                .padding(.horizontal, 14).padding(.vertical, 8)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 44)
                 .background(tab == item ? Color.accentColor : Color.white.opacity(0.1), in: Capsule())
                 .foregroundStyle(tab == item ? Color.white : Color.primary)
         }
@@ -315,6 +324,7 @@ struct IOSYouTubeView: View {
 struct IOSYouTubeCard: View {
     let video: YouTubeVideo
     let width: CGFloat?
+    var large = false
     let action: () -> Void
     private let youtube = YouTubeStore.shared
 
@@ -347,7 +357,7 @@ struct IOSYouTubeCard: View {
                         .frame(height: 3)
                     }
                 }
-                Text(video.title).font(.subheadline.weight(.semibold)).lineLimit(2).multilineTextAlignment(.leading)
+                Text(video.title).font(large ? .body.weight(.semibold) : .subheadline.weight(.semibold)).lineLimit(2).multilineTextAlignment(.leading)
                 HStack(spacing: 6) {
                     Text(video.channel).lineLimit(1)
                     if let date = Self.date(video.published) { Text("· " + date) }
@@ -530,11 +540,12 @@ struct IOSYouTubeSettingsSection: View {
             Toggle("Enchaîner les vidéos", isOn: $chain).onChange(of: chain) { _, value in youtube.chain = value }
             Toggle("Répéter la file", isOn: $loop).onChange(of: loop) { _, value in youtube.loop = value }
             Toggle("Démarrer sans le son", isOn: $muted).onChange(of: muted) { _, value in youtube.muted = value }
+            Button("Réinitialiser le fil « Pour vous »", role: .destructive) { YouTubeFeedStore.shared.reset(); YouTubeFeedStore.shared.showAllThemes() }
             Link("Ouvrir la console Google Cloud", destination: URL(string: "https://console.cloud.google.com/apis/library/youtube.googleapis.com")!)
         } header: {
             Text("YouTube")
         } footer: {
-            Text("Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande une clé API Google, gratuite (environ 100 recherches par jour) :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans le trousseau de l'iPhone. La lecture utilise le lecteur officiel de YouTube en « mode confidentialité avancée » : ce n'est pas un bloqueur de publicités et rien n'est garanti.")
+            Text("Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande votre clé API Google, gratuite (environ 100 recherches par jour). Le fil « Pour vous » (tendances, rangées par thème) l'utilise aussi, ou à défaut la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans le trousseau de l'iPhone. La lecture utilise le lecteur officiel de YouTube en « mode confidentialité avancée » : ce n'est pas un bloqueur de publicités et rien n'est garanti.")
         }
         .onAppear { draft = youtube.apiKey }
     }

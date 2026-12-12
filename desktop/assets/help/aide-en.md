@@ -1084,6 +1084,7 @@ The **YouTube** section (sidebar, Home button,
 
 ### The browser
 
+- **For you**: the opening page, a video feed chosen from your habits ([The “For you” feed](help:youtube-pour-vous)).
 - **My channels**: paste a channel link or its @handle in the field at the top to follow it. Its latest videos appear in a row, with no key and no account. To bring in all your subscriptions at once: [Import my subscriptions](help:youtube-import).
 - **Search**: type your search in the same field (thumbnail results, sorted by relevance, date or views, more pages). It needs a **free Google API key**: [the step-by-step guide](help:youtube-cle).
 - **Pasted links**: a video plays, a playlist becomes the play queue, a channel is followed.
@@ -1102,6 +1103,21 @@ Clicking a video opens the player in **its own window** (Edge or Chrome on Windo
 IPTV playback stops while YouTube plays (unless a recording is in progress).
 
 > About ads and your Google account: see [Ads, account and privacy](help:youtube-confidentialite).
+
+## The “For you” feed {#youtube-pour-vous}
+
+The YouTube section opens on **For you**, a feed built on your device, with no Google account:
+
+- **Resume**: videos you started and didn't finish, most recent first.
+- **New from my channels**: videos from the last three weeks from the channels you follow, not watched yet. The channels you watch most come first; at most three videos per channel to keep variety. **Show all** expands the full list.
+- **Trending**: popular videos right now in your country (code shown next to the title).
+- **Topic rows** (Music, Gaming, News, Sports…): the ones you watch most move up; a row's **⋯** menu hides it, **Show hidden rows again** brings them all back.
+
+On a phone, videos look like in the YouTube app: large full-width thumbnail, two-line title, channel and date below; only Resume and the topics scroll sideways. Pull the page down to refresh.
+
+**API key**: trending and topics use your key if you entered one ([the guide](help:youtube-cle)), otherwise Kastideo's shared key, whose common quota may run out late in the day: a message then tells you so. Each row costs 1 quota unit and is cached for 3 hours; new videos from your channels use no quota. Settings > YouTube > **Reset the “For you” feed** forgets the learned topic order.
+
+Nothing is sent to Google apart from these list requests: your history stays in Kastideo. Playback keeps the official player in privacy-enhanced mode (fewer ads, no guarantee).
 
 ## Import my YouTube subscriptions {#youtube-import}
 

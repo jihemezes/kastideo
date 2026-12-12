@@ -108,6 +108,8 @@ targets:
     info:
       path: App/Info.plist
       properties:
+        # Clé d'API YouTube partagée, injectée par la CI depuis le secret YOUTUBE_API_KEY (vide sinon).
+        KastideoYouTubeKey: "$(KASTIDEO_YT_KEY)"
         CFBundleName: Kastideo
         CFBundleDisplayName: Kastideo
         # Anglais par défaut : une langue non gérée s'affiche en anglais.
@@ -199,6 +201,7 @@ targets:
           - LegalText.swift
           - ThemeLabels.swift
           - YouTube.swift
+          - YouTubeFeed.swift
           - HistoriesSection.swift
           - AccentSection.swift
           - WorldStore.swift
@@ -239,6 +242,8 @@ targets:
     info:
       path: iOS/Info.plist
       properties:
+        # Clé d'API YouTube partagée, injectée par la CI depuis le secret YOUTUBE_API_KEY (vide sinon).
+        KastideoYouTubeKey: "$(KASTIDEO_YT_KEY)"
         CFBundleName: Kastideo
         CFBundleDisplayName: Kastideo
         # Anglais par défaut : une langue non gérée s'affiche en anglais.
