@@ -1586,3 +1586,13 @@
 "Quota du jour atteint ou clé refusée par Google. Ajoutez votre propre clé dans les réglages YouTube." = "Cuota diaria alcanzada o clave rechazada por Google. Añada su propia clave en los ajustes de YouTube.";
 "Tendances indisponibles : " = "Tendencias no disponibles: ";
 "Réinitialiser le fil « Pour vous »" = "Restablecer el canal «Para ti»";
+"Parce que vous avez regardé" = "Porque has visto";
+"Suggestions personnalisées" = "Sugerencias personalizadas";
+"« Parce que vous avez regardé… » lance des recherches d'après vos favoris et les vidéos vues jusqu'au bout. Elles coûtent du quota : ces rangées n'apparaissent qu'avec votre propre clé d'API." = "«Porque has visto…» lanza búsquedas a partir de sus favoritos y de los vídeos vistos hasta el final. Consumen cuota: estas filas solo aparecen con su propia clave de API.";
+"Chaînes à découvrir" = "Canales por descubrir";
+"Options de la chaîne" = "Opciones del canal";
+"Pas intéressé" = "No me interesa";
+"Ne plus proposer cette chaîne" = "No recomendar este canal";
+"Chaînes à ne plus proposer" = "Canales que no recomendar";
+"Chaînes à ne plus proposer (%lld)" = "Canales que no recomendar (%lld)";
+"Réautoriser" = "Volver a permitir";

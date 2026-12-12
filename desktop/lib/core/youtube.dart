@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'log.dart';
 import 'secrets.dart';
+import 'youtube_feed.dart';
 
 // YouTube dans Kastideo (comme KastideoCore/YouTube.swift et App/Sources/YouTube.swift sur Mac) : navigation par flux RSS
 // publics, recherche avec la clé API de l'utilisateur, et page de lecture qui intègre le lecteur OFFICIEL en « mode
@@ -17,8 +18,11 @@ import 'secrets.dart';
 // publicité personnalisée — le plus souvent aucune, sans garantie : Google reste libre d'y diffuser des annonces.
 
 class YouTubeVideo {
-  YouTubeVideo({required this.id, required this.title, this.channel = '', this.published});
+  YouTubeVideo({required this.id, required this.title, this.channel = '', this.published, this.channelId});
   final String id;
+
+  /// Identifiant de la chaîne (UC…), quand l'API le donne (recherche, tendances) : sert à « Chaînes à découvrir ».
+  final String? channelId;
   final String title;
   final String channel;
 
@@ -29,9 +33,13 @@ class YouTubeVideo {
   Uri get watchUrl => Uri.parse('https://www.youtube.com/watch?v=$id');
   DateTime? get date => published == null ? null : DateTime.tryParse(published!);
 
-  Map<String, dynamic> toJson() => {'id': id, 'title': title, 'channel': channel, 'published': published};
-  factory YouTubeVideo.fromJson(Map<String, dynamic> j) =>
-      YouTubeVideo(id: j['id'] as String, title: j['title'] as String? ?? '', channel: j['channel'] as String? ?? '', published: j['published'] as String?);
+  Map<String, dynamic> toJson() => {'id': id, 'title': title, 'channel': channel, 'published': published, 'channelId': ?channelId};
+  factory YouTubeVideo.fromJson(Map<String, dynamic> j) => YouTubeVideo(
+      id: j['id'] as String,
+      title: j['title'] as String? ?? '',
+      channel: j['channel'] as String? ?? '',
+      published: j['published'] as String?,
+      channelId: j['channelId'] as String?);
 }
 
 class YouTubeChannel {
@@ -241,6 +249,7 @@ YouTubeSearchPage parseYouTubeSearch(String body) {
       title: _decodeXml('${snippet['title'] ?? ''}'),
       channel: _decodeXml('${snippet['channelTitle'] ?? ''}'),
       published: snippet['publishedAt'] as String?,
+      channelId: snippet['channelId'] as String?,
     ));
   }
   return YouTubeSearchPage(videos, root['nextPageToken'] as String?, root['prevPageToken'] as String?);
@@ -518,6 +527,7 @@ class YouTubeStore extends ChangeNotifier {
   /// la reprise est oubliée et la vidéo quitte « À regarder plus tard ».
   void didProgress(YouTubeVideo v, double t, double d) {
     if (d <= 0) return;
+    if (t / d >= 0.7) YouTubeFeedStore.shared.markWatched(v.id);
     if (t / d >= 0.95) {
       progress.remove(v.id);
       watchLater.removeWhere((x) => x.id == v.id);

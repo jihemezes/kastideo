@@ -108,6 +108,15 @@ class L10n {
   }
 
   static const Map<String, String> _en = {
+    'Parce que vous avez regardé': 'Because you watched',
+    'Suggestions personnalisées': 'Personal suggestions',
+    '« Parce que vous avez regardé… » lance des recherches d\'après vos favoris et les vidéos vues jusqu\'au bout. Elles coûtent du quota : ces rangées n\'apparaissent qu\'avec votre propre clé d\'API.': '“Because you watched…” runs searches based on your favorites and the videos you watched to the end. They use quota: these rows only appear with your own API key.',
+    'Chaînes à découvrir': 'Channels to discover',
+    'Options de la chaîne': 'Channel options',
+    'Pas intéressé': 'Not interested',
+    'Ne plus proposer cette chaîne': 'Don\'t recommend this channel',
+    'Chaînes à ne plus proposer': 'Channels not to recommend',
+    'Réautoriser': 'Allow again',
     'Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande votre clé API Google, gratuite (environ 100 recherches par jour). Le fil « Pour vous » (tendances, rangées par thème) l\'utilise aussi, ou à défaut la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans le coffre du système et n\'est jamais publiée.': 'Without a key you can follow channels (paste their link or @handle) and play pasted videos or playlists. Search needs a free Google API key (about 100 searches a day). The “For you” feed (trending, topic rows) uses it too, or otherwise Kastideo\'s shared key, whose common quota may run out late in the day:\n1. Open console.cloud.google.com and create a project.\n2. Enable “YouTube Data API v3”.\n3. Create credentials > API key, then paste it here.\nThe key stays in the system vault and is never published.',
     'Pour vous': 'For you',
     'Nouveautés de mes chaînes': 'New from my channels',

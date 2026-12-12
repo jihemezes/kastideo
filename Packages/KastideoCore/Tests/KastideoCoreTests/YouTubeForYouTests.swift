@@ -52,4 +52,28 @@ final class YouTubeForYouTests: XCTestCase {
         XCTAssertTrue(YouTubeForYou.region(from: "be") == "BE")
         XCTAssertTrue(YouTubeForYou.region(from: nil) == "FR")
     }
+
+    func testSearchQuery() {
+        XCTAssertEqual(YouTubeForYou.searchQuery(from: "Daft Punk - Get Lucky (Official Video) [4K] #music"), "Daft Punk Get Lucky")
+        XCTAssertNil(YouTubeForYou.searchQuery(from: "Clip officiel"))
+        XCTAssertEqual(YouTubeForYou.searchQuery(from: "Les châteaux de la Loire en drone, épisode 3"), "châteaux de la Loire en drone")
+    }
+
+    func testSeedsAndFilters() {
+        func t(_ n: Int, _ ch: String) -> YouTubeVideo { var x = v(n, ch, 1); x.title = "Recette du pain maison \(n)"; return x }
+        let fav = [t(1, "A"), t(2, "B")]
+        let hist = [t(3, "C"), t(4, "C"), t(5, "D")]
+        let seeds = YouTubeForYou.seeds(favorites: fav, history: hist, watched: ["vid00000003", "vid00000004"], limit: 4)
+        XCTAssertEqual(seeds.map(\.id), ["vid00000003", "vid00000002", "vid00000001"])
+        let f = YouTubeForYou.filter([v(1, "A", 1), v(2, "Spam", 1), v(3, "C", 1)], notInterested: ["vid00000001"], blockedChannels: ["spam"])
+        XCTAssertEqual(f.map(\.id), ["vid00000003"])
+    }
+
+    func testDiscover() {
+        func c(_ n: Int, _ ch: String, _ id: String) -> YouTubeVideo { var x = v(n, ch, 1); x.channelID = id; return x }
+        let pool = [c(1, "X", "UCx"), c(2, "Y", "UCy"), c(3, "Y", "UCy"), c(4, "Followed", "UCf"), c(5, "Bad", "UCb"), v(6, "NoID", 1)]
+        let d = YouTubeForYou.discover(pool: pool, followed: [YouTubeChannel(id: "UCf", title: "Followed")], blockedChannels: ["bad"])
+        XCTAssertEqual(d.map(\.id), ["UCy", "UCx"])
+        XCTAssertEqual(d.first?.count, 2)
+    }
 }

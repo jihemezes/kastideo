@@ -2,6 +2,13 @@
 
 Versions envoyées à TestFlight avec les tags `vX.Y.Z-iosN` (le numéro X.Y.Z est celui de la version de référence).
 
+## [1.19.17-ios50] - 2026-12-12
+
+- **YouTube « Pour vous », jalon 2** :
+  - **Parce que vous avez regardé…** : jusqu'à 4 rangées de suggestions tirées des favoris et des vidéos vues à 70 % au moins (une par chaîne), une recherche par rangée et par jour, **uniquement avec votre propre clé d'API**.
+  - **Chaînes à découvrir** : chaînes qui reviennent dans les tendances, thèmes et suggestions sans être suivies, avec bouton **Suivre**.
+  - Gestes sur les vignettes du fil (appui long ou clic droit) : **Pas intéressé** et **Ne plus proposer cette chaîne** ; liste **Chaînes à ne plus proposer** avec **Réautoriser** dans Réglages > YouTube.
+
 ## [1.19.16-ios49] - 2026-12-12
 
 - **YouTube : fil « Pour vous »**, nouvelle page d'ouverture de la section YouTube : **Reprendre** (vidéos entamées), **Nouveautés de mes chaînes** (3 dernières semaines, chaînes les plus regardées en tête, 3 vidéos au plus par chaîne), **Tendances** du pays et **rangées par thème** (Musique, Jeux vidéo, Actualité, Sport…) qui s'ordonnent selon vos habitudes ; menu pour masquer une rangée. Tout est calculé sur l'appareil, sans compte Google.

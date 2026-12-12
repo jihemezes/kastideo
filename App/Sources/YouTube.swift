@@ -125,6 +125,7 @@ final class YouTubeStore {
     func didProgress(index: Int, t: Double, d: Double) {
         guard queue.indices.contains(index), d > 0 else { return }
         let id = queue[index].id
+        if t / d >= 0.7 { YouTubeFeedStore.shared.markWatched(id) }
         if t / d >= 0.95 {
             progress[id] = nil
             watchLater.removeAll { $0.id == id }

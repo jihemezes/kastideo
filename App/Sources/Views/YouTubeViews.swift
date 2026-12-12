@@ -375,6 +375,8 @@ struct YouTubeBrowser: View {
 struct YouTubeCard: View {
     let video: YouTubeVideo
     let width: CGFloat?
+    /// Gestes du fil « Pour vous » (Pas intéressé, Ne plus proposer cette chaîne).
+    var feedback = false
     let action: () -> Void
     private let youtube = YouTubeStore.shared
 
@@ -426,6 +428,13 @@ struct YouTubeCard: View {
             Button("Copier le lien") {
                 NSPasteboard.general.clearContents()
                 NSPasteboard.general.setString(video.watchURL.absoluteString, forType: .string)
+            }
+            if feedback {
+                Divider()
+                Button("Pas intéressé") { YouTubeFeedStore.shared.markNotInterested(video) }
+                if !video.channel.isEmpty {
+                    Button("Ne plus proposer cette chaîne") { YouTubeFeedStore.shared.block(channel: video.channel) }
+                }
             }
         }
     }
@@ -603,6 +612,10 @@ struct YouTubeSettingsSection: View {
                 .font(.caption)
             Button("Réinitialiser le fil « Pour vous »") { YouTubeFeedStore.shared.reset(); YouTubeFeedStore.shared.showAllThemes() }
                 .font(.caption)
+            if !YouTubeFeedStore.shared.blockedChannels.isEmpty {
+                DisclosureGroup("Chaînes à ne plus proposer (\(YouTubeFeedStore.shared.blockedChannels.count))") { BlockedYouTubeChannelsView() }
+                    .font(.caption)
+            }
             Text("La lecture utilise le lecteur officiel de YouTube en « mode confidentialité avancée » : pas de cookie de suivi, donc le plus souvent aucune publicité personnalisée. Ce n'est pas un bloqueur de publicités et rien n'est garanti : YouTube reste libre d'y diffuser des annonces, qui financent les créateurs.")
                 .font(.caption)
                 .foregroundStyle(.secondary)

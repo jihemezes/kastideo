@@ -49,4 +49,26 @@ void main() {
     expect(youTubeRegion('be'), 'BE');
     expect(youTubeRegion(null), 'FR');
   });
+
+  test('requête tirée du titre', () {
+    expect(youTubeSearchQuery('Daft Punk - Get Lucky (Official Video) [4K] #music'), 'Daft Punk Get Lucky');
+    expect(youTubeSearchQuery('Clip officiel'), isNull);
+    expect(youTubeSearchQuery('Les châteaux de la Loire en drone, épisode 3'), 'châteaux de la Loire en drone');
+  });
+
+  test('graines et filtres', () {
+    YouTubeVideo t(int n, String ch) => YouTubeVideo(id: 'vid${n.toString().padLeft(8, '0')}', title: 'Recette du pain maison $n', channel: ch);
+    final seeds = youTubeSeeds([t(1, 'A'), t(2, 'B')], [t(3, 'C'), t(4, 'C'), t(5, 'D')], {'vid00000003', 'vid00000004'});
+    expect(seeds.map((x) => x.id), ['vid00000003', 'vid00000002', 'vid00000001']);
+    final f = youTubeFilter([v(1, 'A', 1), v(2, 'Spam', 1), v(3, 'C', 1)], {'vid00000001'}, {'spam'});
+    expect(f.map((x) => x.id), ['vid00000003']);
+  });
+
+  test('chaînes à découvrir', () {
+    YouTubeVideo c(int n, String ch, String id) => YouTubeVideo(id: 'vid$n', title: 'T', channel: ch, channelId: id);
+    final pool = [c(1, 'X', 'UCx'), c(2, 'Y', 'UCy'), c(3, 'Y', 'UCy'), c(4, 'Followed', 'UCf'), c(5, 'Bad', 'UCb'), v(6, 'NoID', 1)];
+    final d = youTubeDiscover(pool, [YouTubeChannel(id: 'UCf', title: 'Followed')], {'bad'});
+    expect(d.map((x) => x.channel.id), ['UCy', 'UCx']);
+    expect(d.first.count, 2);
+  });
 }

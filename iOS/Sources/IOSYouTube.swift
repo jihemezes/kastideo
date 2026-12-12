@@ -325,6 +325,8 @@ struct IOSYouTubeCard: View {
     let video: YouTubeVideo
     let width: CGFloat?
     var large = false
+    /// Gestes du fil « Pour vous » (Pas intéressé, Ne plus proposer cette chaîne).
+    var feedback = false
     let action: () -> Void
     private let youtube = YouTubeStore.shared
 
@@ -375,6 +377,15 @@ struct IOSYouTubeCard: View {
                    systemImage: youtube.isFavorite(video) ? "star.slash" : "star") { youtube.toggleFavorite(video) }
             Link(destination: video.watchURL) { Label("Ouvrir sur YouTube", systemImage: "arrow.up.right.square") }
             ShareLink(item: video.watchURL) { Label("Partager le lien", systemImage: "square.and.arrow.up") }
+            if feedback {
+                Divider()
+                Button("Pas intéressé", systemImage: "hand.thumbsdown") { withAnimation { YouTubeFeedStore.shared.markNotInterested(video) } }
+                if !video.channel.isEmpty {
+                    Button("Ne plus proposer cette chaîne", systemImage: "nosign", role: .destructive) {
+                        withAnimation { YouTubeFeedStore.shared.block(channel: video.channel) }
+                    }
+                }
+            }
         }
     }
 
@@ -541,6 +552,9 @@ struct IOSYouTubeSettingsSection: View {
             Toggle("Répéter la file", isOn: $loop).onChange(of: loop) { _, value in youtube.loop = value }
             Toggle("Démarrer sans le son", isOn: $muted).onChange(of: muted) { _, value in youtube.muted = value }
             Button("Réinitialiser le fil « Pour vous »", role: .destructive) { YouTubeFeedStore.shared.reset(); YouTubeFeedStore.shared.showAllThemes() }
+            if !YouTubeFeedStore.shared.blockedChannels.isEmpty {
+                NavigationLink("Chaînes à ne plus proposer (\(YouTubeFeedStore.shared.blockedChannels.count))") { BlockedYouTubeChannelsView() }
+            }
             Link("Ouvrir la console Google Cloud", destination: URL(string: "https://console.cloud.google.com/apis/library/youtube.googleapis.com")!)
         } header: {
             Text("YouTube")

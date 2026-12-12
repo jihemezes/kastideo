@@ -2,6 +2,13 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.17-desktop16 / android52] - 2026-12-12
+
+- **YouTube « Pour vous », jalon 2** :
+  - **Parce que vous avez regardé…** : jusqu'à 4 rangées de suggestions tirées des favoris et des vidéos vues à 70 % au moins (une par chaîne), une recherche par rangée et par jour, **uniquement avec votre propre clé d'API**.
+  - **Chaînes à découvrir** : chaînes qui reviennent dans les tendances, thèmes et suggestions sans être suivies, avec bouton **Suivre**.
+  - Gestes sur les vignettes du fil (appui long ou clic droit) : **Pas intéressé** et **Ne plus proposer cette chaîne** ; liste **Chaînes à ne plus proposer** avec **Réautoriser** dans Réglages > YouTube.
+
 ## [1.19.16-desktop15] - 2026-12-12
 
 - Compilation Windows : installation d'unzip sur le runner GitHub (absent de la nouvelle image windows-latest). Contenu identique à desktop14.

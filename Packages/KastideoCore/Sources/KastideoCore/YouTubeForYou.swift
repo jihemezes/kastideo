@@ -69,7 +69,8 @@ public enum YouTubeForYou {
             out.append(YouTubeVideo(id: id,
                                     title: YouTube.decodeXML(snippet["title"] as? String ?? ""),
                                     channel: YouTube.decodeXML(snippet["channelTitle"] as? String ?? ""),
-                                    published: snippet["publishedAt"] as? String))
+                                    published: snippet["publishedAt"] as? String,
+                                    channelID: snippet["channelId"] as? String))
         }
         return out
     }
@@ -138,6 +139,92 @@ public enum YouTubeForYou {
             let sa = scores[a.element.id] ?? 0, sb = scores[b.element.id] ?? 0
             return sa != sb ? sa > sb : a.offset < b.offset
         }.map(\.element)
+    }
+}
+
+// MARK: Jalon 2 : suggestions, retours, découverte
+
+/// Une chaîne suggérée dans « Chaînes à découvrir », avec une vidéo d'exemple.
+public struct YouTubeDiscovery: Hashable, Identifiable, Sendable {
+    public var channel: YouTubeChannel
+    public var sample: YouTubeVideo
+    /// Nombre d'apparitions dans les rangées (tendances, thèmes, suggestions).
+    public var count: Int
+    public var id: String { channel.id }
+}
+
+extension YouTubeForYou {
+    /// Durée de validité d'une rangée « Parce que vous avez regardé… » (une recherche coûte 100 unités).
+    public static let suggestionLifetime: TimeInterval = 24 * 3600
+    /// Nombre de rangées « Parce que vous avez regardé… » (donc de recherches par jour au plus).
+    public static let suggestionRows = 4
+
+    private static let noise: Set<String> = [
+        "official", "officiel", "officielle", "video", "vidéo", "clip", "lyrics", "lyric", "paroles", "audio", "hd", "4k",
+        "hq", "ft", "feat", "full", "version", "remastered", "live", "the", "and", "les", "des", "une", "with", "pour", "dans",
+        "episode", "épisode", "ep", "part", "partie", "new", "nouveau", "shorts"
+    ]
+
+    /// Requête de recherche tirée d'un titre : sans crochets, parenthèses, hashtags ni mots creux, 6 mots au plus.
+    /// `nil` si le titre ne donne pas au moins deux mots utiles.
+    public static func searchQuery(from title: String) -> String? {
+        var t = title
+        for pattern in ["\\[[^\\]]*\\]", "\\([^)]*\\)", "#\\S+", "@\\S+"] {
+            t = t.replacingOccurrences(of: pattern, with: " ", options: .regularExpression)
+        }
+        let words = t.components(separatedBy: CharacterSet.alphanumerics.inverted)
+            .filter { $0.count >= 2 && !noise.contains($0.lowercased()) && !$0.allSatisfy(\.isNumber) }
+        guard words.count >= 2 else { return nil }
+        return words.prefix(6).joined(separator: " ")
+    }
+
+    /// Vidéos de départ des suggestions : favoris et vidéos vues aux trois quarts (au moins 70 %), en alternance, les
+    /// plus récentes d'abord, une seule par chaîne pour varier, et seulement si leur titre donne une requête.
+    public static func seeds(favorites: [YouTubeVideo], history: [YouTubeVideo], watched: Set<String>,
+                             limit: Int = suggestionRows) -> [YouTubeVideo] {
+        let a = Array(favorites.reversed()), b = history.filter { watched.contains($0.id) }
+        var merged: [YouTubeVideo] = []
+        for i in 0..<max(a.count, b.count) {
+            if i < b.count { merged.append(b[i]) }
+            if i < a.count { merged.append(a[i]) }
+        }
+        var out: [YouTubeVideo] = [], ids = Set<String>(), channels = Set<String>()
+        for video in merged where out.count < limit {
+            let channel = video.channel.lowercased()
+            guard !ids.contains(video.id), channel.isEmpty || !channels.contains(channel), searchQuery(from: video.title) != nil else { continue }
+            ids.insert(video.id)
+            if !channel.isEmpty { channels.insert(channel) }
+            out.append(video)
+        }
+        return out
+    }
+
+    /// Retire les vidéos marquées « Pas intéressé », celles des chaînes à ne plus proposer et les identifiants exclus.
+    public static func filter(_ videos: [YouTubeVideo], notInterested: Set<String>, blockedChannels: Set<String>,
+                              excluding: Set<String> = []) -> [YouTubeVideo] {
+        videos.filter { v in
+            !notInterested.contains(v.id) && !excluding.contains(v.id) && !blockedChannels.contains(v.channel.lowercased())
+        }
+    }
+
+    /// Chaînes qui reviennent dans les rangées mais que l'on ne suit pas : les plus fréquentes d'abord.
+    public static func discover(pool: [YouTubeVideo], followed: [YouTubeChannel], blockedChannels: Set<String>,
+                                limit: Int = 12) -> [YouTubeDiscovery] {
+        let followedIDs = Set(followed.map(\.id)), followedNames = Set(followed.map { $0.title.lowercased() })
+        var order: [String] = [], found: [String: YouTubeDiscovery] = [:]
+        for video in pool {
+            guard let id = video.channelID, !video.channel.isEmpty, !followedIDs.contains(id),
+                  !followedNames.contains(video.channel.lowercased()), !blockedChannels.contains(video.channel.lowercased()) else { continue }
+            if found[id] == nil {
+                order.append(id)
+                found[id] = YouTubeDiscovery(channel: YouTubeChannel(id: id, title: video.channel), sample: video, count: 0)
+            }
+            found[id]!.count += 1
+        }
+        return order.enumerated()
+            .sorted { (found[$0.element]!.count, -$0.offset) > (found[$1.element]!.count, -$1.offset) }
+            .prefix(limit)
+            .map { found[$0.element]! }
     }
 }
 

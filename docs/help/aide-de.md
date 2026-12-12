@@ -1114,6 +1114,11 @@ Der YouTube-Bereich öffnet sich mit **Für dich**, einem auf Ihrem Gerät berec
 
 Auf dem Smartphone sehen Videos aus wie in der YouTube-App: großes Vorschaubild über die ganze Breite, Titel auf zwei Zeilen, Kanal und Datum darunter; nur Fortsetzen und die Themen scrollen seitlich. Ziehen Sie die Seite nach unten, um sie zu aktualisieren.
 
+- **Weil du angesehen hast…**: bis zu 4 Vorschlagsreihen auf Basis Ihrer Favoriten und der zu mindestens drei Vierteln gesehenen Videos (eins pro Kanal). Jede Reihe startet eine YouTube-Suche, einmal täglich erneuert: Da eine Suche 100 Kontingenteinheiten kostet, erscheinen diese Reihen **nur mit Ihrem eigenen Schlüssel**.
+- **Kanäle entdecken**: Kanäle, die in Trends, Themen und Vorschlägen immer wieder auftauchen, denen Sie aber nicht folgen; Taste **Folgen** oder ⋯, um ihn nicht mehr zu sehen.
+
+**Feed verfeinern**: Vorschaubild lange drücken (Rechtsklick am Computer), dann **Kein Interesse** (das Video verschwindet und dient nicht mehr als Ausgangspunkt) oder **Diesen Kanal nicht mehr vorschlagen**. Ausgeschlossene Kanäle stehen unter Einstellungen > YouTube > **Nicht mehr vorgeschlagene Kanäle**, mit **Wieder zulassen**. **Feed „Für dich“ zurücksetzen** löscht die gelernten Gewohnheiten, behält aber diese Liste.
+
 **API-Schlüssel**: Trends und Themen nutzen Ihren Schlüssel, falls eingegeben ([die Anleitung](help:youtube-cle)), sonst den gemeinsamen Schlüssel von Kastideo, dessen Kontingent gegen Tagesende erschöpft sein kann: Eine Meldung weist dann darauf hin. Jede Reihe kostet 1 Kontingenteinheit und bleibt 3 Stunden im Cache; Neuigkeiten Ihrer Kanäle verbrauchen kein Kontingent. Einstellungen > YouTube > **Feed „Für dich“ zurücksetzen** vergisst die gelernte Themenreihenfolge.
 
 An Google wird außer diesen Listenabfragen nichts gesendet: Ihr Verlauf bleibt in Kastideo. Die Wiedergabe nutzt weiterhin den offiziellen Player im erweiterten Datenschutzmodus (weniger Werbung, ohne Gewähr).

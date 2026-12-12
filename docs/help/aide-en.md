@@ -1115,6 +1115,11 @@ The YouTube section opens on **For you**, a feed built on your device, with no G
 
 On a phone, videos look like in the YouTube app: large full-width thumbnail, two-line title, channel and date below; only Resume and the topics scroll sideways. Pull the page down to refresh.
 
+- **Because you watched…**: up to 4 rows of suggestions based on your favorites and videos watched at least three quarters of the way (one per channel). Each row runs a YouTube search, renewed once a day: since a search costs 100 quota units, these rows **only appear with your own key**.
+- **Channels to discover**: channels that keep showing up in your trending, topics and suggestions but that you don't follow; **Follow** button, or ⋯ to stop seeing it.
+
+**Fine-tune the feed**: long-press a thumbnail (right-click on a computer), then **Not interested** (the video disappears and is no longer used as a starting point) or **Don't recommend this channel**. Dismissed channels are listed in Settings > YouTube > **Channels not to recommend**, with **Allow again**. **Reset the “For you” feed** clears learned habits but keeps this list.
+
 **API key**: trending and topics use your key if you entered one ([the guide](help:youtube-cle)), otherwise Kastideo's shared key, whose common quota may run out late in the day: a message then tells you so. Each row costs 1 quota unit and is cached for 3 hours; new videos from your channels use no quota. Settings > YouTube > **Reset the “For you” feed** forgets the learned topic order.
 
 Nothing is sent to Google apart from these list requests: your history stays in Kastideo. Playback keeps the official player in privacy-enhanced mode (fewer ads, no guarantee).

@@ -45,6 +45,24 @@ struct MacYouTubeForYou: View {
                 grid(feed.newVideos, id: "new")
             }
 
+            if feed.canSuggest {
+                ForEach(feed.suggestions) { item in
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Label("Parce que vous avez regardé", systemImage: "sparkles").font(.title2.weight(.bold))
+                            Text(item.seed.title).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                        row(item.videos, theme: nil, suggestion: true)
+                    }
+                }
+            } else if youtube.history.count >= 3 || !youtube.favorites.isEmpty {
+                HStack(spacing: 14) {
+                    Text("« Parce que vous avez regardé… » lance des recherches d'après vos favoris et les vidéos vues jusqu'au bout. Elles coûtent du quota : ces rangées n'apparaissent qu'avec votre propre clé d'API.")
+                        .foregroundStyle(.secondary)
+                    SettingsLink { Text("Ajouter ma clé d'API YouTube") }
+                }
+            }
+
             header("Tendances", symbol: "flame", id: "trend", count: feed.trending.count, suffix: feed.region)
             if !feed.hasAnyKey {
                 HStack(spacing: 14) {
@@ -54,6 +72,28 @@ struct MacYouTubeForYou: View {
                 }
             } else if !feed.trending.isEmpty {
                 grid(feed.trending, id: "trend")
+            }
+
+            let discover = feed.discover
+            if !discover.isEmpty {
+                header("Chaînes à découvrir", symbol: "person.crop.circle.badge.plus")
+                ScrollView(.horizontal, showsIndicators: false) {
+                    LazyHStack(alignment: .top, spacing: 14) {
+                        ForEach(discover) { item in
+                            VStack(alignment: .leading, spacing: 6) {
+                                YouTubeCard(video: item.sample, width: 210) { youtube.play([item.sample]) }
+                                HStack {
+                                    Text(item.channel.title).font(.callout.weight(.semibold)).lineLimit(1)
+                                    Spacer()
+                                    Button("Suivre") { Task { await feed.follow(item) } }
+                                    Menu { Button("Ne plus proposer cette chaîne") { feed.block(channel: item.channel.title) } } label: { Image(systemName: "ellipsis") }
+                                        .menuStyle(.borderlessButton).fixedSize()
+                                }
+                            }
+                            .frame(width: 210)
+                        }
+                    }
+                }
             }
 
             ForEach(feed.themes) { theme in
@@ -96,16 +136,16 @@ struct MacYouTubeForYou: View {
         let shown = expanded.contains(id) ? videos : Array(videos.prefix(Self.collapsed))
         return LazyVGrid(columns: [GridItem(.adaptive(minimum: 240), spacing: 16, alignment: .top)], alignment: .leading, spacing: 18) {
             ForEach(Array(shown.enumerated()), id: \.element.id) { index, video in
-                YouTubeCard(video: video, width: nil) { youtube.play(videos, at: index) }
+                YouTubeCard(video: video, width: nil, feedback: true) { youtube.play(videos, at: index) }
             }
         }
     }
 
-    private func row(_ videos: [YouTubeVideo], theme: YouTubeTheme?) -> some View {
+    private func row(_ videos: [YouTubeVideo], theme: YouTubeTheme?, suggestion: Bool = false) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             LazyHStack(alignment: .top, spacing: 14) {
                 ForEach(Array(videos.enumerated()), id: \.element.id) { index, video in
-                    YouTubeCard(video: video, width: 230) {
+                    YouTubeCard(video: video, width: 230, feedback: theme != nil || suggestion) {
                         if let theme { feed.played(from: theme) }
                         youtube.play(videos, at: index)
                     }

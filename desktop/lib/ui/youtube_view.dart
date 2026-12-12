@@ -372,7 +372,27 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
       else if (fresh.isEmpty)
         Text(_store.loadingFeeds ? tr('Chargement…') : tr('Rien de nouveau ces trois dernières semaines.'), style: kText(14, color: KPalette.secondaryText))
       else
-        _grid(shown(fresh, 'new'), '', all: fresh, large: true),
+        _grid(shown(fresh, 'new'), '', all: fresh, large: true, feedback: true),
+      if (feed.canSuggest)
+        for (final s in feed.suggestions) ...[
+          const SizedBox(height: 22),
+          header(tr('Parce que vous avez regardé'), Icons.auto_awesome_rounded),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(s.seed.title, style: kText(13, color: KPalette.secondaryText), maxLines: 1, overflow: TextOverflow.ellipsis),
+          ),
+          _row(s.videos, null, feedback: true),
+        ]
+      else if (_store.history.length >= 3 || _store.favorites.isNotEmpty) ...[
+        const SizedBox(height: 22),
+        box([
+          Text(tr('Suggestions personnalisées'), style: kText(15, weight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          Text(tr('« Parce que vous avez regardé… » lance des recherches d\'après vos favoris et les vidéos vues jusqu\'au bout. Elles coûtent du quota : ces rangées n\'apparaissent qu\'avec votre propre clé d\'API.'),
+              style: kText(14, color: KPalette.secondaryText)),
+          bigButton(OutlinedButton.icon(onPressed: () => showSettingsDialog(context), icon: const Icon(Icons.key_rounded), label: Text(tr('Ajouter ma clé d\'API YouTube')))),
+        ]),
+      ],
       const SizedBox(height: 22),
       header(tr('Tendances'), Icons.local_fire_department_rounded, id: 'trend', count: feed.trending.length, suffix: feed.region),
       if (!feed.hasAnyKey)
@@ -381,7 +401,20 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
           bigButton(OutlinedButton.icon(onPressed: () => showSettingsDialog(context), icon: const Icon(Icons.key_rounded), label: Text(tr('Ajouter ma clé d\'API YouTube')))),
         ])
       else if (feed.trending.isNotEmpty)
-        _grid(shown(feed.trending, 'trend'), '', all: feed.trending, large: true),
+        _grid(shown(feed.trending, 'trend'), '', all: feed.trending, large: true, feedback: true),
+      if (feed.discover case final discover when discover.isNotEmpty) ...[
+        const SizedBox(height: 22),
+        header(tr('Chaînes à découvrir'), Icons.person_add_alt_1_rounded),
+        SizedBox(
+          height: (phone ? 200.0 : 190.0) * 9 / 16 + 112,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: discover.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 12),
+            itemBuilder: (_, i) => _discoverCard(discover[i], phone ? 200 : 190),
+          ),
+        ),
+      ],
       for (final theme in feed.themes)
         if (feed.videosOf(theme).isNotEmpty) ...[
           const SizedBox(height: 22),
@@ -410,6 +443,43 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
     ]);
   }
 
+  Widget _discoverCard(YouTubeDiscovery d, double width) {
+    final feed = YouTubeFeedStore.shared;
+    return SizedBox(
+      width: width,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        GestureDetector(
+          onTap: () => _play([d.sample], 0),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Image.network(d.sample.thumbnail, fit: BoxFit.cover, errorBuilder: (_, _, _) => Container(color: KPalette.ink.withValues(alpha: 0.1))),
+            ),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(d.channel.title, style: kText(14, weight: FontWeight.w700), maxLines: 1, overflow: TextOverflow.ellipsis),
+        Text(d.sample.title, style: kText(12, color: KPalette.secondaryText), maxLines: 1, overflow: TextOverflow.ellipsis),
+        const Spacer(),
+        Row(children: [
+          Expanded(
+            child: SizedBox(
+              height: 44,
+              child: FilledButton.icon(onPressed: () => feed.follow(d), icon: const Icon(Icons.add_rounded, size: 18), label: Text(tr('Suivre'))),
+            ),
+          ),
+          PopupMenuButton<String>(
+            tooltip: tr('Options de la chaîne'),
+            icon: const Icon(Icons.more_vert_rounded),
+            onSelected: (_) => feed.block(d.channel.title),
+            itemBuilder: (_) => [PopupMenuItem(value: 'block', child: Text(tr('Ne plus proposer cette chaîne')))],
+          ),
+        ]),
+      ]),
+    );
+  }
+
   static IconData _themeIcon(String id) => switch (id) {
         '10' => Icons.music_note_rounded,
         '20' => Icons.sports_esports_rounded,
@@ -422,7 +492,7 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
       };
 
   /// Rangée horizontale (Reprendre, thèmes).
-  Widget _row(List<YouTubeVideo> videos, YouTubeTheme? theme) {
+  Widget _row(List<YouTubeVideo> videos, YouTubeTheme? theme, {bool feedback = false}) {
     final width = Device.isPhone ? 250.0 : 230.0;
     return SizedBox(
       height: width * 9 / 16 + 64,
@@ -434,6 +504,7 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
           width: width,
           child: _VideoCard(
             video: videos[i],
+            feedback: feedback || theme != null,
             onTap: () {
               if (theme != null) YouTubeFeedStore.shared.playedFrom(theme);
               _play(videos, i);
@@ -595,7 +666,7 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
 
   /// Grille ; sur téléphone, une vidéo par ligne en pleine largeur (comme l'appli YouTube). `all` : file de lecture
   /// si elle dépasse ce qui est affiché.
-  Widget _grid(List<YouTubeVideo> videos, String empty, {List<YouTubeVideo>? all, bool large = false}) {
+  Widget _grid(List<YouTubeVideo> videos, String empty, {List<YouTubeVideo>? all, bool large = false, bool feedback = false}) {
     if (videos.isEmpty) {
       return _searching ? const SizedBox.shrink() : Padding(padding: const EdgeInsets.symmetric(vertical: 50), child: Center(child: Text(empty, style: kText(13, color: KPalette.secondaryText))));
     }
@@ -603,7 +674,7 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
       final columns = (c.maxWidth / (large ? 300 : 250)).floor().clamp(1, 6);
       final width = (c.maxWidth - (columns - 1) * 16) / columns;
       return Wrap(spacing: 16, runSpacing: 18, children: [
-        for (var i = 0; i < videos.length; i++) SizedBox(width: width, child: _VideoCard(video: videos[i], large: large && columns == 1, onTap: () => _play(all ?? videos, i))),
+        for (var i = 0; i < videos.length; i++) SizedBox(width: width, child: _VideoCard(video: videos[i], large: large && columns == 1, feedback: feedback, onTap: () => _play(all ?? videos, i))),
       ]);
     });
   }
@@ -611,9 +682,12 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
 
 /// Vignette d'une vidéo : clic = lecture (la liste affichée devient la file), clic droit = favori, copie du lien.
 class _VideoCard extends StatelessWidget {
-  const _VideoCard({required this.video, required this.onTap, this.large = false});
+  const _VideoCard({required this.video, required this.onTap, this.large = false, this.feedback = false});
   final YouTubeVideo video;
   final bool large;
+
+  /// Gestes du fil « Pour vous » (Pas intéressé, Ne plus proposer cette chaîne).
+  final bool feedback;
   final VoidCallback onTap;
 
   String? _date() {
@@ -680,6 +754,11 @@ class _VideoCard extends StatelessWidget {
         PopupMenuItem(value: 'cast', child: Text(tr('Lire sur un téléviseur…'))),
         PopupMenuItem(value: 'open', child: Text(tr('Ouvrir sur YouTube'))),
         PopupMenuItem(value: 'copy', child: Text(tr('Copier le lien'))),
+        if (feedback) ...[
+          const PopupMenuDivider(),
+          PopupMenuItem(value: 'nope', child: Text(tr('Pas intéressé'))),
+          if (video.channel.isNotEmpty) PopupMenuItem(value: 'block', child: Text(tr('Ne plus proposer cette chaîne'))),
+        ],
       ],
     ).then((v) {
       switch (v) {
@@ -693,6 +772,10 @@ class _VideoCard extends StatelessWidget {
           launchUrl(video.watchUrl);
         case 'copy':
           Clipboard.setData(ClipboardData(text: video.watchUrl.toString()));
+        case 'nope':
+          YouTubeFeedStore.shared.markNotInterested(video);
+        case 'block':
+          YouTubeFeedStore.shared.block(video.channel);
       }
     });
   }

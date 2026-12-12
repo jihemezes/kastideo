@@ -16,12 +16,15 @@ public struct YouTubeVideo: Codable, Hashable, Identifiable, Sendable {
     public var channel: String
     /// Date de publication ISO 8601, si connue.
     public var published: String?
+    /// Identifiant de la chaîne (UC…), quand l'API le donne (recherche, tendances) : sert à « Chaînes à découvrir ».
+    public var channelID: String?
 
-    public init(id: String, title: String, channel: String = "", published: String? = nil) {
+    public init(id: String, title: String, channel: String = "", published: String? = nil, channelID: String? = nil) {
         self.id = id
         self.title = title
         self.channel = channel
         self.published = published
+        self.channelID = channelID
     }
 
     public var thumbnailURL: URL { URL(string: "https://i.ytimg.com/vi/\(id)/mqdefault.jpg")! }
@@ -243,7 +246,8 @@ public enum YouTube {
             videos.append(YouTubeVideo(id: id,
                                        title: decodeXML(snippet["title"] as? String ?? ""),
                                        channel: decodeXML(snippet["channelTitle"] as? String ?? ""),
-                                       published: snippet["publishedAt"] as? String))
+                                       published: snippet["publishedAt"] as? String,
+                                       channelID: snippet["channelId"] as? String))
         }
         return YouTubeSearchPage(videos: videos, next: root["nextPageToken"] as? String, previous: root["prevPageToken"] as? String)
     }

@@ -68,6 +68,7 @@ List<YouTubeVideo> parseYouTubeVideoList(String body) {
       title: _decode('${snippet['title'] ?? ''}'),
       channel: _decode('${snippet['channelTitle'] ?? ''}'),
       published: snippet['publishedAt'] as String?,
+      channelId: snippet['channelId'] as String?,
     ));
   }
   return out;
@@ -135,6 +136,86 @@ List<YouTubeTheme> youTubeOrderedThemes(Map<String, int> scores, {Set<String> hi
   return [for (final e in base) e.$2];
 }
 
+// Jalon 2 : suggestions, retours, découverte.
+
+/// Durée de validité d'une rangée « Parce que vous avez regardé… » (une recherche coûte 100 unités).
+const youTubeSuggestionLifetime = Duration(hours: 24);
+const youTubeSuggestionRows = 4;
+
+const _noise = {
+  'official', 'officiel', 'officielle', 'video', 'vidéo', 'clip', 'lyrics', 'lyric', 'paroles', 'audio', 'hd', '4k', //
+  'hq', 'ft', 'feat', 'full', 'version', 'remastered', 'live', 'the', 'and', 'les', 'des', 'une', 'with', 'pour', 'dans',
+  'episode', 'épisode', 'ep', 'part', 'partie', 'new', 'nouveau', 'shorts',
+};
+
+/// Requête de recherche tirée d'un titre : sans crochets, parenthèses, hashtags ni mots creux, 6 mots au plus.
+String? youTubeSearchQuery(String title) {
+  final t = title.replaceAll(RegExp(r'\[[^\]]*\]|\([^)]*\)|#\S+|@\S+'), ' ');
+  final words = t
+      .split(RegExp(r'[^\p{L}\p{N}]+', unicode: true))
+      .where((w) => w.length >= 2 && !_noise.contains(w.toLowerCase()) && !RegExp(r'^\d+$').hasMatch(w))
+      .toList();
+  return words.length < 2 ? null : words.take(6).join(' ');
+}
+
+/// Vidéos de départ des suggestions : favoris et vidéos vues à 70 % au moins, en alternance, les plus récentes d'abord,
+/// une seule par chaîne, et seulement si leur titre donne une requête.
+List<YouTubeVideo> youTubeSeeds(List<YouTubeVideo> favorites, List<YouTubeVideo> history, Set<String> watched, {int limit = youTubeSuggestionRows}) {
+  final a = favorites.reversed.toList(), b = history.where((v) => watched.contains(v.id)).toList();
+  final merged = <YouTubeVideo>[];
+  for (var i = 0; i < (a.length > b.length ? a.length : b.length); i++) {
+    if (i < b.length) merged.add(b[i]);
+    if (i < a.length) merged.add(a[i]);
+  }
+  final out = <YouTubeVideo>[], ids = <String>{}, channels = <String>{};
+  for (final v in merged) {
+    if (out.length >= limit) break;
+    final c = v.channel.toLowerCase();
+    if (ids.contains(v.id) || (c.isNotEmpty && channels.contains(c)) || youTubeSearchQuery(v.title) == null) continue;
+    ids.add(v.id);
+    if (c.isNotEmpty) channels.add(c);
+    out.add(v);
+  }
+  return out;
+}
+
+/// Retire les vidéos « Pas intéressé », celles des chaînes à ne plus proposer et les identifiants exclus.
+List<YouTubeVideo> youTubeFilter(List<YouTubeVideo> videos, Set<String> notInterested, Set<String> blocked, {Set<String> excluding = const {}}) => [
+      for (final v in videos)
+        if (!notInterested.contains(v.id) && !excluding.contains(v.id) && !blocked.contains(v.channel.toLowerCase())) v
+    ];
+
+class YouTubeDiscovery {
+  YouTubeDiscovery(this.channel, this.sample);
+  final YouTubeChannel channel;
+  final YouTubeVideo sample;
+  int count = 0;
+}
+
+/// Chaînes qui reviennent dans les rangées sans être suivies : les plus fréquentes d'abord.
+List<YouTubeDiscovery> youTubeDiscover(List<YouTubeVideo> pool, List<YouTubeChannel> followed, Set<String> blocked, {int limit = 12}) {
+  final ids = {for (final c in followed) c.id}, names = {for (final c in followed) c.title.toLowerCase()};
+  final found = <String, YouTubeDiscovery>{};
+  for (final v in pool) {
+    final id = v.channelId;
+    final name = v.channel.toLowerCase();
+    if (id == null || v.channel.isEmpty || ids.contains(id) || names.contains(name) || blocked.contains(name)) continue;
+    found.putIfAbsent(id, () => YouTubeDiscovery(YouTubeChannel(id: id, title: v.channel), v)).count++;
+  }
+  final list = found.values.toList();
+  final order = {for (var i = 0; i < list.length; i++) list[i].channel.id: i};
+  list.sort((x, y) => x.count != y.count ? y.count.compareTo(x.count) : order[x.channel.id]!.compareTo(order[y.channel.id]!));
+  return list.take(limit).toList();
+}
+
+/// Une rangée « Parce que vous avez regardé… ».
+class YouTubeSuggestion {
+  YouTubeSuggestion(this.at, this.seed, this.videos);
+  final int at;
+  final YouTubeVideo seed;
+  final List<YouTubeVideo> videos;
+}
+
 /// Cache, habitudes et chargement du fil.
 class YouTubeFeedStore extends ChangeNotifier {
   YouTubeFeedStore._();
@@ -143,6 +224,10 @@ class YouTubeFeedStore extends ChangeNotifier {
   final Map<String, ({int at, List<YouTubeVideo> videos})> _cache = {};
   Map<String, int> scores = {};
   Set<String> hidden = {};
+  List<String> watched = [];
+  List<String> notInterested = [];
+  List<String> blockedChannels = [];
+  final Map<String, YouTubeSuggestion> _suggest = {};
   bool loading = false;
   String? error;
   bool _loaded = false;
@@ -168,6 +253,17 @@ class YouTubeFeedStore extends ChangeNotifier {
       scores = (jsonDecode(prefs.getString('youtube.themeScores') ?? '{}') as Map<String, dynamic>).map((k, v) => MapEntry(k, (v as num).toInt()));
     } catch (_) {}
     hidden = (prefs.getStringList('youtube.hiddenThemes') ?? const []).toSet();
+    watched = prefs.getStringList('youtube.watched') ?? [];
+    notInterested = prefs.getStringList('youtube.notInterested') ?? [];
+    blockedChannels = prefs.getStringList('youtube.blockedChannels') ?? [];
+    try {
+      final raw = jsonDecode(prefs.getString('youtube.forYou.suggest.v1') ?? '{}') as Map<String, dynamic>;
+      for (final e in raw.entries) {
+        final m = e.value as Map<String, dynamic>;
+        _suggest[e.key] = YouTubeSuggestion((m['at'] as num).toInt(), YouTubeVideo.fromJson(m['seed'] as Map<String, dynamic>),
+            [for (final j in m['videos'] as List) YouTubeVideo.fromJson(j as Map<String, dynamic>)]);
+      }
+    } catch (_) {}
     notifyListeners();
   }
 
@@ -178,15 +274,48 @@ class YouTubeFeedStore extends ChangeNotifier {
         jsonEncode({for (final e in _cache.entries) e.key: {'at': e.value.at, 'videos': [for (final v in e.value.videos) v.toJson()]}}));
     prefs.setString('youtube.themeScores', jsonEncode(scores));
     prefs.setStringList('youtube.hiddenThemes', hidden.toList());
+    prefs.setStringList('youtube.watched', watched);
+    prefs.setStringList('youtube.notInterested', notInterested);
+    prefs.setStringList('youtube.blockedChannels', blockedChannels);
+    prefs.setString(
+        'youtube.forYou.suggest.v1',
+        jsonEncode({
+          for (final e in _suggest.entries)
+            e.key: {'at': e.value.at, 'seed': e.value.seed.toJson(), 'videos': [for (final v in e.value.videos) v.toJson()]}
+        }));
   }
 
   String _key(String? category) => '$region:${category ?? 'all'}';
 
   List<YouTubeVideo> get resume => youTubeResume([..._yt.history, ..._yt.watchLater, ..._yt.favorites], _yt.progress);
-  List<YouTubeVideo> get newVideos => youTubeNewVideos(channels: _yt.channels, feeds: _yt.feeds, history: _yt.history);
-  List<YouTubeVideo> get trending => _cache[_key(null)]?.videos ?? const [];
+  Set<String> get _blocked => {for (final c in blockedChannels) c.toLowerCase()};
+  List<YouTubeVideo> _clean(List<YouTubeVideo> v, {Set<String> excluding = const {}}) =>
+      youTubeFilter(v, notInterested.toSet(), _blocked, excluding: excluding);
+
+  List<YouTubeVideo> get newVideos => _clean(youTubeNewVideos(channels: _yt.channels, feeds: _yt.feeds, history: _yt.history));
+  List<YouTubeVideo> get trending => _clean(_cache[_key(null)]?.videos ?? const []);
   List<YouTubeTheme> get themes => youTubeOrderedThemes(scores, hidden: hidden);
-  List<YouTubeVideo> videosOf(YouTubeTheme t) => _cache[_key(t.id)]?.videos ?? const [];
+  List<YouTubeVideo> videosOf(YouTubeTheme t) => _clean(_cache[_key(t.id)]?.videos ?? const []);
+
+  /// Suggestions seulement avec une clé personnelle (une recherche coûte 100 unités de quota).
+  bool get canSuggest => _yt.hasKey;
+  List<YouTubeVideo> get _seeds => youTubeSeeds(_yt.favorites, _yt.history, watched.toSet());
+
+  List<YouTubeSuggestion> get suggestions {
+    if (!canSuggest) return const [];
+    final seen = {for (final v in _yt.history) v.id};
+    return [
+      for (final seed in _seeds)
+        if (_suggest[seed.id] case final row?)
+          if (_clean(row.videos, excluding: {...seen, seed.id}) case final videos when videos.isNotEmpty) YouTubeSuggestion(row.at, row.seed, videos)
+    ];
+  }
+
+  List<YouTubeDiscovery> get discover => youTubeDiscover([
+        ...?_cache[_key(null)]?.videos,
+        for (final t in themes) ...?_cache[_key(t.id)]?.videos,
+        for (final s in suggestions) ...s.videos,
+      ], _yt.channels, _blocked);
 
   /// Recharge les flux des chaînes puis les tendances et les thèmes dont le cache a expiré (tout avec `force`).
   Future<void> refresh({bool force = false}) async {
@@ -196,6 +325,7 @@ class YouTubeFeedStore extends ChangeNotifier {
     notifyListeners();
     try {
       await _yt.refreshFeeds(force: force);
+      await _refreshSuggestions(force);
       if (!hasAnyKey) return;
       final key = effectiveKey;
       final now = DateTime.now().millisecondsSinceEpoch;
@@ -229,6 +359,75 @@ class YouTubeFeedStore extends ChangeNotifier {
     }
   }
 
+  Future<void> _refreshSuggestions(bool force) async {
+    if (!canSuggest) return;
+    final current = _seeds;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    for (final seed in current) {
+      final row = _suggest[seed.id];
+      if (!force && row != null && now - row.at < youTubeSuggestionLifetime.inMilliseconds) continue;
+      final query = youTubeSearchQuery(seed.title);
+      if (query == null) continue;
+      try {
+        final page = await _yt.client.search(query);
+        _suggest[seed.id] = YouTubeSuggestion(DateTime.now().millisecondsSinceEpoch, seed, page.videos);
+      } on YouTubeApiError catch (e) {
+        if (e.code == 403) {
+          error = 'quota';
+          break;
+        }
+      } catch (_) {}
+    }
+    final keep = {for (final s in current) s.id};
+    _suggest.removeWhere((k, _) => !keep.contains(k));
+    _save();
+  }
+
+  /// Appelé par la lecture : une vidéo vue à 70 % au moins peut servir de point de départ aux suggestions.
+  void markWatched(String id) {
+    if (watched.isNotEmpty && watched.last == id) return;
+    watched
+      ..remove(id)
+      ..add(id);
+    if (watched.length > 300) watched.removeRange(0, watched.length - 300);
+    _save();
+  }
+
+  /// « Pas intéressé » : la vidéo quitte le fil et ne sert plus de point de départ.
+  void markNotInterested(YouTubeVideo v) {
+    if (notInterested.contains(v.id)) return;
+    notInterested.add(v.id);
+    if (notInterested.length > 500) notInterested.removeRange(0, notInterested.length - 500);
+    watched.remove(v.id);
+    _suggest.remove(v.id);
+    _save();
+    notifyListeners();
+  }
+
+  /// « Ne plus proposer cette chaîne » (réversible dans les réglages YouTube).
+  void block(String channel) {
+    final name = channel.trim();
+    if (name.isEmpty || _blocked.contains(name.toLowerCase())) return;
+    blockedChannels.add(name);
+    _save();
+    notifyListeners();
+  }
+
+  void unblock(String channel) {
+    blockedChannels.removeWhere((c) => c.toLowerCase() == channel.toLowerCase());
+    _save();
+    notifyListeners();
+  }
+
+  /// Suit une chaîne proposée dans « Chaînes à découvrir ».
+  Future<void> follow(YouTubeDiscovery d) async {
+    try {
+      await _yt.follow(YouTubeSource(YouTubeSourceKind.channel, d.channel.id));
+    } catch (_) {}
+    await _yt.refreshFeeds();
+    notifyListeners();
+  }
+
   void playedFrom(YouTubeTheme t) {
     scores[t.id] = (scores[t.id] ?? 0) + 1;
     _save();
@@ -246,11 +445,15 @@ class YouTubeFeedStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Oublie les habitudes (ordre des thèmes), réaffiche les rangées et vide le cache.
+  /// Oublie les habitudes (ordre des thèmes, vidéos vues, « Pas intéressé »), réaffiche les rangées et vide les caches.
+  /// Les chaînes à ne plus proposer restent : elles se gèrent une par une dans les réglages.
   void reset() {
     scores.clear();
     hidden.clear();
     _cache.clear();
+    watched.clear();
+    notInterested.clear();
+    _suggest.clear();
     _save();
     notifyListeners();
   }

@@ -1114,6 +1114,11 @@ La sección YouTube se abre en **Para ti**, un canal creado en su dispositivo, s
 
 En el teléfono, los vídeos se muestran como en la app de YouTube: miniatura grande a todo el ancho, título en dos líneas, canal y fecha debajo; solo Reanudar y los temas se desplazan de lado. Deslice la página hacia abajo para actualizarla.
 
+- **Porque has visto…**: hasta 4 filas de sugerencias a partir de sus favoritos y de los vídeos vistos al menos en sus tres cuartas partes (una por canal). Cada fila lanza una búsqueda de YouTube, renovada una vez al día: como una búsqueda cuesta 100 unidades de cuota, estas filas **solo aparecen con su propia clave**.
+- **Canales por descubrir**: canales que aparecen a menudo en sus tendencias, temas y sugerencias sin que los siga; botón **Seguir**, o ⋯ para dejar de verlo.
+
+**Afinar el canal**: mantenga pulsada una miniatura (clic derecho en el ordenador) y elija **No me interesa** (el vídeo desaparece y deja de servir de punto de partida) o **No recomendar este canal**. Los canales descartados figuran en Ajustes > YouTube > **Canales que no recomendar**, con **Volver a permitir**. **Restablecer el canal «Para ti»** borra los hábitos aprendidos pero conserva esta lista.
+
 **Clave de API**: las tendencias y los temas usan su clave si ha introducido una ([la guía](help:youtube-cle)), si no la clave compartida de Kastideo, cuya cuota común puede agotarse al final del día: un mensaje se lo indicará. Cada fila cuesta 1 unidad de cuota y se guarda 3 horas en caché; las novedades de sus canales no consumen cuota. Ajustes > YouTube > **Restablecer el canal «Para ti»** olvida el orden aprendido de los temas.
 
 No se envía nada a Google aparte de estas peticiones de listas: su historial se queda en Kastideo. La reproducción mantiene el reproductor oficial en modo de privacidad mejorada (menos anuncios, sin garantía).

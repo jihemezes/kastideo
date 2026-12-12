@@ -1694,3 +1694,13 @@
 "Quota du jour atteint ou clé refusée par Google. Ajoutez votre propre clé dans les réglages YouTube." = "Daily quota reached or key rejected by Google. Add your own key in the YouTube settings.";
 "Tendances indisponibles : " = "Trending unavailable: ";
 "Réinitialiser le fil « Pour vous »" = "Reset the “For you” feed";
+"Parce que vous avez regardé" = "Because you watched";
+"Suggestions personnalisées" = "Personal suggestions";
+"« Parce que vous avez regardé… » lance des recherches d'après vos favoris et les vidéos vues jusqu'au bout. Elles coûtent du quota : ces rangées n'apparaissent qu'avec votre propre clé d'API." = "“Because you watched…” runs searches based on your favorites and the videos you watched to the end. They use quota: these rows only appear with your own API key.";
+"Chaînes à découvrir" = "Channels to discover";
+"Options de la chaîne" = "Channel options";
+"Pas intéressé" = "Not interested";
+"Ne plus proposer cette chaîne" = "Don't recommend this channel";
+"Chaînes à ne plus proposer" = "Channels not to recommend";
+"Chaînes à ne plus proposer (%lld)" = "Channels not to recommend (%lld)";
+"Réautoriser" = "Allow again";

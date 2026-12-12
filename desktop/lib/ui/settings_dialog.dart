@@ -1970,6 +1970,25 @@ class _YouTubeSectionState extends State<_YouTubeSection> {
           child: Text(tr('Ouvrir la console Google Cloud')),
         ),
         TextButton(onPressed: YouTubeFeedStore.shared.reset, child: Text(tr('Réinitialiser le fil « Pour vous »'))),
+        ListenableBuilder(
+          listenable: YouTubeFeedStore.shared,
+          builder: (context, _) {
+            final blocked = YouTubeFeedStore.shared.blockedChannels;
+            if (blocked.isEmpty) return const SizedBox.shrink();
+            return ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text('${tr('Chaînes à ne plus proposer')} (${blocked.length})', style: kText(14)),
+              children: [
+                for (final name in List.of(blocked))
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(name),
+                    trailing: TextButton(onPressed: () => YouTubeFeedStore.shared.unblock(name), child: Text(tr('Réautoriser'))),
+                  ),
+              ],
+            );
+          },
+        ),
         _caption(tr('La lecture utilise le lecteur officiel de YouTube en « mode confidentialité avancée » : pas de cookie de suivi, donc le plus souvent aucune publicité personnalisée. Ce n\'est pas un bloqueur de publicités et rien n\'est garanti : YouTube reste libre d\'y diffuser des annonces, qui financent les créateurs. La vidéo s\'ouvre dans une fenêtre dédiée de votre navigateur (Edge, Chrome ou Chromium).')),
       ]);
 }
