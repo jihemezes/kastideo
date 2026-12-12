@@ -6,6 +6,18 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.16</title>
+      <pubDate>Sat, 12 Dec 2026 16:45:29 GMT</pubDate>
+      <sparkle:version>110</sparkle:version>
+      <sparkle:shortVersionString>1.19.16</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;YouTube : fil « Pour vous »&lt;/b&gt;, nouvelle page d&amp;#x27;ouverture de la section YouTube : &lt;b&gt;Reprendre&lt;/b&gt; (vidéos entamées), &lt;b&gt;Nouveautés de mes chaînes&lt;/b&gt; (3 dernières semaines, chaînes les plus regardées en tête, 3 vidéos au plus par chaîne), &lt;b&gt;Tendances&lt;/b&gt; du pays et &lt;b&gt;rangées par thème&lt;/b&gt; (Musique, Jeux vidéo, Actualité, Sport…) qui s&amp;#x27;ordonnent selon vos habitudes ; menu pour masquer une rangée. Tout est calculé sur l&amp;#x27;appareil, sans compte Google.&lt;/li&gt;
+&lt;li&gt;Clé API : la vôtre si elle est saisie, sinon une clé partagée de Kastideo (secret GitHub &lt;code&gt;YOUTUBE_API_KEY&lt;/code&gt;, facultatif) ; tendances et thèmes en cache 3 h (1 unité de quota par rangée). Réglage &lt;b&gt;Réinitialiser le fil « Pour vous »&lt;/b&gt;.&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.16/Kastideo-1.19.16.dmg" length="50516443" type="application/octet-stream" sparkle:edSignature="x8He/ZGyM+w5i2w8B5NG9A1KBICS0GvCD2h1p1nzIYmVBYo/PzOmHc9mlJPiwmcpQlOewsZai3aenniqVthEBg==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.15</title>
       <pubDate>Wed, 09 Dec 2026 08:04:05 GMT</pubDate>
       <sparkle:version>109</sparkle:version>
@@ -441,15 +453,6 @@
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description>&lt;p&gt;&lt;b&gt;Cast sur Mac : diagnostic et essai de correction.&lt;/b&gt; Pendant une diffusion, le différé de VLC est désactivé (il gênait l&amp;#x27;envoi vers le téléviseur) et le Journal de lecture détaille les échanges avec le téléviseur.&lt;/p&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.4/Kastideo-1.7.4.dmg" length="47628662" type="application/octet-stream" sparkle:edSignature="LmnoSLHyC61j0KzlqZxi4hhUxlJqpt29Bkg2sf0TjsCsUrAQV+3DPQ/eu56k36M3uMNgxiDBQ1Eo4UNhZbnuBg==" />
-    </item>
-    <item>
-      <title>Kastideo 1.7.3</title>
-      <pubDate>Sat, 31 Oct 2026 08:33:21 GMT</pubDate>
-      <sparkle:version>66</sparkle:version>
-      <sparkle:shortVersionString>1.7.3</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;Cast sur Mac : l&amp;#x27;image arrive sur le téléviseur.&lt;/b&gt; Pendant une diffusion, Kastideo changeait de piste son en croyant le son muet (VLC ne décode pas le son localement quand il l&amp;#x27;envoie au téléviseur), ce qui coupait le flux. Cette « réparation » est désormais suspendue pendant la diffusion.&lt;/p&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.3/Kastideo-1.7.3.dmg" length="47628532" type="application/octet-stream" sparkle:edSignature="eyvy2AKgF5pXuwvUoQAOqIENitMp+bri0u4rHGxlvwfNNHmkJNjMmAYdGOZ8W2rBsGOpS2UZCpEbKPNc6tfPAA==" />
     </item>
   </channel>
 </rss>
