@@ -6,6 +6,21 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.19</title>
+      <pubDate>Sun, 13 Dec 2026 18:20:19 GMT</pubDate>
+      <sparkle:version>113</sparkle:version>
+      <sparkle:shortVersionString>1.19.19</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Guide TV&lt;/b&gt; :&lt;/li&gt;
+&lt;li&gt;Nouvelle section &lt;b&gt;Réglages &amp;gt; Guides TV&lt;/b&gt;, aussi sur iPhone, iPad et Apple TV : état du guide de chaque source (programmes reçus, erreur, &lt;b&gt;Recharger&lt;/b&gt;), &lt;b&gt;Fusionner avec un guide complémentaire&lt;/b&gt; (xmltvfr.fr &lt;b&gt;France&lt;/b&gt; par défaut, ou Complet, TNT, adresse personnelle).&lt;/li&gt;
+&lt;li&gt;Champ XMLTV des sources : menu &lt;b&gt;Choisir&lt;/b&gt; (guide du fournisseur automatique, guides xmltvfr.fr, adresses personnelles mémorisées).&lt;/li&gt;
+&lt;li&gt;En cas d&amp;#x27;échec, le dernier guide reçu est conservé (dans la limite des 14 jours du replay) et un bandeau du Guide TV indique la cause, avec &lt;b&gt;Réessayer&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Chaînes du monde&lt;/b&gt; (France, Belgique, Suisse, Luxembourg, Monaco) : programme TV via xmltvfr.fr (mêmes identifiants qu&amp;#x27;iptv-org) ou via la même chaîne de l&amp;#x27;abonnement ; &lt;b&gt;En ce moment / À suivre&lt;/b&gt; dans la liste, &lt;b&gt;fiche du programme&lt;/b&gt;, rubrique &lt;b&gt;🌍 Chaînes du monde&lt;/b&gt; dans la grille du Guide TV.&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.19/Kastideo-1.19.19.dmg" length="50492331" type="application/octet-stream" sparkle:edSignature="Dn3ZXKg6nJYOkYF7jIR4Of1a5CKYJFJreDDZF2QWBURAPSTQGxclKXYdRDDl0FuY6hRslAqBQl8kKiqoAgRjDg==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.18</title>
       <pubDate>Sun, 13 Dec 2026 11:23:20 GMT</pubDate>
       <sparkle:version>112</sparkle:version>
@@ -451,15 +466,6 @@
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description>&lt;p&gt;&lt;b&gt;Cast sur Mac : l&amp;#x27;adresse du téléviseur est maintenant écrite dans la chaîne de diffusion de VLC.&lt;/b&gt; Dans la 1.7.6, l&amp;#x27;adresse IPv4 était bien trouvée mais VLC répondait « missing Chromecast IP address » et ne démarrait pas la diffusion.&lt;/p&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.7/Kastideo-1.7.7.dmg" length="47641859" type="application/octet-stream" sparkle:edSignature="eCg6utPsNH7YxeO+cyDAGo36Rm4wlIsThdnRfWjNLPyM+JHrefnQU7Vdf/O7flSWoM8MrYWI1f2syP8gGjUxBw==" />
-    </item>
-    <item>
-      <title>Kastideo 1.7.6</title>
-      <pubDate>Sat, 31 Oct 2026 14:59:38 GMT</pubDate>
-      <sparkle:version>69</sparkle:version>
-      <sparkle:shortVersionString>1.7.6</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;Cast sur Mac : adresse IPv4 du téléviseur.&lt;/b&gt; Le forçage IPv4 de la 1.7.5 n&amp;#x27;avait pas suffi : VLC retrouvait le téléviseur par son nom et macOS lui répondait en IPv6. Kastideo cherche maintenant lui-même l&amp;#x27;adresse IPv4 du Chromecast / de la TV Android (Bonjour) et la donne directement à VLC. Si elle est introuvable, l&amp;#x27;ancien mode est utilisé.&lt;/p&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.6/Kastideo-1.7.6.dmg" length="47641698" type="application/octet-stream" sparkle:edSignature="lj6ScK2ujipp4mMwr8D7cgpDdrwO6qDTy2RSinzBgytiHdHjFP64Wr3/rbJI7FKJQzvAxSMo1TSLlrFPkQyODg==" />
     </item>
   </channel>
 </rss>
