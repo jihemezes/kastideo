@@ -363,7 +363,16 @@ class WorldTv extends ChangeNotifier {
         logo: c.logo,
         stream: c.url,
         country: c.country,
+        // Les identifiants iptv-org (TF1.fr, France2.fr…) sont aussi ceux de xmltvfr.fr.
+        epgId: c.id,
       );
+
+  /// Pays couverts par les guides xmltvfr.fr : leurs chaînes reçoivent un programme TV.
+  static const guideCountries = {'FR', 'BE', 'CH', 'LU', 'MC'};
+
+  /// Chaînes du monde à rapprocher du guide TV.
+  List<MediaItem> get guideItems =>
+      enabled ? [for (final c in channels) if (guideCountries.contains(c.country) && !c.nsfw) itemFor(c)] : const [];
 }
 
 class _Parsed {

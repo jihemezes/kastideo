@@ -3,6 +3,14 @@
 Toutes les évolutions notables de Kastideo sont consignées ici.
 Les notes de chaque version sont reprises automatiquement dans la GitHub Release correspondante.
 
+## [1.19.19] - 2026-12-13
+
+- **Guide TV** :
+  - Nouvelle section **Réglages > Guides TV**, aussi sur iPhone, iPad et Apple TV : état du guide de chaque source (programmes reçus, erreur, **Recharger**), **Fusionner avec un guide complémentaire** (xmltvfr.fr **France** par défaut, ou Complet, TNT, adresse personnelle).
+  - Champ XMLTV des sources : menu **Choisir** (guide du fournisseur automatique, guides xmltvfr.fr, adresses personnelles mémorisées).
+  - En cas d'échec, le dernier guide reçu est conservé (dans la limite des 14 jours du replay) et un bandeau du Guide TV indique la cause, avec **Réessayer**.
+- **Chaînes du monde** (France, Belgique, Suisse, Luxembourg, Monaco) : programme TV via xmltvfr.fr (mêmes identifiants qu'iptv-org) ou via la même chaîne de l'abonnement ; **En ce moment / À suivre** dans la liste, **fiche du programme**, rubrique **🌍 Chaînes du monde** dans la grille du Guide TV.
+
 ## [1.19.18] - 2026-12-13
 
 - YouTube : **Retirer de « Reprendre »** (appui long ou clic droit sur une vignette entamée) et bouton **Tout retirer** sur la rangée Reprendre ; les vidéos restent dans l'historique.

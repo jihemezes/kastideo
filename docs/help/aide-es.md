@@ -191,6 +191,14 @@ La guía que proporciona su proveedor se carga en segundo plano y se guarda en e
 
 ## Guía TV de respaldo (xmltvfr.fr) {#guide-secours}
 
+**Novedad: Ajustes > Guías de TV** (Mac, iPhone, iPad, Apple TV, Windows, Linux, Android) lo reúne todo:
+
+- **el estado de la guía de cada fuente**: número de programas recibidos del proveedor, error eventual, botón **Recargar**;
+- **Combinar con una guía complementaria**: xmltvfr.fr **France (~400 canales)** por defecto, o Completa, TNT, o su propia dirección XMLTV. El proveedor tiene prioridad; la guía complementaria solo rellena los huecos;
+- **si falla una descarga**, se conserva la última guía recibida (programas próximos y los 14 días pasados del replay) y un aviso arriba de la Guía TV indica la causa, con **Reintentar**.
+
+En la ficha de una fuente, el campo XMLTV puede quedar vacío (**guía del proveedor, automática**); el menú **Elegir** ofrece también las guías de xmltvfr.fr y sus direcciones personales ya usadas, para **sustituir** la guía del proveedor.
+
 <!--mac-->
 La guía de su proveedor puede estar incompleta o vacía temporalmente. Kastideo la completa con una **guía de respaldo** gratuita de **xmltvfr.fr** (guía «Completa» por defecto: unos 785 canales franceses y extranjeros, 5 días, actualizada a diario):
 
@@ -453,6 +461,8 @@ Barra lateral > **Temas**: **Ahora mismo**, **Esta noche** (20:00–23:00) o **C
 <!--/pc-->
 
 ## Canales del mundo (iptv-org) {#chaines-du-monde}
+
+**Programación**: los canales franceses, belgas, suizos, luxemburgueses y monegascos reciben su programa (guía xmltvfr.fr, mismos identificadores que iptv-org, o si no el programa del mismo canal en su suscripción). Cada canal muestra **Ahora** con una barra de progreso y **A continuación**; toque la línea del programa para abrir su **ficha** (en Apple TV: pulsación larga > **Programa en curso**). En la **Guía TV**, la entrada **🌍 Canales del mundo** los coloca en la parrilla.
 
 Kastideo puede mostrar miles de canales gratuitos de todo el mundo, tomados de la base libre **iptv-org** (proyecto de código abierto que recopila las emisiones que los propios canales difunden públicamente). Kastideo no proporciona ni aloja ninguna emisión.
 

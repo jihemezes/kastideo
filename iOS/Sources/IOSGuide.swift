@@ -43,6 +43,7 @@ struct IOSGuideView: View {
         case .recents: list = store.items(for: .recents).filter { $0.kind == .live }
         case .theme(let theme): list = store.liveGroups.filter { $0.theme == theme }.map(\.preferred)
         case .all: list = store.items(for: .all(.live))
+        case .category(let name) where name == WorldStore.guideCategory: list = WorldStore.shared.guideChannels(epg: store.epg)
         case .category(let name): list = store.items(for: .category(.live, name))
         }
         if guideOnly { list = list.filter { store.epg.hasProgrammes(for: $0.epgID) } }
@@ -95,6 +96,7 @@ struct IOSGuideView: View {
             let list = channels
             VStack(spacing: 0) {
                 VStack(spacing: 8) {
+                    GuideErrorBanner()
                     // Jours passés : le guide est complété par l'archive du fournisseur (replay jusqu'à 14 jours).
                     dayChips.replayArchive(store, channels: list, active: dayOffset < 0)
                     if isGrid { gridHourChips } else { hourChips }
@@ -149,6 +151,11 @@ struct IOSGuideView: View {
                                 if effectiveScope == .theme(theme) { Label(theme.label, systemImage: "checkmark") }
                                 else { Label(theme.label, systemImage: theme.icon) }
                             }
+                        }
+                    }
+                    if WorldStore.shared.showsGuideCategory(epg: store.epg) {
+                        Button { scope = .category(WorldStore.guideCategory) } label: {
+                            check(WorldStore.guideCategory, effectiveScope == .category(WorldStore.guideCategory))
                         }
                     }
                     Divider()

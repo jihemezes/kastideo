@@ -9,6 +9,7 @@ import '../theme.dart';
 import 'help_dialog.dart';
 import 'multiview_view.dart';
 import 'player_pane.dart';
+import 'themes_view.dart';
 import 'tv_marquee.dart';
 import 'tv_shell.dart';
 import 'widgets.dart';
@@ -589,6 +590,7 @@ class _ChannelCard extends StatelessWidget {
                     ],
                     Expanded(child: Text(subtitle, style: kText(11, color: KPalette.ink54), maxLines: 1, overflow: TextOverflow.ellipsis)),
                   ]),
+                  ?_nowNext(context, c),
                 ]),
               ),
               if (context.settings.multiviewAvailableFor(context.library.multiviewSources))
@@ -612,6 +614,37 @@ class _ChannelCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// En ce moment / À suivre d'une chaîne du monde (guide xmltvfr.fr ou guide de l'abonnement) ; touché : fiche du programme.
+Widget? _nowNext(BuildContext context, WorldChannel c, {bool tv = false}) {
+  final epg = context.guide.epg;
+  final now = epg.current(c.id);
+  if (now == null) return null;
+  final next = epg.upcoming(c.id, afterS: now.stopS - 1, limit: 1).firstOrNull;
+  String hm(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+  final line = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+    const SizedBox(height: 4),
+    Text('${hm(now.start)}  ${now.title}',
+        style: tv ? kTextD(14) : kText(12, weight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis),
+    const SizedBox(height: 3),
+    ClipRRect(
+      borderRadius: BorderRadius.circular(2),
+      child: LinearProgressIndicator(value: now.progress(), minHeight: 3, color: KPalette.orange, backgroundColor: KPalette.ink.withValues(alpha: 0.1)),
+    ),
+    if (next != null)
+      Padding(
+        padding: const EdgeInsets.only(top: 2),
+        child: Text('${hm(next.start)}  ${next.title}',
+            style: tv ? kTextD(12, color: Colors.white54) : kText(11, color: KPalette.ink54), maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
+  ]);
+  if (tv) return line;
+  return GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onTap: () => showProgrammeInfo(context, WorldTv.shared.itemFor(c), now),
+    child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 36), child: line),
+  );
 }
 
 // MARK: Écran TV (télécommande)
@@ -815,7 +848,8 @@ class _TvWorldScreenState extends State<TvWorldScreen> {
                                       if (favorite) const Icon(Icons.star_rounded, color: KPalette.orange, size: 22),
                                     ]),
                                     const SizedBox(height: 4),
-                                    Text(c.categories.take(2).map((g) => worldCategoryLabel(g)).join(' · '), style: kTextD(13, color: Colors.white54), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                    _nowNext(context, c, tv: true) ??
+                                        Text(c.categories.take(2).map((g) => worldCategoryLabel(g)).join(' · '), style: kTextD(13, color: Colors.white54), maxLines: 1, overflow: TextOverflow.ellipsis),
                                   ]),
                                 ),
                               ]),

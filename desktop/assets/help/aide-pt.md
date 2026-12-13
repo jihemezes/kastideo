@@ -191,6 +191,14 @@ O guia fornecido pelo seu provedor é carregado em segundo plano e guardado no d
 
 ## Guia de TV de reserva (xmltvfr.fr) {#guide-secours}
 
+**Novo: Ajustes > Guias de TV** (Mac, iPhone, iPad, Apple TV, Windows, Linux, Android) reúne tudo:
+
+- **o estado do guia de cada fonte**: número de programas recebidos do provedor, eventual erro, botão **Recarregar**;
+- **Mesclar com um guia complementar**: xmltvfr.fr **France (~400 canais)** por padrão, ou Completo, TNT ou seu próprio endereço XMLTV. O provedor tem prioridade; o guia complementar só preenche as lacunas;
+- **em caso de falha**, o último guia recebido é mantido (programas futuros e os 14 dias passados do replay) e um aviso no topo do Guia de TV indica a causa, com **Tentar de novo**.
+
+Na ficha de uma fonte, o campo XMLTV pode ficar vazio (**guia do provedor, automático**); o menu **Escolher** também oferece os guias do xmltvfr.fr e seus endereços pessoais já usados, para **substituir** o guia do provedor.
+
 <!--mac-->
 O guia do seu provedor pode estar incompleto ou temporariamente vazio. O Kastideo o completa com um **guia de reserva** gratuito do **xmltvfr.fr** (guia «Completo» por padrão: cerca de 785 canais franceses e estrangeiros, 5 dias, atualizado diariamente):
 
@@ -453,6 +461,8 @@ Barra lateral > **Temas**: **Agora mesmo**, **Hoje à noite** (20h–23h) ou **C
 <!--/pc-->
 
 ## Canais do mundo (iptv-org) {#chaines-du-monde}
+
+**Programação**: os canais franceses, belgas, suíços, luxemburgueses e monegascos recebem sua programação (guia xmltvfr.fr, mesmos identificadores do iptv-org, ou então a programação do mesmo canal na sua assinatura). Cada canal mostra **Agora** com uma barra de progresso e **A seguir**; toque na linha do programa para abrir a **ficha** (na Apple TV: toque longo > **Programa atual**). No **Guia de TV**, a entrada **🌍 Canais do mundo** os coloca na grade.
 
 O Kastideo pode mostrar milhares de canais gratuitos do mundo inteiro, tirados da base livre **iptv-org** (projeto de código aberto que reúne as transmissões que os próprios canais difundem publicamente). O Kastideo não fornece nem aloja nenhuma transmissão.
 

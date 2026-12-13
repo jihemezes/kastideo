@@ -29,6 +29,7 @@ struct GuideView: View {
         VStack(spacing: 0) {
             // Heures passées : le guide est complété par l'archive du fournisseur (replay jusqu'à 14 jours).
             controls.replayArchive(store, channels: rows, active: windowStart < Date().addingTimeInterval(-3 * 3600))
+            GuideErrorBanner().padding(.vertical, 6)
             Divider()
             content
         }
@@ -87,6 +88,9 @@ struct GuideView: View {
                             Label(theme.label, systemImage: theme.icon)
                         }
                     }
+                }
+                if WorldStore.shared.showsGuideCategory(epg: store.epg) {
+                    Button(WorldStore.guideCategory) { filter = .category(WorldStore.guideCategory) }
                 }
                 let categories = store.categoriesByKind[.live] ?? []
                 if !categories.isEmpty {
@@ -164,7 +168,7 @@ struct GuideView: View {
                 ContentUnavailableView(query.isEmpty ? String(localized: "Aucun programme") : String(localized: "Aucun résultat"),
                                        systemImage: "calendar",
                                        description: Text(query.isEmpty
-                                            ? String(localized: "Le guide TV n'est pas chargé, ou aucune chaîne de ce filtre n'a de programmes. Vérifiez l'adresse du guide dans les réglages de la source, et le guide de secours dans Réglages > Général.")
+                                            ? String(localized: "Le guide TV n'est pas chargé, ou aucune chaîne de ce filtre n'a de programmes. Vérifiez l'état des guides dans Réglages > Guides TV.")
                                             : String(localized: "Aucune chaîne ne correspond à cette recherche.")))
             }
         } else {
@@ -199,6 +203,8 @@ struct GuideView: View {
             base = store.items(for: .favorites).filter { $0.kind == .live }
         case .recents:
             base = store.items(for: .recents).filter { $0.kind == .live }
+        case .category(let name) where name == WorldStore.guideCategory:
+            base = WorldStore.shared.guideChannels(epg: store.epg)
         case .category(let name):
             base = store.items(for: .category(.live, name))
         case .theme(let theme):

@@ -148,12 +148,16 @@ struct SourceEditorView: View {
 
                 if mode.isIPTV {
                     Section {
-                        TextField("Adresse du guide TV (XMLTV)", text: $epgURL, prompt: Text("Facultatif"))
+                        HStack {
+                            TextField("Adresse du guide TV (XMLTV)", text: $epgURL, prompt: Text("Guide du fournisseur (automatique)"))
+                            GuidePresetMenu(title: String(localized: "Choisir")) { epgURL = $0 }
+                                .fixedSize()
+                        }
                     } header: {
                         Text("Guide TV")
                     } footer: {
                         Text(mode == .xtream
-                             ? String(localized: "Laissez vide pour utiliser le guide fourni par le serveur Xtream.")
+                             ? String(localized: "Vide : guide fourni par le serveur Xtream. Choisissez un guide xmltvfr.fr ou votre propre adresse pour le remplacer ; la fusion avec un guide complémentaire se règle dans Réglages > Guides TV.")
                              : String(localized: "Laissez vide pour utiliser le guide annoncé dans la playlist (url-tvg), s'il existe. Les fichiers .xml.gz sont acceptés."))
                     }
                 }
@@ -577,6 +581,7 @@ struct SourceEditorView: View {
             kind = .mediaServer(type: type, server: url, username: username.trimmingCharacters(in: .whitespaces))
         }
         let trimmedEPG = epgURL.trimmingCharacters(in: .whitespaces)
+        EPGKeys.remember(trimmedEPG)
         let finalName = name.trimmingCharacters(in: .whitespaces).isEmpty ? defaultName : name
         let source = Source(id: existing?.id ?? UUID(), name: finalName, kind: kind,
                             epgURL: mode.isIPTV && !trimmedEPG.isEmpty ? URL(string: trimmedEPG) : nil,

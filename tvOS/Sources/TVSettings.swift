@@ -87,6 +87,7 @@ struct TVSettingsView: View {
                         TVOption(value: "last", label: String(localized: "Dernière position"))],
                                 selection: Binding(get: { guideStart == "last" ? "last" : "now" }, set: { guideStart = $0 }))
                 }
+                EPGFallbackSettingsSection()
                 Section("Catégories") {
                     NavigationLink("Catégories du direct") { TVCategoriesView(kind: .live) }
                     NavigationLink("Catégories des films") { TVCategoriesView(kind: .movie) }
@@ -256,6 +257,7 @@ struct TVSourceDetailView: View {
                 }
                 if isURL && serverType == nil {
                     TextField("Guide TV XMLTV (facultatif)", text: $epg).textInputAutocapitalization(.never).autocorrectionDisabled()
+                    GuidePresetMenu(title: epg.isEmpty ? String(localized: "Guide du fournisseur (automatique)") : epg) { epg = $0 }
                 }
             }
             Section("Ordre d'affichage") {
@@ -313,6 +315,7 @@ struct TVSourceDetailView: View {
             }
             if serverType == nil {
                 let guide = epg.trimmingCharacters(in: .whitespaces)
+                EPGKeys.remember(guide)
                 updated.epgURL = guide.isEmpty ? nil : URL(string: guide)
             }
         }

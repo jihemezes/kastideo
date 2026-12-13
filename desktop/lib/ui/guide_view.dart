@@ -38,6 +38,11 @@ class CategoryChannels extends ChannelFilter {
   final String name;
 }
 
+/// Chaînes du monde (pays couverts par xmltvfr.fr) ayant un programme.
+class WorldChannels extends ChannelFilter {
+  const WorldChannels();
+}
+
 class ThemeChannels extends ChannelFilter {
   const ThemeChannels(this.theme);
   final ContentTheme theme;
@@ -49,6 +54,7 @@ String channelFilterTitle(BuildContext context, ChannelFilter f) => switch (f) {
       RecentChannels() => tr('Récents'),
       CategoryChannels(:final name) => context.library.categoryName(MediaKind.live, name),
       ThemeChannels(:final theme) => theme.label,
+      WorldChannels() => '🌍 ${tr('Chaînes du monde')}',
     };
 
 /// Chaînes d'un filtre ; pour un thème, une version par chaîne (chaînes du thème ou qui le diffusent en ce moment).
@@ -64,9 +70,44 @@ List<MediaItem> channelsFor(BuildContext context, ChannelFilter f, String query)
         for (final g in guide.groups)
           if (g.theme == theme || guide.epg.current(g.epgId)?.theme == theme) g.preferred,
       ],
+    WorldChannels() => guide.worldChannels(),
   };
   final key = query.searchKey;
   return key.isEmpty ? base : base.where((i) => i.searchKey.contains(key)).toList();
+}
+
+/// Bandeau : le guide d'une source n'a pas pu être rechargé (le dernier guide reçu reste affiché).
+class GuideErrorBanner extends StatelessWidget {
+  const GuideErrorBanner({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final guide = context.guide;
+    final failed = context.library.sources.where((s) => s.enabled && s.kind.isIptv && guide.status[s.id]?.error != null).firstOrNull;
+    if (failed == null) return const SizedBox.shrink();
+    final st = guide.status[failed.id]!;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(color: KPalette.orange.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(10)),
+      child: Row(children: [
+        const Icon(Icons.warning_amber_rounded, color: KPalette.orange),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('${tr('Guide non rechargé')} — ${failed.name}', style: kText(13, weight: FontWeight.w600)),
+            Text(st.error!, style: kText(12, color: KPalette.ink54), maxLines: 2, overflow: TextOverflow.ellipsis),
+            if (st.programmes > 0) Text(tr('Le dernier guide reçu reste affiché.'), style: kText(12, color: KPalette.ink54)),
+          ]),
+        ),
+        TextButton(
+          style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+          onPressed: st.loading ? null : () => guide.refreshSource(failed, force: true, manual: true),
+          child: Text(tr('Réessayer')),
+        ),
+      ]),
+    );
+  }
 }
 
 /// Menu de choix du filtre de chaînes.
@@ -80,6 +121,8 @@ Future<ChannelFilter?> pickChannelFilter(BuildContext context, Offset position) 
       PopupMenuItem(value: 'all', child: Text(tr('Toutes les chaînes'), style: kText(13))),
       PopupMenuItem(value: 'fav', child: Text(tr('Favoris'), style: kText(13))),
       PopupMenuItem(value: 'rec', child: Text(tr('Récents'), style: kText(13))),
+      if (context.guide.worldChannels().isNotEmpty)
+        PopupMenuItem(value: 'world', child: Text('🌍 ${tr('Chaînes du monde')}', style: kText(13))),
       const PopupMenuDivider(),
       for (final t in ContentTheme.browsable(showAdult: library.showAdult))
         PopupMenuItem(
@@ -95,6 +138,7 @@ Future<ChannelFilter?> pickChannelFilter(BuildContext context, Offset position) 
   if (choice == 'all') return const AllChannels();
   if (choice == 'fav') return const FavoriteChannels();
   if (choice == 'rec') return const RecentChannels();
+  if (choice == 'world') return const WorldChannels();
   if (choice.startsWith('t:')) return ThemeChannels(ContentTheme.values.byName(choice.substring(2)));
   return CategoryChannels(choice.substring(2));
 }
@@ -290,6 +334,7 @@ class _GuideViewState extends State<GuideView> {
           ];
           return Column(children: [
             _controls(context),
+            const GuideErrorBanner(),
             Divider(height: 1, color: KPalette.separator),
             Expanded(
               child: rows.isEmpty

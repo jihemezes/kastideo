@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
 import '../core/discovery.dart';
+import '../core/guide.dart';
 import '../core/library.dart';
 import '../core/media_servers.dart';
 import '../core/models.dart';
@@ -117,6 +118,21 @@ class _SourceFormState extends State<SourceForm> {
   InputDecoration _field(String label, {String? hint, Widget? suffix}) =>
       InputDecoration(labelText: label, hintText: hint, isDense: true, border: const OutlineInputBorder(), suffixIcon: suffix);
 
+  /// Menu des guides : fournisseur (automatique), xmltvfr.fr et adresses personnelles déjà utilisées.
+  Widget get _guideMenu => PopupMenuButton<String>(
+        tooltip: tr('Choisir un guide…'),
+        icon: const Icon(Icons.arrow_drop_down_circle_outlined, size: 20),
+        color: KPalette.menu,
+        onSelected: (url) => setState(() => _epg.text = url),
+        itemBuilder: (_) => [
+          PopupMenuItem(value: '', child: Text(tr('Guide du fournisseur (automatique)'), style: kText(13))),
+          const PopupMenuDivider(),
+          for (final p in GuideStore.presets) PopupMenuItem(value: p.url, child: Text(p.label, style: kText(13))),
+          if (context.guide.customGuides.isNotEmpty) const PopupMenuDivider(),
+          for (final u in context.guide.customGuides) PopupMenuItem(value: u, child: Text(u, style: kText(12), overflow: TextOverflow.ellipsis)),
+        ],
+      );
+
   Widget get _eye => IconButton(
     tooltip: _showPassword ? tr('Masquer') : tr('Afficher'),
     icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 20),
@@ -136,6 +152,7 @@ class _SourceFormState extends State<SourceForm> {
       _error = null;
     });
     final library = context.library;
+    context.guide.remember(_epg.text);
     try {
       final editing = widget.source;
       if (editing != null) {
@@ -446,7 +463,7 @@ class _SourceFormState extends State<SourceForm> {
     const SizedBox(height: 12),
     TextField(
       controller: _epg,
-      decoration: _field(tr('Guide TV (XMLTV) — facultatif'), hint: tr('Laisser vide : guide indiqué par le fournisseur')),
+      decoration: _field(tr('Guide TV (XMLTV) — facultatif'), hint: tr('Guide du fournisseur (automatique)'), suffix: _guideMenu),
     ),
   ];
 
@@ -466,7 +483,7 @@ class _SourceFormState extends State<SourceForm> {
     const SizedBox(height: 12),
     TextField(
       controller: _epg,
-      decoration: _field(tr('Guide TV (XMLTV) — facultatif'), hint: tr('Laisser vide : guide indiqué par le fournisseur')),
+      decoration: _field(tr('Guide TV (XMLTV) — facultatif'), hint: tr('Guide du fournisseur (automatique)'), suffix: _guideMenu),
     ),
   ];
 

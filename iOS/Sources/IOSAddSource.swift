@@ -219,9 +219,15 @@ struct IOSAddSourceView: View {
             }
 
             if mode.isIPTV {
-                Section("Guide TV (facultatif)") {
-                    TextField("URL XMLTV", text: $epg)
+                Section {
+                    TextField("URL XMLTV", text: $epg, prompt: Text("Guide du fournisseur (automatique)"))
                         .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
+                    GuidePresetMenu(title: String(localized: "Choisir un guide…")) { epg = $0 }
+                        .frame(minHeight: 44)
+                } header: {
+                    Text("Guide TV")
+                } footer: {
+                    Text("Vide : guide envoyé par votre fournisseur. Choisissez un guide xmltvfr.fr ou votre propre adresse pour le remplacer ; la fusion avec un guide complémentaire se règle dans Réglages > Guides TV.")
                 }
             }
 
@@ -318,6 +324,7 @@ struct IOSAddSourceView: View {
         }
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         let epgText = epg.trimmingCharacters(in: .whitespaces)
+        EPGKeys.remember(epgText)
         let source = Source(id: existing?.id ?? UUID(), name: trimmed.isEmpty ? defaultName : trimmed, kind: kind,
                             epgURL: mode.isIPTV && !epgText.isEmpty ? URL(string: epgText) : nil,
                             isEnabled: existing?.isEnabled ?? true, lastRefresh: existing?.lastRefresh)

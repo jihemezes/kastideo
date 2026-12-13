@@ -191,6 +191,14 @@ Der von Ihrem Anbieter bereitgestellte Guide wird im Hintergrund geladen und auf
 
 ## Ersatz-TV-Programm (xmltvfr.fr) {#guide-secours}
 
+**Neu: Einstellungen > TV-Programme** (Mac, iPhone, iPad, Apple TV, Windows, Linux, Android) bündelt alles:
+
+- **den Programmstatus jeder Quelle**: Anzahl der vom Anbieter erhaltenen Sendungen, eventueller Fehler, Taste **Neu laden**;
+- **Mit einem Zusatzprogramm zusammenführen**: standardmäßig xmltvfr.fr **France (~400 Sender)**, oder Komplett, TNT oder eine eigene XMLTV-Adresse. Der Anbieter hat Vorrang; das Zusatzprogramm füllt nur Lücken;
+- **bei einem Fehler** bleibt das zuletzt empfangene Programm erhalten (kommende Sendungen und die letzten 14 Tage für Replay), und ein Hinweis oben im TV-Programm nennt die Ursache, mit **Erneut versuchen**.
+
+In den Einstellungen einer Quelle kann das XMLTV-Feld leer bleiben (**Programm des Anbieters, automatisch**); das Menü **Wählen** bietet auch die Programme von xmltvfr.fr und Ihre bereits verwendeten eigenen Adressen an, um das Programm des Anbieters zu **ersetzen**.
+
 <!--mac-->
 Der Guide Ihres Anbieters kann unvollständig oder vorübergehend leer sein. Kastideo ergänzt ihn mit einem kostenlosen **Ersatz-Guide** von **xmltvfr.fr** (standardmäßig der Guide „Komplett“: etwa 785 französische und ausländische Sender, 5 Tage, täglich aktualisiert):
 
@@ -453,6 +461,8 @@ Seitenleiste > **Themen**: **Gerade jetzt**, **Heute Abend** (20–23 Uhr) oder 
 <!--/pc-->
 
 ## Weltsender (iptv-org) {#chaines-du-monde}
+
+**TV-Programm**: Französische, belgische, Schweizer, luxemburgische und monegassische Sender erhalten ihr Programm (xmltvfr.fr, gleiche Kennungen wie iptv-org, sonst das Programm desselben Senders in Ihrem Abo). Jeder Sender zeigt **Jetzt** mit Fortschrittsbalken und **Danach**; tippen Sie auf die Programmzeile, um die **Details** zu öffnen (Apple TV: lange drücken > **Laufende Sendung**). Im **TV-Programm** zeigt der Eintrag **🌍 Weltsender** sie im Raster.
 
 Kastideo kann Tausende kostenlose Sender aus aller Welt anzeigen, aus der freien Datenbank **iptv-org** (ein Open-Source-Projekt, das Streams sammelt, die die Sender selbst öffentlich verbreiten). Kastideo stellt keine Streams bereit und hostet keine.
 

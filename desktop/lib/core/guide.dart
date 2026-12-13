@@ -14,6 +14,7 @@ import 'library.dart';
 import 'log.dart';
 import 'models.dart';
 import 'themes.dart';
+import 'world_tv.dart';
 import 'xtream.dart';
 
 /// Guide de secours proposé (xmltvfr.fr).
@@ -46,7 +47,7 @@ class GuideStore extends ChangeNotifier {
   GuideStore(this.library);
   final LibraryStore library;
 
-  static const defaultFallbackUrl = 'https://xmltvfr.fr/xmltv/xmltv.xml.gz';
+  static const defaultFallbackUrl = 'https://xmltvfr.fr/xmltv/xmltv_fr.xml.gz';
   static const presets = [
     GuidePreset('xmltvfr.fr — Complet (~785 chaînes)', 'https://xmltvfr.fr/xmltv/xmltv.xml.gz'),
     GuidePreset('xmltvfr.fr — France (~400 chaînes)', 'https://xmltvfr.fr/xmltv/xmltv_fr.xml.gz'),
@@ -109,6 +110,27 @@ class GuideStore extends ChangeNotifier {
   Timer? _ticker;
 
   bool get fallbackEnabled => _prefs.getBool('epg.fallback.enabled') ?? true;
+
+  /// Adresses XMLTV personnelles déjà saisies (les plus récentes d'abord), proposées dans les menus de guides.
+  List<String> get customGuides => _started ? (_prefs.getStringList('epg.customGuides') ?? const []) : const [];
+
+  /// Mémorise une adresse personnelle (ni vide ni déjà proposée par xmltvfr.fr) ; 8 au plus.
+  void remember(String? text) {
+    final url = (text ?? '').trim();
+    if (!_started || !url.toLowerCase().startsWith('http') || presets.any((p) => p.url == url)) return;
+    final list = [url, ...customGuides.where((u) => u != url)].take(8).toList();
+    _prefs.setStringList('epg.customGuides', list);
+  }
+
+  /// Rubrique « Chaînes du monde » de la grille : chaînes du monde ayant un programme (pays courant d'abord).
+  List<MediaItem> worldChannels() {
+    final world = WorldTv.shared;
+    final list = [for (final i in world.guideItems) if (epg.hasProgrammes(i.epgId)) i];
+    list.sort((a, b) => (a.country == world.country) != (b.country == world.country)
+        ? (a.country == world.country ? -1 : 1)
+        : a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    return list;
+  }
   String get fallbackUrlText {
     final text = _prefs.getString('epg.fallback.url') ?? '';
     return text.isEmpty ? defaultFallbackUrl : text;
@@ -150,6 +172,8 @@ class GuideStore extends ChangeNotifier {
     _started = true;
     library.onSourceRefreshed = (source) => refreshSource(source, force: true);
     library.addListener(_libraryChanged);
+    WorldTv.shared.addListener(_worldChanged);
+    _worldCount = WorldTv.shared.guideItems.length;
     await _rebuild();
     unawaited(_refreshStale());
     _ticker = Timer.periodic(const Duration(hours: 1), (_) => _refreshStale());
@@ -160,6 +184,17 @@ class GuideStore extends ChangeNotifier {
     _ticker?.cancel();
     library.removeListener(_libraryChanged);
     super.dispose();
+  }
+
+  /// Chaînes du monde activées, désactivées ou rechargées : nouveau rapprochement et guide de secours si besoin.
+  int _worldCount = -1;
+  void _worldChanged() {
+    if (!_started) return;
+    final count = WorldTv.shared.guideItems.length;
+    if (count == _worldCount) return;
+    _worldCount = count;
+    _rebuild();
+    if (count > 0) refreshFallback();
   }
 
   void _libraryChanged() {
@@ -288,7 +323,8 @@ class GuideStore extends ChangeNotifier {
 
   /// Télécharge le guide de secours s'il est activé et date de plus de 12 h (ou sur demande).
   Future<void> refreshFallback({bool force = false}) async {
-    if (!_started || !fallbackEnabled || fallbackStatus.loading) return;
+    // Le guide de secours sert aussi aux chaînes du monde, même quand la fusion avec l'abonnement est coupée.
+    if (!_started || !(fallbackEnabled || WorldTv.shared.enabled) || fallbackStatus.loading) return;
     final url = fallbackUrlText;
     if (!url.startsWith('http')) return;
     final updated = fallbackStatus.updated;
@@ -359,13 +395,20 @@ class GuideStore extends ChangeNotifier {
     if (!_started) return;
     _liveGeneration = library.liveGeneration;
     final generation = ++_generation;
+    // Le dernier guide reçu reste affiché quand un rechargement échoue ; seuls les programmes sortis de la fenêtre du
+    // replay (14 jours au plus) sont retirés.
+    final oldest = DateTime.now().subtract(Duration(days: (library.settings?.replayGuideDays ?? 1) < 1 ? 1 : library.settings!.replayGuideDays));
     final provider = <Programme>[
-      for (final source in library.sources.where((s) => s.enabled)) ...?_bySource[source.id],
+      for (final source in library.sources.where((s) => s.enabled))
+        for (final p in _bySource[source.id] ?? const <Programme>[])
+          if (p.stop.isAfter(oldest)) p,
     ];
+    final world = WorldTv.shared.guideItems;
+    final merge = fallbackEnabled;
     final allLive = library.items(MediaKind.live);
     final live = [for (final i in allLive) if (!ChannelMatcher.isSeparator(i.name)) i];
     final separators = allLive.length - live.length;
-    final fallback = fallbackEnabled ? _fallback : const <Programme>[];
+    final fallback = merge || world.isNotEmpty ? _fallback : const <Programme>[];
     final channels = _fallbackChannels;
     final overrides = Map.of(themeOverrides);
     final result = await Isolate.run(() {
@@ -393,7 +436,7 @@ class GuideStore extends ChangeNotifier {
           if (index.hasProgrammes(key)) {
             code = 0;
           } else {
-            final id = matcher?.match(item.name, key.startsWith('auto:') ? null : key);
+            final id = merge ? matcher?.match(item.name, key.startsWith('auto:') ? null : key) : null;
             final list = id == null ? null : byChannel[id];
             if (list != null && list.isNotEmpty) {
               matched++;
@@ -410,6 +453,35 @@ class GuideStore extends ChangeNotifier {
         if (code == 2) none++;
       }
       if (extra.isNotEmpty) index.merge(extra);
+      // Chaînes du monde : guide propre (fournisseur s'il a le même identifiant, sinon secours), sinon le programme de la
+      // même chaîne dans l'abonnement (TF1 du monde ← TF1 FHD de l'abonnement).
+      final byVariant = <String, String>{};
+      for (final item in live) {
+        final key = guideKey(item);
+        if (!index.hasProgrammes(key)) continue;
+        final v = ChannelMatcher.variantKey(item.name);
+        if (v.isNotEmpty) byVariant.putIfAbsent(v, () => key);
+      }
+      final worldExtra = <Programme>[];
+      final worldSeen = <String>{};
+      var worldMatched = 0;
+      for (final item in world) {
+        final key = item.epgId ?? '';
+        if (key.isEmpty || !worldSeen.add(key.toLowerCase())) continue;
+        if (index.hasProgrammes(key)) {
+          worldMatched++;
+          continue;
+        }
+        var list = const <Programme>[];
+        final id = matcher?.match(item.name, key);
+        if (id != null) list = byChannel[id] ?? const [];
+        final donor = byVariant[ChannelMatcher.variantKey(item.name)];
+        if (list.isEmpty && donor != null) list = index.programmes(donor);
+        if (list.isEmpty) continue;
+        worldMatched++;
+        worldExtra.addAll(list.map((p) => p.withChannel(key)));
+      }
+      if (worldExtra.isNotEmpty) index.merge(worldExtra);
       final built = LiveChannelGroup.build(live, index, overrides);
       // Couverture finale : une version (4K, FHD…) sans programme propre reprend celui d'une autre version de la chaîne.
       final guideOf = <String, String?>{for (final g in built) for (final v in g.variants) v.id: g.epgId};
@@ -430,7 +502,8 @@ class GuideStore extends ChangeNotifier {
           if (frenchSamples.length < 8) frenchSamples.add('${item.name} [${guideKey(item)}]');
         }
       }
-      return (index, matched, built, (live.length, fromProvider, none, auto, samples), (french, frenchNone, inherited, withGuide, frenchSamples));
+      return (index, matched, built, (live.length, fromProvider, none, auto, samples), (french, frenchNone, inherited, withGuide, frenchSamples),
+          (worldMatched, worldSeen.length));
     });
     if (generation != _generation) return;
     epg = result.$1;
@@ -443,6 +516,7 @@ class GuideStore extends ChangeNotifier {
         '$inherited reprenant le programme d\'une autre version (4K, FHD…), ${total - withGuide} sans programme');
     if (auto > 0) cover.write(' (dont $auto sans identifiant de guide, rapprochées par leur nom)');
     if (separators > 0) cover.write(' ; $separators séparateur(s) de catégorie ignoré(s)');
+    if (result.$6.$2 > 0) cover.write(' ; chaînes du monde : ${result.$6.$1} sur ${result.$6.$2} avec programme');
     if (isLoading) cover.write(' — guide en cours de chargement');
     final summary = cover.toString();
     if (summary != _lastCoverage) {

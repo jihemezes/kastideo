@@ -112,6 +112,8 @@ public struct WorldChannel: Codable, Sendable, Hashable, Identifiable {
         var item = MediaItem(id: itemID, sourceID: WorldCatalog.sourceID, kind: .live, name: n,
                              group: countryName ?? c, logoURL: o.flatMap(URL.init(string:)), streamURL: url)
         item.country = c
+        // Les identifiants iptv-org (TF1.fr, France2.fr…) sont aussi ceux de xmltvfr.fr : le guide se rapproche directement.
+        item.epgID = i
         return item
     }
 }

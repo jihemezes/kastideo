@@ -266,10 +266,17 @@ struct WorldChannelCard: View {
     let action: () -> Void
 
     @Environment(LibraryStore.self) private var store
+    #if os(iOS)
+    @Environment(IOSUI.self) private var ui
+    #endif
+    @State private var popover: Programme?
     private let world = WorldStore.shared
 
     var body: some View {
         let favorite = store.isFavorite(channel.itemID)
+        let current = store.epg.current(for: channel.i)
+        let next = store.epg.upcoming(for: channel.i, after: current?.stop ?? Date(), limit: 1).first
+        VStack(alignment: .leading, spacing: 8) {
         HStack(spacing: 12) {
             Button(action: action) {
                 HStack(spacing: 12) {
@@ -298,6 +305,37 @@ struct WorldChannelCard: View {
             .buttonStyle(.plain)
             .help(favorite ? String(localized: "Retirer des favoris") : String(localized: "Ajouter aux favoris du Direct"))
         }
+            if let current {
+                // En ce moment / À suivre (guide xmltvfr.fr ou guide de l'abonnement) ; touché : fiche du programme.
+                Button { open(current) } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 6) {
+                            Text(current.start.formatted(date: .omitted, time: .shortened)).monospacedDigit().foregroundStyle(.secondary)
+                            Text(current.title).fontWeight(.medium).lineLimit(1)
+                        }
+                        ProgressView(value: current.progress()).tint(.orange)
+                        if let next {
+                            HStack(spacing: 6) {
+                                Text(next.start.formatted(date: .omitted, time: .shortened)).monospacedDigit()
+                                Text(next.title).lineLimit(1)
+                            }
+                            .foregroundStyle(.secondary)
+                        }
+                    }
+                    .font(.caption)
+                    .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                #if os(macOS)
+                .popover(item: $popover) { programme in
+                    if let item = world.mediaItem(channel) {
+                        GuideProgrammePopover(item: item, programme: programme) { popover = nil }
+                    }
+                }
+                #endif
+            }
+        }
         .padding(10)
         .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
         .opacity(world.live(channel) == .offline ? 0.5 : 1)
@@ -306,6 +344,14 @@ struct WorldChannelCard: View {
                 world.toggleFavorite(channel, in: store)
             }
         }
+    }
+
+    private func open(_ programme: Programme) {
+        #if os(iOS)
+        if let item = world.mediaItem(channel) { ui.programme = ProgrammeRef(channel: item, programme: programme) }
+        #else
+        popover = programme
+        #endif
     }
 
     private var subtitle: String {

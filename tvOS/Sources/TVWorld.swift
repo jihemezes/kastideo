@@ -9,6 +9,7 @@ struct TVWorldView: View {
     @Environment(TVUI.self) private var ui
     private let world = WorldStore.shared
     private let model = WorldBrowserModel.shared
+    @State private var programme: Programme?
 
     var body: some View {
         Group {
@@ -29,6 +30,9 @@ struct TVWorldView: View {
             }
         }
         .task { if !world.isLoaded { await world.refresh() } }
+        .sheet(item: $programme) { p in
+            TVWorldProgrammeSheet(programme: p, channel: world.channels.first { $0.i.lowercased() == p.channel.lowercased() }?.n ?? "")
+        }
     }
 
     private var content: some View {
@@ -123,8 +127,22 @@ struct TVWorldView: View {
                         TVMarqueeText(channel.n, font: .system(size: 26, weight: .semibold))
                         if favorite { Image(systemName: "star.fill").foregroundStyle(TVBrand.orange) }
                     }
-                    Text(channel.categories.prefix(2).map(world.categoryLabel).joined(separator: " · "))
-                        .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    if let current = store.epg.current(for: channel.i) {
+                        // En ce moment / À suivre (guide xmltvfr.fr ou guide de l'abonnement).
+                        HStack(spacing: 8) {
+                            Text(current.start.formatted(date: .omitted, time: .shortened)).monospacedDigit().foregroundStyle(.secondary)
+                            Text(current.title).lineLimit(1)
+                        }
+                        .font(.callout)
+                        ProgressView(value: current.progress()).tint(TVBrand.orange).frame(maxWidth: 360)
+                        if let next = store.epg.upcoming(for: channel.i, after: current.stop, limit: 1).first {
+                            Text("\(next.start.formatted(date: .omitted, time: .shortened))  \(next.title)")
+                                .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                    } else {
+                        Text(channel.categories.prefix(2).map(world.categoryLabel).joined(separator: " · "))
+                            .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    }
                 }
                 Spacer(minLength: 0)
             }
@@ -138,7 +156,31 @@ struct TVWorldView: View {
             Button(favorite ? String(localized: "Retirer des favoris") : String(localized: "Ajouter aux favoris du Direct")) {
                 world.toggleFavorite(channel, in: store)
             }
+            if let current = store.epg.current(for: channel.i) {
+                Button("Programme en cours") { programme = current }
+            }
         }
+    }
+}
+
+/// Fiche d'un programme d'une chaîne du monde (appui long > Programme en cours).
+struct TVWorldProgrammeSheet: View {
+    let programme: Programme
+    let channel: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text(channel).font(.headline).foregroundStyle(.secondary)
+            Text(programme.title).font(.title2.weight(.bold))
+            Text("\(programme.start.formatted(date: .abbreviated, time: .shortened)) – \(programme.stop.formatted(date: .omitted, time: .shortened))")
+                .foregroundStyle(.secondary)
+            if let category = programme.category { Text(category).font(.callout) }
+            if let desc = programme.desc, !desc.isEmpty {
+                ScrollView { Text(desc).font(.body) }
+            }
+        }
+        .padding(60)
+        .frame(maxWidth: 1200, alignment: .leading)
     }
 }
 

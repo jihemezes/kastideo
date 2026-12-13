@@ -106,6 +106,7 @@ struct IOSSettingsView: View {
                         Text("La tuile « Chaînes du monde » apparaît à l'accueil quand la source est activée.")
                     }
                     IOSActiveSourceSection()
+                    EPGFallbackSettingsSection()
                     IOSGallerySettingsSection()
 
                     IOSOrganisationSection()

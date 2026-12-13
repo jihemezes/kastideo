@@ -1356,6 +1356,30 @@ class _GuideSectionState extends State<_GuideSection> {
     super.dispose();
   }
 
+  /// État du guide d'une source : programmes reçus, erreur éventuelle, bouton Recharger.
+  Widget _sourceGuideRow(GuideStore guide, Source source) {
+    final st = guide.status[source.id];
+    final count = st?.programmes ?? 0;
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(source.name, style: kText(13, weight: FontWeight.w600)),
+            if (st?.error != null) Text(st!.error!, style: kText(12, color: KPalette.orange)),
+            Text(count > 0 ? '$count ${tr('programmes (guide du fournisseur)')}' : tr('Aucun programme du fournisseur'),
+                style: kText(12, color: KPalette.ink54)),
+          ]),
+        ),
+        if (st?.loading ?? false) const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+        TextButton(
+          onPressed: (st?.loading ?? false) ? null : () => guide.refreshSource(source, force: true, manual: true),
+          child: Text(tr('Recharger')),
+        ),
+      ]),
+    );
+  }
+
   String _ago(DateTime date) {
     final d = DateTime.now().difference(date);
     if (d.inMinutes < 1) return tr('à l\'instant');
@@ -1395,13 +1419,14 @@ class _GuideSectionState extends State<_GuideSection> {
             ),
           ]),
           const SizedBox(height: 6),
+          for (final source in context.library.sources.where((s) => s.enabled && s.kind.isIptv)) _sourceGuideRow(guide, source),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(tr('Compléter le guide du fournisseur avec un guide de secours'), style: kText(14)),
+            title: Text(tr('Fusionner avec un guide complémentaire'), style: kText(14)),
             value: guide.fallbackEnabled,
             onChanged: guide.setFallbackEnabled,
           ),
-          if (guide.fallbackEnabled) ...[
+          if (guide.fallbackEnabled || WorldTv.shared.enabled) ...[
             Row(children: [
               Expanded(
                 child: TextField(
@@ -1412,7 +1437,10 @@ class _GuideSectionState extends State<_GuideSection> {
                     border: const OutlineInputBorder(),
                     labelText: tr('Adresse du guide (XMLTV, .xml ou .xml.gz)'),
                   ),
-                  onSubmitted: guide.setFallbackUrl,
+                  onSubmitted: (url) {
+                    guide.remember(url);
+                    guide.setFallbackUrl(url);
+                  },
                 ),
               ),
               const SizedBox(width: 8),
@@ -1421,10 +1449,13 @@ class _GuideSectionState extends State<_GuideSection> {
                 color: KPalette.menu,
                 onSelected: (url) {
                   _url.text = url;
+                  guide.remember(url);
                   guide.setFallbackUrl(url);
                 },
                 itemBuilder: (_) => [
                   for (final p in GuideStore.presets) PopupMenuItem(value: p.url, child: Text(p.label, style: kText(13))),
+                  if (guide.customGuides.isNotEmpty) const PopupMenuDivider(),
+                  for (final u in guide.customGuides) PopupMenuItem(value: u, child: Text(u, style: kText(12), overflow: TextOverflow.ellipsis)),
                 ],
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -1441,8 +1472,7 @@ class _GuideSectionState extends State<_GuideSection> {
               ),
             ]),
           ],
-          _caption(tr('Les chaînes sans programme dans le guide de votre fournisseur sont complétées automatiquement, en les rapprochant '
-              'par leur nom (« |FR| TF1 FHD » → TF1). Guide gratuit et communautaire de xmltvfr.fr, mis à jour chaque jour, rechargé toutes les 12 heures.')),
+          _caption(tr('Le guide de votre fournisseur reste prioritaire : le guide complémentaire remplit seulement les chaînes qui n\'ont pas de programme, en les rapprochant par leur nom (« |FR| TF1 FHD » → TF1). Il donne aussi leur programme aux chaînes du monde françaises, belges et suisses. Guide gratuit et communautaire de xmltvfr.fr, rechargé toutes les 12 heures. En cas d\'échec, le dernier guide reçu est conservé.')),
         ]);
       },
     );

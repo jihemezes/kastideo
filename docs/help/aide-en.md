@@ -191,6 +191,14 @@ The guide provided by your provider loads in the background and is kept on disk.
 
 ## Backup TV guide (xmltvfr.fr) {#guide-secours}
 
+**New: Settings > TV guides** (Mac, iPhone, iPad, Apple TV, Windows, Linux, Android) brings everything together:
+
+- **the guide status of each source**: number of programmes received from the provider, any error, **Reload** button;
+- **Merge with an additional guide**: xmltvfr.fr **France (~400 channels)** by default, or Complete, TNT, or your own XMLTV address. The provider takes priority; the additional guide only fills the gaps;
+- **if a download fails**, the last guide received is kept (upcoming programmes and the past 14 days for replay) and a banner at the top of the TV guide shows the cause, with **Try again**.
+
+In a source's settings, the XMLTV field can stay empty (**provider's guide, automatic**); the **Choose** menu also offers the xmltvfr.fr guides and your personal addresses already used, to **replace** the provider's guide.
+
 <!--mac-->
 Your provider's guide can be incomplete or temporarily empty. Kastideo completes it with a free **backup guide** from **xmltvfr.fr** (“Complete” guide by default: about 785 French and foreign channels, 5 days, updated daily):
 
@@ -453,6 +461,8 @@ Sidebar > **Themes**: **Right now**, **Tonight** (8–11 pm) or **Channels**, fi
 <!--/pc-->
 
 ## World channels (iptv-org) {#chaines-du-monde}
+
+**TV programme**: French, Belgian, Swiss, Luxembourg and Monaco channels get their programme (xmltvfr.fr guide, same identifiers as iptv-org, or otherwise the programme of the same channel in your subscription). Each channel shows **Now** with a progress bar and **Next**; tap the programme line to open its **details** (on Apple TV: long press > **Current programme**). In the **TV guide**, the **🌍 World channels** entry places them in the grid.
 
 Kastideo can show thousands of free channels from around the world, taken from the open **iptv-org** database (an open-source project listing streams that channels broadcast publicly themselves). Kastideo neither provides nor hosts any stream.
 

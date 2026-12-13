@@ -193,6 +193,14 @@ Le guide indiqué par le fournisseur est chargé en arrière-plan et gardé sur 
 
 ## Guide TV de secours (xmltvfr.fr) {#guide-secours}
 
+**Nouveau : Réglages > Guides TV** (Mac, iPhone, iPad, Apple TV, Windows, Linux, Android) rassemble tout :
+
+- **l'état du guide de chaque source** : nombre de programmes reçus du fournisseur, erreur éventuelle, bouton **Recharger** ;
+- **Fusionner avec un guide complémentaire** : xmltvfr.fr **France (~400 chaînes)** par défaut, ou Complet, TNT, ou votre propre adresse XMLTV. Le fournisseur reste prioritaire, le guide complémentaire ne remplit que les trous ;
+- **en cas d'échec**, le dernier guide reçu est conservé (programmes à venir et 14 jours passés pour le replay) et un bandeau en haut du Guide TV indique la cause, avec **Réessayer**.
+
+Dans la fiche d'une source, le champ du guide XMLTV peut rester vide (**guide du fournisseur, automatique**) ; le menu **Choisir** propose aussi les guides xmltvfr.fr et vos adresses personnelles déjà utilisées, pour **remplacer** le guide du fournisseur.
+
 <!--mac-->
 Le guide de votre fournisseur peut être incomplet ou momentanément vide. Kastideo le complète avec un **guide de secours** gratuit, celui de **xmltvfr.fr** (guide « Complet » par défaut : environ 785 chaînes françaises et étrangères, 5 jours, mis à jour chaque jour) :
 
@@ -453,6 +461,8 @@ Barre latérale > **Thèmes** : **En ce moment**, **Ce soir** (20 h – 23 h) ou
 <!--/pc-->
 
 ## Chaînes du monde (iptv-org) {#chaines-du-monde}
+
+**Programme TV** : les chaînes françaises, belges, suisses, luxembourgeoises et monégasques reçoivent leur programme (guide xmltvfr.fr, mêmes identifiants qu'iptv-org, ou à défaut le programme de la même chaîne dans votre abonnement). Chaque chaîne affiche **En ce moment** avec une barre de progression et **À suivre** ; touchez la ligne du programme pour ouvrir sa **fiche** (sur Apple TV : appui long > **Programme en cours**). Dans le **Guide TV**, la rubrique **🌍 Chaînes du monde** les place dans la grille.
 
 Kastideo peut afficher des milliers de chaînes gratuites du monde entier, tirées de la base libre **iptv-org** (projet open source qui recense les flux diffusés publiquement par les chaînes elles-mêmes). Kastideo ne fournit ni n'héberge aucun flux.
 

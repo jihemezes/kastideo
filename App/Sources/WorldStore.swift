@@ -22,7 +22,13 @@ final class WorldStore {
 
     private static let maxAge: TimeInterval = 24 * 3600
 
-    var enabled: Bool { didSet { UserDefaults.standard.set(enabled, forKey: Keys.enabled); if enabled, !isLoaded { Task { await refresh() } } } }
+    var enabled: Bool {
+        didSet {
+            UserDefaults.standard.set(enabled, forKey: Keys.enabled)
+            if enabled, !isLoaded { Task { await refresh() } }
+            NotificationCenter.default.post(name: .kastideoWorldChanged, object: nil)
+        }
+    }
     var showOffline: Bool { didSet { UserDefaults.standard.set(showOffline, forKey: Keys.showOffline) } }
     var checkOnDevice: Bool { didSet { UserDefaults.standard.set(checkOnDevice, forKey: Keys.checkOnDevice) } }
     /// Dernier pays ouvert (France par défaut).
@@ -127,6 +133,33 @@ final class WorldStore {
         categoryNames = catalog.categoryNames
         languageNames = catalog.languages ?? [:]
         generated = catalog.generatedDate
+        NotificationCenter.default.post(name: .kastideoWorldChanged, object: nil)
+    }
+
+    /// Pays couverts par les guides xmltvfr.fr : leurs chaînes du monde reçoivent un programme TV.
+    static let guideCountries: Set<String> = ["FR", "BE", "CH", "LU", "MC"]
+
+    /// Chaînes du monde à rapprocher du guide TV (pays francophones couverts par xmltvfr.fr).
+    var guideItems: [MediaItem] {
+        guard enabled else { return [] }
+        return channels.filter { Self.guideCountries.contains($0.c) && !$0.isAdult }.compactMap(mediaItem)
+    }
+
+    /// Catégorie spéciale de la grille du Guide TV qui affiche les chaînes du monde (Mac, iPhone/iPad, Apple TV).
+    static var guideCategory: String { "🌍 " + String(localized: "Chaînes du monde") }
+
+    /// Rubrique à proposer dans le guide : chaînes du monde activées et au moins une avec programme.
+    func showsGuideCategory(epg: EPGIndex) -> Bool { enabled && guideItems.contains { epg.hasProgrammes(for: $0.epgID) } }
+
+    /// Chaînes du monde ayant un programme, pour la grille du guide (pays courant d'abord).
+    func guideChannels(epg: EPGIndex) -> [MediaItem] {
+        let current = country
+        return guideItems
+            .filter { epg.hasProgrammes(for: $0.epgID) }
+            .sorted { a, b in
+                if (a.country == current) != (b.country == current) { return a.country == current }
+                return a.name.localizedCaseInsensitiveCompare(b.name) == .orderedAscending
+            }
     }
 
     // MARK: Affichage
@@ -427,4 +460,9 @@ struct WorldLiveDot: View {
                   : state == .offline ? String(localized: "Hors ligne") : String(localized: "Non testée"))
             #endif
     }
+}
+
+extension Notification.Name {
+    /// Chaînes du monde activées, désactivées ou rechargées (le guide TV doit les rapprocher à nouveau).
+    static let kastideoWorldChanged = Notification.Name("kastideo.world.changed")
 }

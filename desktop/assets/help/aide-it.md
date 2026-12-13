@@ -191,6 +191,14 @@ La guida fornita dal tuo fornitore viene caricata in background e conservata su 
 
 ## Guida TV di riserva (xmltvfr.fr) {#guide-secours}
 
+**Novità: Impostazioni > Guide TV** (Mac, iPhone, iPad, Apple TV, Windows, Linux, Android) riunisce tutto:
+
+- **lo stato della guida di ogni sorgente**: numero di programmi ricevuti dal fornitore, eventuale errore, pulsante **Ricarica**;
+- **Unisci a una guida complementare**: xmltvfr.fr **France (~400 canali)** per impostazione predefinita, oppure Completa, TNT o un tuo indirizzo XMLTV. Il fornitore ha la priorità; la guida complementare riempie solo i vuoti;
+- **in caso di errore**, si conserva l'ultima guida ricevuta (programmi futuri e 14 giorni passati per il replay) e un avviso in cima alla Guida TV ne indica la causa, con **Riprova**.
+
+Nella scheda di una sorgente, il campo XMLTV può restare vuoto (**guida del fornitore, automatica**); il menu **Scegli** propone anche le guide xmltvfr.fr e i tuoi indirizzi già usati, per **sostituire** la guida del fornitore.
+
 <!--mac-->
 La guida del tuo fornitore può essere incompleta o temporaneamente vuota. Kastideo la completa con una **guida di riserva** gratuita di **xmltvfr.fr** (guida «Completa» per impostazione predefinita: circa 785 canali francesi e stranieri, 5 giorni, aggiornata ogni giorno):
 
@@ -453,6 +461,8 @@ Barra laterale > **Temi**: **In questo momento**, **Stasera** (20–23) o **Cana
 <!--/pc-->
 
 ## Canali del mondo (iptv-org) {#chaines-du-monde}
+
+**Programma TV**: i canali francesi, belgi, svizzeri, lussemburghesi e monegaschi ricevono il loro programma (guida xmltvfr.fr, stessi identificativi di iptv-org, altrimenti il programma dello stesso canale nel tuo abbonamento). Ogni canale mostra **Ora** con una barra di avanzamento e **A seguire**; tocca la riga del programma per aprirne la **scheda** (su Apple TV: pressione prolungata > **Programma in corso**). Nella **Guida TV**, la voce **🌍 Canali del mondo** li mostra nella griglia.
 
 Kastideo può mostrare migliaia di canali gratuiti da tutto il mondo, presi dal database libero **iptv-org** (progetto open source che raccoglie i flussi trasmessi pubblicamente dai canali stessi). Kastideo non fornisce né ospita alcun flusso.
 

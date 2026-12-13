@@ -341,6 +341,13 @@ final class LibraryStore {
         fallbackStatus.updated = defaults.object(forKey: EPGKeys.fallbackDate) as? Date
         rebuildIndex()
         startEPGTicker()
+        NotificationCenter.default.addObserver(forName: .kastideoWorldChanged, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in
+                guard let self else { return }
+                self.rebuildEPG()
+                await self.refreshFallbackEPG(force: false)
+            }
+        }
 
         let staleLimit = Date().addingTimeInterval(-6 * 3600)
         for source in sources where source.isEnabled {
@@ -620,7 +627,8 @@ final class LibraryStore {
 
     /// Télécharge le guide de secours s'il est activé et date de plus de 12 h (ou sur demande).
     func refreshFallbackEPG(force: Bool) async {
-        guard EPGKeys.fallbackEnabled, let url = EPGKeys.fallbackURL, !fallbackStatus.isLoading else { return }
+        // Le guide de secours sert aussi aux chaînes du monde, même quand la fusion avec l'abonnement est coupée.
+        guard EPGKeys.fallbackEnabled || WorldCatalog.isEnabled, let url = EPGKeys.fallbackURL, !fallbackStatus.isLoading else { return }
         if !force, let updated = fallbackStatus.updated, Date().timeIntervalSince(updated) < 12 * 3600,
            !fallbackProgrammes.isEmpty {
             let hours = Int(Date().timeIntervalSince(updated) / 3600)
@@ -1052,8 +1060,11 @@ final class LibraryStore {
     private func rebuildEPG() {
         var programmes: [Programme] = []
         var counts: [UUID: Int] = [:]
+        // On garde le dernier guide reçu même si un rechargement échoue, en ne retirant que ce qui sort de la fenêtre
+        // du replay (14 jours au plus).
+        let oldest = Date().addingTimeInterval(-Double(max(ReplaySettings.guideDays, 1)) * 86400)
         for source in sources where source.isEnabled && (activeSource == nil || !source.kind.isIPTV || source.id == activeSource?.id) {
-            let list = epgBySource[source.id] ?? []
+            let list = (epgBySource[source.id] ?? []).filter { $0.stop > oldest }
             counts[source.id] = list.count
             programmes += list
         }
@@ -1061,11 +1072,13 @@ final class LibraryStore {
         epgGeneration += 1
         let generation = epgGeneration
         let live = itemsByKind[.live] ?? []
-        let fallback = EPGKeys.fallbackEnabled ? fallbackProgrammes : []
+        let world = WorldStore.shared.guideItems
+        let merge = EPGKeys.fallbackEnabled
+        let fallback = (merge || !world.isEmpty) ? fallbackProgrammes : []
         let channels = fallbackChannels
         Task {
             let result = await Task.detached(priority: .userInitiated) {
-                Self.buildEPG(provider: programmes, live: live, fallback: fallback, channels: channels)
+                Self.buildEPG(provider: programmes, live: live, fallback: fallback, channels: channels, merge: merge, world: world)
             }.value
             guard generation == self.epgGeneration else { return }
             self.epg = result.index
@@ -1076,6 +1089,7 @@ final class LibraryStore {
             cover += "\(result.matched) complétée(s) par le secours, \(c.inherited) reprenant le programme d'une autre version (4K, FHD…), "
             cover += "\(c.none) sans programme"
             if c.auto > 0 { cover += " (dont \(c.auto) sans identifiant de guide, rapprochées par leur nom)" }
+            if result.world.total > 0 { cover += " ; chaînes du monde : \(result.world.matched) sur \(result.world.total) avec programme" }
             if c.separators > 0 { cover += " ; \(c.separators) séparateur(s) de catégorie ignoré(s)" }
             PlaybackLog.shared.note(cover, topic: .guide)
             PlaybackLog.shared.note("Guide : chaînes françaises — \(c.french - c.frenchNone) avec programme sur \(c.french) (\(c.frenchNone) sans programme)",
@@ -1153,8 +1167,11 @@ final class LibraryStore {
         var sampleUnmatched: [String] = []
     }
 
+    /// `merge` : le guide de secours complète les chaînes de l'abonnement ; `world` : chaînes du monde à rapprocher
+    /// (toujours, par identifiant puis par nom ; à défaut elles reprennent le programme de la même chaîne de l'abonnement).
     nonisolated static func buildEPG(provider: [Programme], live allLive: [MediaItem], fallback: [Programme],
-                                     channels: [XMLTVChannel]) -> (index: EPGIndex, matched: Int, coverage: EPGCoverage) {
+                                     channels: [XMLTVChannel], merge: Bool = true, world: [MediaItem] = [])
+        -> (index: EPGIndex, matched: Int, coverage: EPGCoverage, world: (matched: Int, total: Int)) {
         var index = EPGIndex(programmes: provider)
         var coverage = EPGCoverage()
         // Les séparateurs de catégories (« ♣♦♣---|FR| FRANCE FHD |FR|---♣♦♣ ») ne sont pas de vraies chaînes.
@@ -1172,7 +1189,7 @@ final class LibraryStore {
             let lower = key.lowercased()
             if outcome[lower] != nil { continue }
             if index.hasProgrammes(for: key) { outcome[lower] = 0; continue }
-            if let matcher, !fallback.isEmpty,
+            if merge, let matcher, !fallback.isEmpty,
                let id = matcher.match(name: item.name, epgID: key.hasPrefix("auto:") ? nil : key),
                let list = byChannel[id], !list.isEmpty {
                 matched += 1
@@ -1227,7 +1244,32 @@ final class LibraryStore {
                 }
             }
         }
-        return (index, matched, coverage)
+        // Chaînes du monde : guide propre (fournisseur s'il a le même identifiant, sinon secours), sinon le programme de
+        // la même chaîne dans l'abonnement (TF1 du monde ← TF1 FHD de l'abonnement).
+        var worldMatched = 0
+        var worldExtra: [Programme] = []
+        var byVariant: [String: String] = [:]
+        for item in live where index.hasProgrammes(for: item.epgID) {
+            let key = ChannelMatcher.variantKey(item.name)
+            if !key.isEmpty, byVariant[key] == nil, let id = item.epgID { byVariant[key] = id }
+        }
+        var seen = Set<String>()
+        for item in world {
+            guard let key = item.epgID, !key.isEmpty, seen.insert(key.lowercased()).inserted else { continue }
+            if index.hasProgrammes(for: key) { worldMatched += 1; continue }
+            var list: [Programme] = []
+            if let matcher, let id = matcher.match(name: item.name, epgID: key) { list = byChannel[id] ?? [] }
+            if list.isEmpty, let donor = byVariant[ChannelMatcher.variantKey(item.name)] { list = index.programmes(for: donor) }
+            guard !list.isEmpty else { continue }
+            worldMatched += 1
+            worldExtra += list.map { programme in
+                var copy = programme
+                copy.channel = key
+                return copy
+            }
+        }
+        index.merge(worldExtra)
+        return (index, matched, coverage, (worldMatched, seen.count))
     }
 
     // MARK: - Chargement (hors du fil principal)
@@ -1325,7 +1367,7 @@ enum EPGKeys {
     static let fallbackEnabledKey = "epg.fallback.enabled"
     static let fallbackURLKey = "epg.fallback.url"
     static let fallbackDate = "epg.fallback.date"
-    static let defaultFallbackURL = "https://xmltvfr.fr/xmltv/xmltv.xml.gz"
+    static let defaultFallbackURL = "https://xmltvfr.fr/xmltv/xmltv_fr.xml.gz"
 
     /// Guides proposés par xmltvfr.fr.
     static let presets: [(label: String, url: String)] = [
@@ -1333,6 +1375,20 @@ enum EPGKeys {
         (String(localized: "xmltvfr.fr — France (~400 chaînes)"), "https://xmltvfr.fr/xmltv/xmltv_fr.xml.gz"),
         (String(localized: "xmltvfr.fr — TNT France"), "https://xmltvfr.fr/xmltv/xmltv_tnt.xml.gz"),
     ]
+
+    private static let customKey = "epg.customGuides"
+
+    /// Adresses XMLTV personnelles déjà saisies (les plus récentes d'abord), proposées dans les menus de guides.
+    static var customGuides: [String] { UserDefaults.standard.stringArray(forKey: customKey) ?? [] }
+
+    /// Mémorise une adresse personnelle (ni vide ni déjà proposée par xmltvfr.fr) ; 8 au plus.
+    static func remember(_ text: String) {
+        let url = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard url.lowercased().hasPrefix("http"), !presets.contains(where: { $0.url == url }) else { return }
+        var list = customGuides.filter { $0 != url }
+        list.insert(url, at: 0)
+        UserDefaults.standard.set(Array(list.prefix(8)), forKey: customKey)
+    }
 
     static var fallbackEnabled: Bool { UserDefaults.standard.object(forKey: fallbackEnabledKey) as? Bool ?? true }
 

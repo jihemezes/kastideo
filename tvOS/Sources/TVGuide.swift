@@ -30,10 +30,15 @@ struct TVGuideView: View {
         return Date(timeIntervalSince1970: (now.timeIntervalSince1970 / 1800).rounded(.down) * 1800 - 1800)
     }
 
-    private var categories: [String] { store.categoriesByKind[.live] ?? [] }
+    private var categories: [String] {
+        var list = store.categoriesByKind[.live] ?? []
+        if WorldStore.shared.showsGuideCategory(epg: store.epg) { list.append(WorldStore.guideCategory) }
+        return list
+    }
     private var activeCategory: String? { category ?? categories.first }
     private var channels: [MediaItem] {
         guard let name = activeCategory else { return [] }
+        if name == WorldStore.guideCategory { return WorldStore.shared.guideChannels(epg: store.epg) }
         return store.items(for: .category(.live, name))
     }
     private var windowEnd: Date { windowStart.addingTimeInterval(windowMinutes * 60) }

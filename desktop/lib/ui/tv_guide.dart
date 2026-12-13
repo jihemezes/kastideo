@@ -11,7 +11,7 @@ import '../core/settings.dart' show AppSettings;
 import '../core/themes.dart';
 import '../l10n.dart';
 import '../theme.dart';
-import 'guide_view.dart' show AllChannels, CategoryChannels, ChannelFilter, FavoriteChannels, RecentChannels, ThemeChannels, channelFilterTitle, channelsFor;
+import 'guide_view.dart' show AllChannels, CategoryChannels, ChannelFilter, FavoriteChannels, RecentChannels, ThemeChannels, WorldChannels, channelFilterTitle, channelsFor;
 import 'themes_view.dart' show hm, timeRange;
 import 'tv_shell.dart';
 import 'widgets.dart' show LogoView;
@@ -327,6 +327,7 @@ class _TvGuideState extends State<TvGuide> with TvKeys<TvGuide> {
           TvEntry(tr('Toutes les chaînes'), (c) => choose(c, const AllChannels())),
           TvEntry(tr('Favoris'), (c) => choose(c, const FavoriteChannels())),
           TvEntry(tr('Récents'), (c) => choose(c, const RecentChannels())),
+          if (context.guide.worldChannels().isNotEmpty) TvEntry('🌍 ${tr('Chaînes du monde')}', (c) => choose(c, const WorldChannels())),
           for (final t in ContentTheme.browsable(showAdult: library.showAdult)) TvEntry(t.label, (c) => choose(c, ThemeChannels(t)), icon: t.icon),
           for (final name in library.categories(MediaKind.live)) TvEntry(library.categoryName(MediaKind.live, name), (c) => choose(c, CategoryChannels(name))),
         ],
