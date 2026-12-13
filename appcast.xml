@@ -6,6 +6,17 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.20</title>
+      <pubDate>Sun, 13 Dec 2026 21:46:45 GMT</pubDate>
+      <sparkle:version>114</sparkle:version>
+      <sparkle:shortVersionString>1.19.20</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Guide TV&lt;/b&gt; : sans chaîne de direct dans l&amp;#x27;abonnement (ou avec les seules Chaînes du monde comme source), « Toutes les chaînes » affiche les chaînes du monde ayant un programme, au lieu de « Aucune chaîne » ; sur Apple TV, le guide s&amp;#x27;ouvre sur la rubrique 🌍 Chaînes du monde.&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.20/Kastideo-1.19.20.dmg" length="50492758" type="application/octet-stream" sparkle:edSignature="xRzVF28nq5iwOhLI1/cTVZ6L4kEfJvWya5qXdyEVFd6wwtl8Qzd3QH82iwxIX6Ib7iJMkwPjkweEdyZBTZ1GCA==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.19</title>
       <pubDate>Sun, 13 Dec 2026 18:20:19 GMT</pubDate>
       <sparkle:version>113</sparkle:version>
@@ -457,15 +468,6 @@
       <description>&lt;p&gt;&lt;b&gt;Bouton Arrêt dans la barre de lecture.&lt;/b&gt; Un bouton ■ à côté de lecture / pause (et &lt;b&gt;⌘.&lt;/b&gt;) arrête le flux sans repasser par l&amp;#x27;accueil. La zone vidéo affiche « Aucune lecture » avec un bouton &lt;b&gt;Relancer&lt;/b&gt;. La position d&amp;#x27;un film ou d&amp;#x27;un épisode est mémorisée pour la reprise ; pendant une diffusion, l&amp;#x27;arrêt ferme la diffusion et le téléviseur reprend son programme ; si la chaîne est en cours d&amp;#x27;enregistrement, Kastideo demande confirmation.&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;Cast sur Mac : ça fonctionne.&lt;/b&gt; Les corrections 1.7.5 à 1.7.7 ont été confirmées sur une TV Android.&lt;/p&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.8/Kastideo-1.7.8.dmg" length="47645017" type="application/octet-stream" sparkle:edSignature="jOMnw/EJE+3O8v+zoF1SEBmC5c+RtfQWn6Nlm+KnQ7sEVfMpU6NkDJZ++8kQiKvvZXAoa/MtUnD4ANDdDZVJCA==" />
-    </item>
-    <item>
-      <title>Kastideo 1.7.7</title>
-      <pubDate>Sat, 31 Oct 2026 15:32:01 GMT</pubDate>
-      <sparkle:version>70</sparkle:version>
-      <sparkle:shortVersionString>1.7.7</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;Cast sur Mac : l&amp;#x27;adresse du téléviseur est maintenant écrite dans la chaîne de diffusion de VLC.&lt;/b&gt; Dans la 1.7.6, l&amp;#x27;adresse IPv4 était bien trouvée mais VLC répondait « missing Chromecast IP address » et ne démarrait pas la diffusion.&lt;/p&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.7/Kastideo-1.7.7.dmg" length="47641859" type="application/octet-stream" sparkle:edSignature="eCg6utPsNH7YxeO+cyDAGo36Rm4wlIsThdnRfWjNLPyM+JHrefnQU7Vdf/O7flSWoM8MrYWI1f2syP8gGjUxBw==" />
     </item>
   </channel>
 </rss>
