@@ -6,6 +6,17 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.18</title>
+      <pubDate>Sun, 13 Dec 2026 11:23:20 GMT</pubDate>
+      <sparkle:version>112</sparkle:version>
+      <sparkle:shortVersionString>1.19.18</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;YouTube : &lt;b&gt;Retirer de « Reprendre »&lt;/b&gt; (appui long ou clic droit sur une vignette entamée) et bouton &lt;b&gt;Tout retirer&lt;/b&gt; sur la rangée Reprendre ; les vidéos restent dans l&amp;#x27;historique.&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.18/Kastideo-1.19.18.dmg" length="50428557" type="application/octet-stream" sparkle:edSignature="4MyqtJN06JeFFMavG9Ac7VMhyOHMD/JJ/SjTK+x5e5WkZVFGaPBcflqYqGljkQU690h1VyxDD4vh1qXf0LBfAg==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.17</title>
       <pubDate>Sat, 12 Dec 2026 22:09:36 GMT</pubDate>
       <sparkle:version>111</sparkle:version>
@@ -449,15 +460,6 @@
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description>&lt;p&gt;&lt;b&gt;Cast sur Mac : adresse IPv4 du téléviseur.&lt;/b&gt; Le forçage IPv4 de la 1.7.5 n&amp;#x27;avait pas suffi : VLC retrouvait le téléviseur par son nom et macOS lui répondait en IPv6. Kastideo cherche maintenant lui-même l&amp;#x27;adresse IPv4 du Chromecast / de la TV Android (Bonjour) et la donne directement à VLC. Si elle est introuvable, l&amp;#x27;ancien mode est utilisé.&lt;/p&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.6/Kastideo-1.7.6.dmg" length="47641698" type="application/octet-stream" sparkle:edSignature="lj6ScK2ujipp4mMwr8D7cgpDdrwO6qDTy2RSinzBgytiHdHjFP64Wr3/rbJI7FKJQzvAxSMo1TSLlrFPkQyODg==" />
-    </item>
-    <item>
-      <title>Kastideo 1.7.5</title>
-      <pubDate>Sat, 31 Oct 2026 09:10:34 GMT</pubDate>
-      <sparkle:version>68</sparkle:version>
-      <sparkle:shortVersionString>1.7.5</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;Cast sur Mac : cause trouvée.&lt;/b&gt; VLC donnait au téléviseur une adresse IPv6 sans crochets (&lt;code&gt;http://2a02:…:8010/…&lt;/code&gt;) qu&amp;#x27;il ne sait pas lire, d&amp;#x27;où « Media load failed ». VLC est maintenant forcé en IPv4 (la diffusion utilise l&amp;#x27;adresse IPv4 du Mac).&lt;/p&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.5/Kastideo-1.7.5.dmg" length="47630035" type="application/octet-stream" sparkle:edSignature="Ny0KIi/uaDhrRnnF1rgkBCA+mDOmJi93C7qffXkuPqvs8qkcQh+KeShKeCrGmxqJMWP1xsUY6oTkwFQLsTIkDA==" />
     </item>
   </channel>
 </rss>
