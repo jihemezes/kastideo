@@ -464,6 +464,8 @@ Barra lateral > **Temas**: **Ahora mismo**, **Esta noche** (20:00–23:00) o **C
 
 **Programación**: los canales franceses, belgas, suizos, luxemburgueses y monegascos reciben su programa (guía xmltvfr.fr, mismos identificadores que iptv-org, o si no el programa del mismo canal en su suscripción). Cada canal muestra **Ahora** con una barra de progreso y **A continuación**; toque la línea del programa para abrir su **ficha** (en Apple TV: pulsación larga > **Programa en curso**). En la **Guía TV**, la entrada **🌍 Canales del mundo** los coloca en la parrilla.
 
+Sin suscripción (o sin canales en directo en ella), **Todos los canales** de la Guía TV muestra directamente estos canales del mundo.
+
 Kastideo puede mostrar miles de canales gratuitos de todo el mundo, tomados de la base libre **iptv-org** (proyecto de código abierto que recopila las emisiones que los propios canales difunden públicamente). Kastideo no proporciona ni aloja ninguna emisión.
 
 ### Activar la fuente

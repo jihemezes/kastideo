@@ -198,7 +198,9 @@ struct GuideView: View {
         let base: [MediaItem]
         switch filter {
         case .all:
-            base = store.items(for: .all(.live))
+            // Sans chaîne de direct dans l'abonnement (ou sans abonnement), « Toutes » montre les chaînes du monde.
+            let subscribed = store.items(for: .all(.live))
+            base = subscribed.isEmpty ? WorldStore.shared.guideChannels(epg: store.epg) : subscribed
         case .favorites:
             base = store.items(for: .favorites).filter { $0.kind == .live }
         case .recents:

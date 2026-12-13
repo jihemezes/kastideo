@@ -62,7 +62,8 @@ List<MediaItem> channelsFor(BuildContext context, ChannelFilter f, String query)
   final library = context.library;
   final guide = context.guide;
   final base = switch (f) {
-    AllChannels() => library.items(MediaKind.live),
+    // Sans chaîne de direct dans l'abonnement (ou sans abonnement), « Toutes » montre les chaînes du monde.
+    AllChannels() => library.items(MediaKind.live).isEmpty ? guide.worldChannels() : library.items(MediaKind.live),
     FavoriteChannels() => library.favoritesOf(MediaKind.live),
     RecentChannels() => library.recentsOf(MediaKind.live),
     CategoryChannels(:final name) => library.itemsInCategory(MediaKind.live, name),

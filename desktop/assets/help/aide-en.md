@@ -464,6 +464,8 @@ Sidebar > **Themes**: **Right now**, **Tonight** (8–11 pm) or **Channels**, fi
 
 **TV programme**: French, Belgian, Swiss, Luxembourg and Monaco channels get their programme (xmltvfr.fr guide, same identifiers as iptv-org, or otherwise the programme of the same channel in your subscription). Each channel shows **Now** with a progress bar and **Next**; tap the programme line to open its **details** (on Apple TV: long press > **Current programme**). In the **TV guide**, the **🌍 World channels** entry places them in the grid.
 
+Without a subscription (or without live channels in it), **All channels** in the TV guide shows these world channels directly.
+
 Kastideo can show thousands of free channels from around the world, taken from the open **iptv-org** database (an open-source project listing streams that channels broadcast publicly themselves). Kastideo neither provides nor hosts any stream.
 
 ### Turn on the source

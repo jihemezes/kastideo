@@ -464,6 +464,8 @@ Barre latérale > **Thèmes** : **En ce moment**, **Ce soir** (20 h – 23 h) ou
 
 **Programme TV** : les chaînes françaises, belges, suisses, luxembourgeoises et monégasques reçoivent leur programme (guide xmltvfr.fr, mêmes identifiants qu'iptv-org, ou à défaut le programme de la même chaîne dans votre abonnement). Chaque chaîne affiche **En ce moment** avec une barre de progression et **À suivre** ; touchez la ligne du programme pour ouvrir sa **fiche** (sur Apple TV : appui long > **Programme en cours**). Dans le **Guide TV**, la rubrique **🌍 Chaînes du monde** les place dans la grille.
 
+Sans abonnement (ou sans chaîne de direct dans l'abonnement), **Toutes les chaînes** du Guide TV affiche directement ces chaînes du monde.
+
 Kastideo peut afficher des milliers de chaînes gratuites du monde entier, tirées de la base libre **iptv-org** (projet open source qui recense les flux diffusés publiquement par les chaînes elles-mêmes). Kastideo ne fournit ni n'héberge aucun flux.
 
 ### Activer la source

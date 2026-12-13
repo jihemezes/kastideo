@@ -44,7 +44,7 @@ struct TVGuideView: View {
     private var windowEnd: Date { windowStart.addingTimeInterval(windowMinutes * 60) }
 
     var body: some View {
-        if !store.hasSources || store.count(for: .live) == 0 {
+        if (!store.hasSources || store.count(for: .live) == 0) && !WorldStore.shared.showsGuideCategory(epg: store.epg) {
             TVEmptyView(text: String(localized: "Le guide apparaît quand une source de direct est chargée."))
         } else {
             GeometryReader { geo in

@@ -42,7 +42,10 @@ struct IOSGuideView: View {
         case .favorites: list = store.items(for: .favorites).filter { $0.kind == .live }
         case .recents: list = store.items(for: .recents).filter { $0.kind == .live }
         case .theme(let theme): list = store.liveGroups.filter { $0.theme == theme }.map(\.preferred)
-        case .all: list = store.items(for: .all(.live))
+        case .all:
+            // Sans chaîne de direct dans l'abonnement (ou sans abonnement), « Toutes » montre les chaînes du monde.
+            let subscribed = store.items(for: .all(.live))
+            list = subscribed.isEmpty ? WorldStore.shared.guideChannels(epg: store.epg) : subscribed
         case .category(let name) where name == WorldStore.guideCategory: list = WorldStore.shared.guideChannels(epg: store.epg)
         case .category(let name): list = store.items(for: .category(.live, name))
         }

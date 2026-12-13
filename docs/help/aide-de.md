@@ -464,6 +464,8 @@ Seitenleiste > **Themen**: **Gerade jetzt**, **Heute Abend** (20–23 Uhr) oder 
 
 **TV-Programm**: Französische, belgische, Schweizer, luxemburgische und monegassische Sender erhalten ihr Programm (xmltvfr.fr, gleiche Kennungen wie iptv-org, sonst das Programm desselben Senders in Ihrem Abo). Jeder Sender zeigt **Jetzt** mit Fortschrittsbalken und **Danach**; tippen Sie auf die Programmzeile, um die **Details** zu öffnen (Apple TV: lange drücken > **Laufende Sendung**). Im **TV-Programm** zeigt der Eintrag **🌍 Weltsender** sie im Raster.
 
+Ohne Abo (oder ohne Live-Sender darin) zeigt **Alle Sender** im TV-Programm direkt diese Weltsender.
+
 Kastideo kann Tausende kostenlose Sender aus aller Welt anzeigen, aus der freien Datenbank **iptv-org** (ein Open-Source-Projekt, das Streams sammelt, die die Sender selbst öffentlich verbreiten). Kastideo stellt keine Streams bereit und hostet keine.
 
 ### Quelle aktivieren
