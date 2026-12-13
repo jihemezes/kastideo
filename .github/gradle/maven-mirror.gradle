@@ -1,0 +1,26 @@
+// Script d'initialisation Gradle pour la CI (copié dans ~/.gradle/init.d par android.yml).
+// Maven Central (repo.maven.apache.org, vers lequel redirige aussi plugins.gradle.org) renvoie parfois
+// « 429 Too Many Requests » aux runners GitHub. On place en tête de chaque liste de dépôts le miroir officiel de
+// Maven Central hébergé par Google : les mêmes fichiers, sans cette limite. Les dépôts d'origine restent derrière.
+
+def mirrorUrl = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+def addMirror = { RepositoryHandler repos ->
+    if (repos.findByName('MavenCentralMirror') == null) {
+        def m = repos.maven {
+            name = 'MavenCentralMirror'
+            url = mirrorUrl
+        }
+        repos.remove(m)
+        repos.addFirst(m)
+    }
+}
+
+beforeSettings { settings ->
+    addMirror(settings.pluginManagement.repositories)
+}
+
+allprojects {
+    buildscript { addMirror(repositories) }
+    addMirror(repositories)
+}

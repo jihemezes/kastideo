@@ -38,6 +38,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # Cache Gradle entre deux builds (moins de téléchargements) et miroir de Maven Central contre les 429.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: Maven Central mirror for Gradle
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/gradle/maven-mirror.gradle ~/.gradle/init.d/maven-mirror.gradle
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
