@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.18-android55] - 2026-12-13
+
+- Compilation Android : le miroir de Maven Central respecte les builds qui imposent leurs dépôts dans les settings (erreur « prefer settings repositories » d'android54). Contenu identique à android53.
+
 ## [1.19.18-android54] - 2026-12-13
 
 - Compilation Android : Gradle passe d'abord par le miroir Google de Maven Central (script .github/gradle/maven-mirror.gradle) et garde son cache entre deux builds, pour éviter les erreurs « 429 Too Many Requests ». Contenu identique à android53.

@@ -1,9 +1,14 @@
 // Script d'initialisation Gradle pour la CI (copié dans ~/.gradle/init.d par android.yml).
 // Maven Central (repo.maven.apache.org, vers lequel redirige aussi plugins.gradle.org) renvoie parfois
-// « 429 Too Many Requests » aux runners GitHub. On place en tête de chaque liste de dépôts le miroir officiel de
+// « 429 Too Many Requests » aux runners GitHub. On place en tête des listes de dépôts le miroir officiel de
 // Maven Central hébergé par Google : les mêmes fichiers, sans cette limite. Les dépôts d'origine restent derrière.
+//
+// Certains builds (dont celui de flutter_tools, inclus par settings.gradle.kts) imposent les dépôts déclarés dans
+// les settings (RepositoriesMode PREFER_SETTINGS / FAIL_ON_PROJECT_REPOS) : pour eux, le miroir n'est ajouté qu'aux
+// settings, jamais aux projets, sinon Gradle refuse le build.
 
 def mirrorUrl = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def projectReposAllowed = [:]   // dossier racine du build -> true si les projets peuvent déclarer des dépôts
 
 def addMirror = { RepositoryHandler repos ->
     if (repos.findByName('MavenCentralMirror') == null) {
@@ -20,7 +25,16 @@ beforeSettings { settings ->
     addMirror(settings.pluginManagement.repositories)
 }
 
-allprojects {
-    buildscript { addMirror(repositories) }
-    addMirror(repositories)
+settingsEvaluated { settings ->
+    def drm = settings.dependencyResolutionManagement
+    addMirror(drm.repositories)
+    def mode = drm.repositoriesMode.getOrElse(RepositoriesMode.PREFER_PROJECT)
+    projectReposAllowed[settings.rootDir.canonicalPath] = (mode == RepositoriesMode.PREFER_PROJECT)
+}
+
+allprojects { project ->
+    if (projectReposAllowed.get(project.rootDir.canonicalPath, true)) {
+        addMirror(project.buildscript.repositories)
+        project.afterEvaluate { addMirror(project.repositories) }
+    }
 }
