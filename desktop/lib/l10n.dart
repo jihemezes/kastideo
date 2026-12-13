@@ -108,6 +108,12 @@ class L10n {
   }
 
   static const Map<String, String> _en = {
+    'Retirer de « Reprendre »': 'Remove from Resume',
+    'Tout retirer': 'Remove all',
+    'Vider « Reprendre » ?': 'Clear Resume?',
+    'Les positions de lecture sont oubliées ; les vidéos restent dans l\'historique.': 'Playback positions are forgotten; the videos stay in your history.',
+    'Appui long sur une vignette pour la retirer.': 'Long-press a thumbnail to remove it.',
+    'Clic droit sur une vignette pour la retirer.': 'Right-click a thumbnail to remove it.',
     'Parce que vous avez regardé': 'Because you watched',
     'Suggestions personnalisées': 'Personal suggestions',
     '« Parce que vous avez regardé… » lance des recherches d\'après vos favoris et les vidéos vues jusqu\'au bout. Elles coûtent du quota : ces rangées n\'apparaissent qu\'avec votre propre clé d\'API.': '“Because you watched…” runs searches based on your favorites and the videos you watched to the end. They use quota: these rows only appear with your own API key.',

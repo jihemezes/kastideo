@@ -10,6 +10,7 @@ struct MacYouTubeForYou: View {
     private let feed = YouTubeFeedStore.shared
     private let youtube = YouTubeStore.shared
     @State private var expanded: Set<String> = []
+    @State private var confirmClear = false
     private static let collapsed = 8
 
     var body: some View {
@@ -26,8 +27,12 @@ struct MacYouTubeForYou: View {
 
             let resume = feed.resume
             if !resume.isEmpty {
-                header("Reprendre", symbol: "play.circle")
+                HStack {
+                    header("Reprendre", symbol: "play.circle")
+                    Button("Tout retirer") { confirmClear = true }.buttonStyle(.link)
+                }
                 row(resume, theme: nil)
+                Text("Clic droit sur une vignette pour la retirer.").font(.caption).foregroundStyle(.secondary)
             }
 
             header("Nouveautés de mes chaînes", symbol: "person.2.wave.2", id: "new", count: feed.newVideos.count)
@@ -116,6 +121,11 @@ struct MacYouTubeForYou: View {
                 .font(.caption).foregroundStyle(.secondary)
         }
         .task { await feed.refresh() }
+        .confirmationDialog("Vider « Reprendre » ?", isPresented: $confirmClear) {
+            Button("Tout retirer", role: .destructive) { youtube.forgetAllProgress() }
+        } message: {
+            Text("Les positions de lecture sont oubliées ; les vidéos restent dans l'historique.")
+        }
     }
 
     private func header(_ title: LocalizedStringKey, symbol: String, id: String? = nil, count: Int = 0, suffix: String? = nil) -> some View {

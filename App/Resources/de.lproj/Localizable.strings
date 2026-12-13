@@ -1596,3 +1596,8 @@
 "Chaînes à ne plus proposer" = "Nicht mehr vorgeschlagene Kanäle";
 "Chaînes à ne plus proposer (%lld)" = "Nicht mehr vorgeschlagene Kanäle (%lld)";
 "Réautoriser" = "Wieder zulassen";
+"Retirer de « Reprendre »" = "Aus „Fortsetzen“ entfernen";
+"Vider « Reprendre » ?" = "„Fortsetzen“ leeren?";
+"Les positions de lecture sont oubliées ; les vidéos restent dans l'historique." = "Die Wiedergabepositionen werden vergessen; die Videos bleiben im Verlauf.";
+"Appui long sur une vignette pour la retirer." = "Vorschaubild lange drücken, um es zu entfernen.";
+"Clic droit sur une vignette pour la retirer." = "Rechtsklick auf ein Vorschaubild, um es zu entfernen.";

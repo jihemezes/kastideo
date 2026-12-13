@@ -358,7 +358,12 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
           ),
       ]),
       if (resume.isNotEmpty) ...[
-        header(tr('Reprendre'), Icons.play_circle_outline_rounded),
+        header(tr('Reprendre'), Icons.play_circle_outline_rounded,
+            trailing: TextButton(
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: () => _confirmClearResume(context),
+              child: Text(tr('Tout retirer')),
+            )),
         _row(resume, null),
         const SizedBox(height: 22),
       ],
@@ -478,6 +483,21 @@ class _YouTubeBrowserState extends State<YouTubeBrowser> {
         ]),
       ]),
     );
+  }
+
+  Future<void> _confirmClearResume(BuildContext context) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr('Vider « Reprendre » ?')),
+        content: Text(tr('Les positions de lecture sont oubliées ; les vidéos restent dans l\'historique.')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('Annuler'))),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('Tout retirer'))),
+        ],
+      ),
+    );
+    if (ok == true) _store.forgetAllProgress();
   }
 
   static IconData _themeIcon(String id) => switch (id) {
@@ -754,6 +774,7 @@ class _VideoCard extends StatelessWidget {
         PopupMenuItem(value: 'cast', child: Text(tr('Lire sur un téléviseur…'))),
         PopupMenuItem(value: 'open', child: Text(tr('Ouvrir sur YouTube'))),
         PopupMenuItem(value: 'copy', child: Text(tr('Copier le lien'))),
+        if (store.progress.containsKey(video.id)) PopupMenuItem(value: 'forget', child: Text(tr('Retirer de « Reprendre »'))),
         if (feedback) ...[
           const PopupMenuDivider(),
           PopupMenuItem(value: 'nope', child: Text(tr('Pas intéressé'))),
@@ -772,6 +793,8 @@ class _VideoCard extends StatelessWidget {
           launchUrl(video.watchUrl);
         case 'copy':
           Clipboard.setData(ClipboardData(text: video.watchUrl.toString()));
+        case 'forget':
+          store.forgetProgress(video);
         case 'nope':
           YouTubeFeedStore.shared.markNotInterested(video);
         case 'block':

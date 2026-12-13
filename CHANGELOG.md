@@ -3,6 +3,10 @@
 Toutes les évolutions notables de Kastideo sont consignées ici.
 Les notes de chaque version sont reprises automatiquement dans la GitHub Release correspondante.
 
+## [1.19.18] - 2026-12-13
+
+- YouTube : **Retirer de « Reprendre »** (appui long ou clic droit sur une vignette entamée) et bouton **Tout retirer** sur la rangée Reprendre ; les vidéos restent dans l'historique.
+
 ## [1.19.17] - 2026-12-12
 
 - **YouTube « Pour vous », jalon 2** :

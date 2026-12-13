@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.18-desktop17 / android53] - 2026-12-13
+
+- YouTube : **Retirer de « Reprendre »** (appui long ou clic droit sur une vignette entamée) et bouton **Tout retirer** sur la rangée Reprendre ; les vidéos restent dans l'historique.
+
 ## [1.19.17-desktop16 / android52] - 2026-12-12
 
 - **YouTube « Pour vous », jalon 2** :

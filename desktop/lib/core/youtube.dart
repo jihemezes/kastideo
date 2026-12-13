@@ -544,6 +544,20 @@ class YouTubeStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Retire une vidéo de « Reprendre » (sa position est oubliée ; elle reste dans l'historique).
+  void forgetProgress(YouTubeVideo v) {
+    progress.remove(v.id);
+    _save();
+    notifyListeners();
+  }
+
+  /// Vide « Reprendre ».
+  void forgetAllProgress() {
+    progress.clear();
+    _save();
+    notifyListeners();
+  }
+
   /// Ajoute les chaînes d'un export Google Takeout (ou d'une liste de liens) ; renvoie le nombre de chaînes ajoutées.
   int importSubscriptions(String text) {
     var added = 0;

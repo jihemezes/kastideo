@@ -1117,6 +1117,8 @@ No celular, os vídeos aparecem como no app do YouTube: miniatura grande em toda
 - **Porque você assistiu…**: até 4 fileiras de sugestões a partir dos seus favoritos e dos vídeos assistidos pelo menos em três quartos (um por canal). Cada fileira faz uma busca no YouTube, renovada uma vez por dia: como uma busca custa 100 unidades de cota, estas fileiras **só aparecem com a sua própria chave**.
 - **Canais para descobrir**: canais que aparecem com frequência nas tendências, temas e sugestões, mas que você não segue; botão **Seguir**, ou ⋯ para não vê-lo mais.
 
+Para tirar um vídeo de **Retomar** sem terminá-lo: toque e segure a miniatura (clique direito no computador) e escolha **Remover de “Retomar”**; **Remover tudo**, ao lado do título da fileira, esvazia-a. Os vídeos continuam no histórico.
+
 **Ajustar o feed**: toque e segure uma miniatura (clique direito no computador) e escolha **Não tenho interesse** (o vídeo some e deixa de servir de ponto de partida) ou **Não recomendar este canal**. Os canais descartados ficam em Ajustes > YouTube > **Canais a não recomendar**, com **Permitir novamente**. **Redefinir o feed “Para você”** apaga os hábitos aprendidos, mas mantém esta lista.
 
 **Chave de API**: as tendências e os temas usam a sua chave, se você inseriu uma ([o guia](help:youtube-cle)), senão a chave compartilhada do Kastideo, cuja cota comum pode se esgotar no fim do dia: uma mensagem avisa quando isso acontece. Cada fileira custa 1 unidade de cota e fica 3 horas em cache; as novidades dos seus canais não consomem cota. Ajustes > YouTube > **Redefinir o feed “Para você”** esquece a ordem aprendida dos temas.

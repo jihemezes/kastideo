@@ -1596,3 +1596,8 @@
 "Chaînes à ne plus proposer" = "Canais a não recomendar";
 "Chaînes à ne plus proposer (%lld)" = "Canais a não recomendar (%lld)";
 "Réautoriser" = "Permitir novamente";
+"Retirer de « Reprendre »" = "Remover de “Retomar”";
+"Vider « Reprendre » ?" = "Esvaziar “Retomar”?";
+"Les positions de lecture sont oubliées ; les vidéos restent dans l'historique." = "As posições de reprodução são esquecidas; os vídeos continuam no histórico.";
+"Appui long sur une vignette pour la retirer." = "Toque e segure uma miniatura para removê-la.";
+"Clic droit sur une vignette pour la retirer." = "Clique com o botão direito numa miniatura para removê-la.";

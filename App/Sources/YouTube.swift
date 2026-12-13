@@ -138,6 +138,18 @@ final class YouTubeStore {
         save()
     }
 
+    /// Retire une vidéo de « Reprendre » (sa position est oubliée ; elle reste dans l'historique).
+    func forgetProgress(of video: YouTubeVideo) {
+        progress[video.id] = nil
+        save()
+    }
+
+    /// Vide « Reprendre ».
+    func forgetAllProgress() {
+        progress = [:]
+        save()
+    }
+
     // MARK: Import des abonnements
 
     /// Ajoute les chaînes d'un export Google Takeout (ou d'une liste de liens) ; renvoie le nombre de chaînes ajoutées.

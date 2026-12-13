@@ -377,6 +377,9 @@ struct IOSYouTubeCard: View {
                    systemImage: youtube.isFavorite(video) ? "star.slash" : "star") { youtube.toggleFavorite(video) }
             Link(destination: video.watchURL) { Label("Ouvrir sur YouTube", systemImage: "arrow.up.right.square") }
             ShareLink(item: video.watchURL) { Label("Partager le lien", systemImage: "square.and.arrow.up") }
+            if youtube.progress[video.id] != nil {
+                Button("Retirer de « Reprendre »", systemImage: "xmark.circle") { withAnimation { youtube.forgetProgress(of: video) } }
+            }
             if feedback {
                 Divider()
                 Button("Pas intéressé", systemImage: "hand.thumbsdown") { withAnimation { YouTubeFeedStore.shared.markNotInterested(video) } }

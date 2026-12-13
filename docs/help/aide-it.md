@@ -1117,6 +1117,8 @@ Sul telefono i video appaiono come nell'app YouTube: grande miniatura a tutta la
 - **Perché hai guardato…**: fino a 4 righe di suggerimenti basate sui tuoi preferiti e sui video guardati almeno per tre quarti (uno per canale). Ogni riga avvia una ricerca YouTube, rinnovata una volta al giorno: poiché una ricerca costa 100 unità di quota, queste righe **compaiono solo con la tua chiave**.
 - **Canali da scoprire**: canali che ricorrono nelle tue tendenze, nei temi e nei suggerimenti ma che non segui; pulsante **Segui**, oppure ⋯ per non vederlo più.
 
+Per togliere un video da **Riprendi** senza finirlo: tieni premuta la miniatura (clic destro sul computer), poi **Rimuovi da «Riprendi»**; **Rimuovi tutto**, accanto al titolo della riga, la svuota. I video restano nella cronologia.
+
 **Affinare il feed**: tieni premuta una miniatura (clic destro sul computer), poi **Non mi interessa** (il video sparisce e non serve più da punto di partenza) o **Non consigliare più questo canale**. I canali esclusi sono in Impostazioni > YouTube > **Canali da non consigliare**, con **Consenti di nuovo**. **Reimposta il feed «Per te»** cancella le abitudini apprese ma conserva questo elenco.
 
 **Chiave API**: tendenze e temi usano la tua chiave se ne hai inserita una ([la guida](help:youtube-cle)), altrimenti la chiave condivisa di Kastideo, la cui quota comune può esaurirsi a fine giornata: un messaggio te lo segnala. Ogni riga costa 1 unità di quota e resta in cache 3 ore; le novità dei tuoi canali non consumano quota. Impostazioni > YouTube > **Reimposta il feed «Per te»** dimentica l'ordine appreso dei temi.

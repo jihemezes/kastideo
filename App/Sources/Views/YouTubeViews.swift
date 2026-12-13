@@ -429,6 +429,9 @@ struct YouTubeCard: View {
                 NSPasteboard.general.clearContents()
                 NSPasteboard.general.setString(video.watchURL.absoluteString, forType: .string)
             }
+            if youtube.progress[video.id] != nil {
+                Button("Retirer de « Reprendre »") { youtube.forgetProgress(of: video) }
+            }
             if feedback {
                 Divider()
                 Button("Pas intéressé") { YouTubeFeedStore.shared.markNotInterested(video) }

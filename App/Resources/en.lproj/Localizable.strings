@@ -1704,3 +1704,8 @@
 "Chaînes à ne plus proposer" = "Channels not to recommend";
 "Chaînes à ne plus proposer (%lld)" = "Channels not to recommend (%lld)";
 "Réautoriser" = "Allow again";
+"Retirer de « Reprendre »" = "Remove from Resume";
+"Vider « Reprendre » ?" = "Clear Resume?";
+"Les positions de lecture sont oubliées ; les vidéos restent dans l'historique." = "Playback positions are forgotten; the videos stay in your history.";
+"Appui long sur une vignette pour la retirer." = "Long-press a thumbnail to remove it.";
+"Clic droit sur une vignette pour la retirer." = "Right-click a thumbnail to remove it.";

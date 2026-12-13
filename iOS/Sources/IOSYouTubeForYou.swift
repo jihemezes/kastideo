@@ -12,6 +12,7 @@ struct IOSYouTubeForYou: View {
     private let feed = YouTubeFeedStore.shared
     private let youtube = YouTubeStore.shared
     @State private var expanded: Set<String> = []
+    @State private var confirmClear = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 26) {
@@ -21,8 +22,21 @@ struct IOSYouTubeForYou: View {
 
             let resume = feed.resume
             if !resume.isEmpty {
-                section("Reprendre", symbol: "play.circle") {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Label("Reprendre", systemImage: "play.circle").font(.title3.weight(.bold))
+                        Spacer()
+                        Button("Tout retirer") { confirmClear = true }
+                            .font(.subheadline.weight(.semibold))
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
                     row(resume, width: 230, theme: nil)
+                    Text("Appui long sur une vignette pour la retirer.").font(.caption).foregroundStyle(.secondary)
+                }
+                .confirmationDialog("Vider « Reprendre » ?", isPresented: $confirmClear, titleVisibility: .visible) {
+                    Button("Tout retirer", role: .destructive) { withAnimation { youtube.forgetAllProgress() } }
+                } message: {
+                    Text("Les positions de lecture sont oubliées ; les vidéos restent dans l'historique.")
                 }
             }
 

@@ -1118,6 +1118,8 @@ Sur téléphone, les vidéos s'affichent comme dans l'appli YouTube : grande vig
 - **Parce que vous avez regardé…** : jusqu'à 4 rangées de suggestions tirées de vos favoris et des vidéos vues aux trois quarts (une seule par chaîne). Chaque rangée lance une recherche YouTube, renouvelée une fois par jour : comme une recherche coûte 100 unités de quota, ces rangées n'apparaissent **qu'avec votre propre clé**.
 - **Chaînes à découvrir** : les chaînes qui reviennent dans vos tendances, thèmes et suggestions sans que vous les suiviez ; bouton **Suivre**, ou ⋯ pour ne plus la voir.
 
+Pour retirer une vidéo de **Reprendre** sans la terminer : appui long sur sa vignette (clic droit sur ordinateur) puis **Retirer de « Reprendre »** ; **Tout retirer**, à côté du titre de la rangée, la vide entièrement. Les vidéos restent dans l'historique.
+
 **Affiner le fil** : appui long sur une vignette (clic droit sur ordinateur) puis **Pas intéressé** (la vidéo disparaît et ne sert plus de point de départ) ou **Ne plus proposer cette chaîne**. Les chaînes écartées se retrouvent dans Réglages > YouTube > **Chaînes à ne plus proposer**, avec **Réautoriser**. **Réinitialiser le fil « Pour vous »** efface les habitudes apprises, mais garde cette liste.
 
 **Clé API** : les tendances et les thèmes utilisent votre clé si vous en avez saisi une ([le guide](help:youtube-cle)), sinon la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée : un message vous le signale alors. Chaque rangée coûte 1 unité de quota et reste en cache 3 heures ; les nouveautés de vos chaînes ne consomment aucun quota. Réglages > YouTube > **Réinitialiser le fil « Pour vous »** oublie l'ordre appris des thèmes.

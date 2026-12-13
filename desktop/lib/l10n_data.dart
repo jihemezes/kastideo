@@ -1306,4 +1306,10 @@ const Map<String, List<String>> kTranslations = {
   'Ne plus proposer cette chaîne': ['No recomendar este canal', 'Diesen Kanal nicht mehr vorschlagen', 'Non consigliare più questo canale', 'Não recomendar este canal', 'Não recomendar este canal'],
   'Chaînes à ne plus proposer': ['Canales que no recomendar', 'Nicht mehr vorgeschlagene Kanäle', 'Canali da non consigliare', 'Canais a não recomendar', 'Canais a não recomendar'],
   'Réautoriser': ['Volver a permitir', 'Wieder zulassen', 'Consenti di nuovo', 'Permitir novamente', 'Voltar a permitir'],
+  'Retirer de « Reprendre »': ['Quitar de «Reanudar»', 'Aus „Fortsetzen“ entfernen', 'Rimuovi da «Riprendi»', 'Remover de “Retomar”', 'Remover de «Retomar»'],
+  'Tout retirer': ['Quitar todo', 'Alle entfernen', 'Rimuovi tutto', 'Remover tudo', 'Remover tudo'],
+  'Vider « Reprendre » ?': ['¿Vaciar «Reanudar»?', '„Fortsetzen“ leeren?', 'Svuotare «Riprendi»?', 'Esvaziar “Retomar”?', 'Esvaziar «Retomar»?'],
+  'Les positions de lecture sont oubliées ; les vidéos restent dans l\'historique.': ['Se olvidan las posiciones de reproducción; los vídeos siguen en el historial.', 'Die Wiedergabepositionen werden vergessen; die Videos bleiben im Verlauf.', 'Le posizioni di riproduzione vengono dimenticate; i video restano nella cronologia.', 'As posições de reprodução são esquecidas; os vídeos continuam no histórico.', 'As posições de reprodução são esquecidas; os vídeos continuam no histórico.'],
+  'Appui long sur une vignette pour la retirer.': ['Mantenga pulsada una miniatura para quitarla.', 'Vorschaubild lange drücken, um es zu entfernen.', 'Tieni premuta una miniatura per rimuoverla.', 'Toque e segure uma miniatura para removê-la.', 'Mantenha premida uma miniatura para a remover.'],
+  'Clic droit sur une vignette pour la retirer.': ['Clic derecho en una miniatura para quitarla.', 'Rechtsklick auf ein Vorschaubild, um es zu entfernen.', 'Clic destro su una miniatura per rimuoverla.', 'Clique com o botão direito numa miniatura para removê-la.', 'Clique com o botão direito numa miniatura para a remover.'],
 };
