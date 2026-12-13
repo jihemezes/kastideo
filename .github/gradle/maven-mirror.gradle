@@ -21,20 +21,28 @@ def addMirror = { RepositoryHandler repos ->
     }
 }
 
+// Attention : une liste de dépôts de plugins vide veut dire « Gradle Plugin Portal par défaut ». Y ajouter le seul
+// miroir ferait disparaître ce dépôt implicite (erreur android55 : plugin kotlin-dsl introuvable). On remet donc
+// explicitement le Portal juste derrière le miroir.
 beforeSettings { settings ->
-    addMirror(settings.pluginManagement.repositories)
+    def repos = settings.pluginManagement.repositories
+    if (repos.isEmpty()) repos.gradlePluginPortal()
+    addMirror(repos)
 }
 
 settingsEvaluated { settings ->
     def drm = settings.dependencyResolutionManagement
-    addMirror(drm.repositories)
+    // Même règle : on n'ajoute le miroir qu'à une liste déjà renseignée, pour ne rien changer au comportement par défaut.
+    if (!drm.repositories.isEmpty()) addMirror(drm.repositories)
     def mode = drm.repositoriesMode.getOrElse(RepositoriesMode.PREFER_PROJECT)
     projectReposAllowed[settings.rootDir.canonicalPath] = (mode == RepositoriesMode.PREFER_PROJECT)
 }
 
 allprojects { project ->
     if (projectReposAllowed.get(project.rootDir.canonicalPath, true)) {
-        addMirror(project.buildscript.repositories)
-        project.afterEvaluate { addMirror(project.repositories) }
+        project.afterEvaluate {
+            if (!project.buildscript.repositories.isEmpty()) addMirror(project.buildscript.repositories)
+            if (!project.repositories.isEmpty()) addMirror(project.repositories)
+        }
     }
 }

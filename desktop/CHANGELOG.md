@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.18-android56] - 2026-12-13
+
+- Compilation Android : le miroir de Maven Central ne remplace plus le Gradle Plugin Portal implicite (plugin kotlin-dsl introuvable dans android55) et n'est ajouté qu'aux listes de dépôts déjà renseignées. Contenu identique à android53.
+
 ## [1.19.18-android55] - 2026-12-13
 
 - Compilation Android : le miroir de Maven Central respecte les builds qui imposent leurs dépôts dans les settings (erreur « prefer settings repositories » d'android54). Contenu identique à android53.
