@@ -6,6 +6,17 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.22</title>
+      <pubDate>Mon, 14 Dec 2026 18:17:40 GMT</pubDate>
+      <sparkle:version>115</sparkle:version>
+      <sparkle:shortVersionString>1.19.22</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Guide TV&lt;/b&gt; : nouveau réglage &lt;b&gt;Chaînes à l&amp;#x27;ouverture du guide&lt;/b&gt; (Toutes les chaînes par défaut, Favoris ou Récents) ; sur iPhone/iPad le guide ne s&amp;#x27;ouvre plus d&amp;#x27;office sur les Favoris (souvent vides de programmes) ; bouton &lt;b&gt;Afficher toutes les chaînes&lt;/b&gt; quand la sélection est vide.&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.22/Kastideo-1.19.22.dmg" length="50490501" type="application/octet-stream" sparkle:edSignature="miFc+IB5a9HBBVyXBatQIARfwU7acRb6/wHh0ZzKEYA6jlAEnWGOkQ8gYkfv3XVzopI6Bi97sjbe9Z7/9kSQCQ==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.20</title>
       <pubDate>Sun, 13 Dec 2026 21:46:45 GMT</pubDate>
       <sparkle:version>114</sparkle:version>
@@ -458,16 +469,6 @@
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description>&lt;p&gt;&lt;b&gt;Avertissement légal.&lt;/b&gt; Au premier lancement et après chaque mise à jour, Kastideo affiche un avertissement en français ou en anglais : aucun contenu fourni, aucune affiliation, vos propres sources et contenus, droit d&amp;#x27;auteur, responsabilité. Il faut l&amp;#x27;accepter (« J&amp;#x27;ai compris et j&amp;#x27;accepte ») ou quitter. Il se relit dans Réglages &amp;gt; À propos &amp;gt; Avertissement légal, dans la nouvelle page d&amp;#x27;aide « Avertissement légal » et dans le README.&lt;/p&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.9/Kastideo-1.7.9.dmg" length="47685427" type="application/octet-stream" sparkle:edSignature="aQWymCNzoCN4WlUcEoLTUpofrrt28x7j/M9SFR3njK99EZgCz6af8Km9thGY9RRiPZNMMulZh07iHQiHpcqADw==" />
-    </item>
-    <item>
-      <title>Kastideo 1.7.8</title>
-      <pubDate>Sat, 31 Oct 2026 16:47:42 GMT</pubDate>
-      <sparkle:version>71</sparkle:version>
-      <sparkle:shortVersionString>1.7.8</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;Bouton Arrêt dans la barre de lecture.&lt;/b&gt; Un bouton ■ à côté de lecture / pause (et &lt;b&gt;⌘.&lt;/b&gt;) arrête le flux sans repasser par l&amp;#x27;accueil. La zone vidéo affiche « Aucune lecture » avec un bouton &lt;b&gt;Relancer&lt;/b&gt;. La position d&amp;#x27;un film ou d&amp;#x27;un épisode est mémorisée pour la reprise ; pendant une diffusion, l&amp;#x27;arrêt ferme la diffusion et le téléviseur reprend son programme ; si la chaîne est en cours d&amp;#x27;enregistrement, Kastideo demande confirmation.&lt;/p&gt;
-&lt;p&gt;&lt;b&gt;Cast sur Mac : ça fonctionne.&lt;/b&gt; Les corrections 1.7.5 à 1.7.7 ont été confirmées sur une TV Android.&lt;/p&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.8/Kastideo-1.7.8.dmg" length="47645017" type="application/octet-stream" sparkle:edSignature="jOMnw/EJE+3O8v+zoF1SEBmC5c+RtfQWn6Nlm+KnQ7sEVfMpU6NkDJZ++8kQiKvvZXAoa/MtUnD4ANDdDZVJCA==" />
     </item>
   </channel>
 </rss>
