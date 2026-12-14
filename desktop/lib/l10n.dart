@@ -108,6 +108,8 @@ class L10n {
   }
 
   static const Map<String, String> _en = {
+    'Chaînes à l\'ouverture du guide': 'Channels when opening the guide',
+    'Afficher toutes les chaînes': 'Show all channels',
     'Guides TV': 'TV guides',
     'Fusionner avec un guide complémentaire': 'Merge with an additional guide',
     'Le guide de votre fournisseur reste prioritaire : le guide complémentaire remplit seulement les chaînes qui n\'ont pas de programme, en les rapprochant par leur nom (« |FR| TF1 FHD » → TF1). Il donne aussi leur programme aux chaînes du monde françaises, belges et suisses. Guide gratuit et communautaire de xmltvfr.fr, rechargé toutes les 12 heures. En cas d\'échec, le dernier guide reçu est conservé.': 'Your provider\'s guide takes priority: the additional guide only fills in channels with no programme, matching them by name (“|FR| TF1 FHD” → TF1). It also gives French, Belgian and Swiss world channels their programme. Free community guide from xmltvfr.fr, reloaded every 12 hours. If a download fails, the last guide received is kept.',

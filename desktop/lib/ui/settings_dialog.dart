@@ -153,7 +153,7 @@ Widget _settingRow(BuildContext context, String label, Widget control, {double l
 Widget _section(String title, List<Widget> children) => Padding(
       padding: const EdgeInsets.only(bottom: 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(title, style: kText(14, weight: FontWeight.w800, color: KPalette.accent)),
+        Text(title, style: kText(17, weight: FontWeight.w800, color: KPalette.accent)),
         const SizedBox(height: 8),
         Container(
           width: double.infinity,
@@ -1776,6 +1776,19 @@ class _StartPageSection extends StatelessWidget {
           value: settings.guideStart,
           options: [('now', tr('Maintenant')), ('last', tr('Dernière position'))],
           onChanged: (v) => settings.setString('guide.start', v),
+        ),
+      ),
+      _settingRow(
+        context,
+        tr('Chaînes à l\'ouverture du guide'),
+        labelWidth: 230,
+        vertical: 4,
+        expand: true,
+        PickerField<String>(
+          title: tr('Chaînes à l\'ouverture du guide'),
+          value: settings.guideChannels,
+          options: [('all', tr('Toutes les chaînes')), ('favorites', tr('Favoris')), ('recents', tr('Récents'))],
+          onChanged: (v) => settings.setString('guide.channels', v),
         ),
       ),
       Text(

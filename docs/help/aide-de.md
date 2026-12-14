@@ -418,6 +418,8 @@ Der Sender füllt das gesamte Bild, wie im Fernsehen. Beim ersten Erscheinen set
 
 ## Das TV-Programm-Raster {#guide-grille}
 
+**Sender beim Öffnen des Programms** (Einstellungen, Bereich Replay): **Alle Sender** (Standard), **Favoriten** oder **Zuletzt gesehen**. Ist die Auswahl leer, wechselt die Taste **Alle Sender anzeigen** mit einem Tipp; das Filtermenü oben im Programm ändert sie jederzeit.
+
 <!--pc-->
 Einstellungen > Allgemein > Startseite > **Beim Öffnen des Programms**: **Jetzt** (aktuelle Uhrzeit) oder **Letzte Position** (Uhrzeit und Kategorie des letzten Besuchs). Auf der Serienseite markiert **Gesehen / nicht gesehen** eine Staffel oder die ganze Serie.
 <!--/pc-->

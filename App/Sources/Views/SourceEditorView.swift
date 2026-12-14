@@ -80,10 +80,10 @@ struct SourceEditorView: View {
             Form {
                 Section {
                     Picker("Type de source", selection: $mode) {
-                        Section("Abonnement IPTV") {
+                        AccentSection("Abonnement IPTV") {
                             ForEach([Mode.xtream, .m3uURL, .m3uFile]) { Label($0.label, systemImage: $0.icon).tag($0) }
                         }
-                        Section("Vos vidéos") {
+                        AccentSection("Vos vidéos") {
                             ForEach([Mode.folders, .jellyfin, .emby, .plex]) { Label($0.label, systemImage: $0.icon).tag($0) }
                         }
                     }
@@ -103,7 +103,7 @@ struct SourceEditorView: View {
                             .textContentType(.username)
                         passwordField(String(localized: "Mot de passe"))
                     } header: {
-                        Text("Connexion")
+                        Text("Connexion").settingsHeader()
                     } footer: {
                         Text("Le mot de passe est enregistré dans le trousseau macOS. Les chaînes en direct sont lues au format HLS (.m3u8).")
                     }
@@ -111,7 +111,7 @@ struct SourceEditorView: View {
                     Section {
                         TextField("Adresse M3U / M3U8", text: $playlistURL, prompt: Text("http://exemple.com/get.php?…"))
                     } header: {
-                        Text("Playlist")
+                        Text("Playlist").settingsHeader()
                     } footer: {
                         if detectedXtream != nil {
                             Label("Adresse Xtream détectée : la source sera enregistrée en Xtream Codes (chargement bien plus rapide, guide TV inclus, mot de passe dans le trousseau).",
@@ -120,7 +120,7 @@ struct SourceEditorView: View {
                         }
                     }
                 case .m3uFile:
-                    Section("Playlist") {
+                    AccentSection("Playlist") {
                         HStack {
                             Text(fileName.isEmpty ? String(localized: "Aucun fichier choisi") : fileName)
                                 .foregroundStyle(fileName.isEmpty ? .secondary : .primary)
@@ -138,7 +138,7 @@ struct SourceEditorView: View {
                             .textContentType(.username)
                         passwordField(String(localized: "Mot de passe (ou clé d'API) — facultatif"))
                     } header: {
-                        Text("Connexion au serveur")
+                        Text("Connexion au serveur").settingsHeader()
                     } footer: {
                         Text("Les bibliothèques de films, de séries et de vidéos du serveur apparaissent dans Films et Séries. La lecture est directe (sans conversion) et la reprise de lecture ainsi que les contenus vus sont partagés avec le serveur et ses autres appareils.")
                     }
@@ -154,7 +154,7 @@ struct SourceEditorView: View {
                                 .fixedSize()
                         }
                     } header: {
-                        Text("Guide TV")
+                        Text("Guide TV").settingsHeader()
                     } footer: {
                         Text(mode == .xtream
                              ? String(localized: "Vide : guide fourni par le serveur Xtream. Choisissez un guide xmltvfr.fr ou votre propre adresse pour le remplacer ; la fusion avec un guide complémentaire se règle dans Réglages > Guides TV.")
@@ -310,7 +310,7 @@ struct SourceEditorView: View {
                 Label("Ajouter un dossier…", systemImage: "folder.badge.plus")
             }
         } header: {
-            Text("Dossiers à examiner")
+            Text("Dossiers à examiner").settingsHeader()
         } footer: {
             Text("Disque interne, clé ou disque USB, ou partage d'un NAS : montez d'abord le partage dans le Finder (Aller > Se connecter au serveur…), puis choisissez-le ici. Les films (« Titre (2020).mkv »), les séries (« Série S01E02 ») et les autres vidéos sont reconnus d'après leur nom ; avec une clé TMDB, ils reçoivent affiches et fiches. Les sous-titres .srt placés à côté sont chargés à la lecture.")
         }
@@ -362,7 +362,7 @@ struct SourceEditorView: View {
                 .buttonStyle(.borderless)
             }
         } header: {
-            Text("Connexion au serveur")
+            Text("Connexion au serveur").settingsHeader()
         } footer: {
             Text("« Se connecter avec Plex » ouvre plex.tv dans le navigateur : autorisez Kastideo, et les serveurs de votre compte sont proposés. Les bibliothèques de films et de séries apparaissent dans Films et Séries, avec la reprise de lecture partagée.")
         }

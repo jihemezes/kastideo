@@ -76,7 +76,7 @@ struct IOSCategoryManagerView: View {
                     }
                 }
             } header: {
-                Text("Masquer les catégories contenant…")
+                Text("Masquer les catégories contenant…").settingsHeader()
             } footer: {
                 Text("Toute catégorie dont le nom contient un de ces mots disparaît de Kastideo.")
             }

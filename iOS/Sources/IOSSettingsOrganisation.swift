@@ -14,7 +14,7 @@ struct IOSAppearanceSection: View {
     @AppStorage("adult.show") private var showAdult = false
 
     var body: some View {
-        Section("Apparence") {
+        AccentSection("Apparence") {
             Picker("Thème", selection: $appearance) {
                 Text("Sombre").tag("dark")
                 Text("Clair").tag("light")
@@ -52,7 +52,7 @@ struct IOSAppearanceSection: View {
                 ForEach(IOSCatalogMode.allCases) { Label($0.label, systemImage: $0.icon).tag($0.rawValue) }
             }
         } header: {
-            Text("Affichage par défaut")
+            Text("Affichage par défaut").settingsHeader()
         } footer: {
             Text("Vous pouvez aussi changer l'affichage à tout moment avec le bouton en haut à gauche de chaque onglet.")
         }
@@ -104,7 +104,7 @@ struct IOSOrganisationSection: View {
                 Label("Pays et langues", systemImage: "globe.europe.africa")
             }
         } header: {
-            Text("Organisation")
+            Text("Organisation").settingsHeader()
         } footer: {
             Text("Ordre, masquage et noms des catégories ; pays montrés dans l'affichage Cinéma. Pour réordonner les chaînes d'une catégorie : onglet Direct en liste, choisissez la catégorie puis « Réordonner les chaînes… ».")
         }
@@ -123,7 +123,7 @@ struct IOSOrganisationSection: View {
             startPicker(.movie, $startMovie)
             startPicker(.series, $startSeries)
         } header: {
-            Text("Page de départ")
+            Text("Page de départ").settingsHeader()
         } footer: {
             Text("Page affichée en ouvrant Direct, Films ou Séries (Liste ou Grille) ; en affichage Cinéma, cette catégorie devient la première rangée. « Dernière consultée » reprend la catégorie où vous étiez.")
         }

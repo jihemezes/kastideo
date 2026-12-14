@@ -63,7 +63,7 @@ struct AboutSettingsView: View {
                 }
                 Toggle("Masquer les boutons « Offrir un café » (accueil, nouveautés)", isOn: $hidden)
             } header: {
-                Text("Soutenir Kastideo")
+                Text("Soutenir Kastideo").settingsHeader()
             }
 
             Section {
@@ -75,7 +75,7 @@ struct AboutSettingsView: View {
                 }
                 Button("Avertissement légal…") { showLegal = true }
             } header: {
-                Text("Liens")
+                Text("Liens").settingsHeader()
             }
         }
         .formStyle(.grouped)

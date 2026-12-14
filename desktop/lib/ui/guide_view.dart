@@ -111,6 +111,13 @@ class GuideErrorBanner extends StatelessWidget {
   }
 }
 
+/// Filtre de chaînes à l'ouverture du guide (Réglages : « Chaînes à l'ouverture du guide »).
+ChannelFilter openingFilter(AppSettings settings) => switch (settings.guideChannels) {
+      'favorites' => const FavoriteChannels(),
+      'recents' => const RecentChannels(),
+      _ => const AllChannels(),
+    };
+
 /// Menu de choix du filtre de chaînes.
 Future<ChannelFilter?> pickChannelFilter(BuildContext context, Offset position) async {
   final library = context.library;
@@ -204,6 +211,7 @@ class _GuideViewState extends State<GuideView> {
   }
 
   void _restoreLast(AppSettings settings) {
+    _filter = openingFilter(settings);
     if (settings.guideStart != 'last') return;
     final start = settings.guideLastStart;
     if (start != null) _start = DateTime.fromMillisecondsSinceEpoch(start * 1000);
@@ -392,10 +400,14 @@ class _GuideViewState extends State<GuideView> {
             Text(
               searching
                   ? tr('Aucune chaîne ne correspond à cette recherche.')
-                  : tr('Le guide TV n\'est pas chargé, ou aucune chaîne de ce filtre n\'a de programmes. Vérifiez l\'état du guide dans Réglages > Sources et le guide de secours dans Réglages > Général.'),
+                  : tr('Le guide TV n\'est pas chargé, ou aucune chaîne de ce filtre n\'a de programmes. Vérifiez l\'état des guides dans Réglages > Guides TV.'),
               textAlign: TextAlign.center,
               style: kText(13, color: KPalette.secondaryText),
             ),
+            if (!searching && _filter is! AllChannels) ...[
+              const SizedBox(height: 12),
+              FilledButton(onPressed: () => setState(() => _filter = const AllChannels()), child: Text(tr('Afficher toutes les chaînes'))),
+            ],
           ],
         ]),
       ),

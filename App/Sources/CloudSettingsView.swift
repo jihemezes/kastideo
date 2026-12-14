@@ -62,7 +62,7 @@ struct CloudSettingsSection: View {
                 Button("Effacer les fichiers de synchronisation", role: .destructive) { confirmErase = true }
             }
         } header: {
-            Text("iCloud")
+            Text("iCloud").settingsHeader()
         } footer: {
             Text("Retrouvez vos sources, favoris et la reprise de lecture sur tous vos iPhone, iPad et Mac. Choisissez sur chaque appareil le même dossier d'iCloud Drive (par exemple « Kastideo ») : Kastideo y dépose de petits fichiers. Les mots de passe y sont chiffrés avec la phrase secrète (à saisir une fois par appareil). La modification la plus récente l'emporte. Dossiers, fichiers locaux et galerie restent propres à chaque appareil.")
         }

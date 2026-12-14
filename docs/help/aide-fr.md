@@ -418,6 +418,8 @@ La chaîne occupe tout le cadre, comme sur une télévision. Au premier affichag
 
 ## Le Guide TV en grille {#guide-grille}
 
+**Chaînes à l'ouverture du guide** (Réglages, rubrique Replay) : **Toutes les chaînes** (par défaut), **Favoris** ou **Récents**. Si la sélection est vide, le bouton **Afficher toutes les chaînes** la remplace d'un geste ; le menu de filtre en haut du guide permet aussi d'en changer à tout moment.
+
 <!--pc-->
 Réglages > Général > Page de départ > **À l'ouverture du guide** : **Maintenant** (heure actuelle) ou **Dernière position** (l'heure et la catégorie de votre dernière visite). Sur la fiche d'une série, **Vu / non vu** marque une saison ou toute la série.
 <!--/pc-->

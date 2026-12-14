@@ -418,6 +418,8 @@ The channel fills the whole frame, like on a television. The first time it appea
 
 ## The TV Guide grid {#guide-grille}
 
+**Channels when opening the guide** (Settings, Replay section): **All channels** (default), **Favorites** or **Recents**. If the selection is empty, the **Show all channels** button switches in one tap; the filter menu at the top of the guide also changes it at any time.
+
 <!--pc-->
 Settings > General > Start page > **When opening the guide**: **Now** (current time) or **Last position** (the time and category of your last visit). On a series page, **Watched / unwatched** marks a season or the whole series.
 <!--/pc-->

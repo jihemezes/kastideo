@@ -418,6 +418,8 @@ O canal ocupa todo o quadro, como em uma televisão. Na primeira vez que aparece
 
 ## O guia de TV em grade {#guide-grille}
 
+**Canais ao abrir o guia** (Ajustes, seção Replay): **Todos os canais** (padrão), **Favoritos** ou **Recentes**. Se a seleção estiver vazia, o botão **Mostrar todos os canais** a substitui com um toque; o menu de filtro no topo do guia também permite mudá-la a qualquer momento.
+
 <!--pc-->
 Ajustes > Geral > Página inicial > **Ao abrir o guia**: **Agora** (hora atual) ou **Última posição** (hora e categoria da última visita). Na ficha de uma série, **Visto / não visto** marca uma temporada ou a série inteira.
 <!--/pc-->

@@ -408,6 +408,12 @@ void _openGuide(BuildContext context) {
         return [
           TvEntry(tr('À l\'ouverture du guide'), (c) => _choose(c, tr('À l\'ouverture du guide'), [('now', tr('Maintenant')), ('last', tr('Dernière position'))], s.guideStart,
               (v) => c.settings.setString('guide.start', v)), detail: s.guideStart == 'last' ? tr('Dernière position') : tr('Maintenant')),
+          TvEntry(
+              tr('Chaînes à l\'ouverture du guide'),
+              (c) => _choose(c, tr('Chaînes à l\'ouverture du guide'),
+                  [('all', tr('Toutes les chaînes')), ('favorites', tr('Favoris')), ('recents', tr('Récents'))], s.guideChannels,
+                  (v) => c.settings.setString('guide.channels', v)),
+              detail: switch (s.guideChannels) { 'favorites' => tr('Favoris'), 'recents' => tr('Récents'), _ => tr('Toutes les chaînes') }),
           TvEntry(tr('Guide TV de secours'), (c) => c.guide.setFallbackEnabled(!guide.fallbackEnabled), detail: _yes(guide.fallbackEnabled)),
           TvEntry(tr('Recharger le guide TV'), (c) {
             c.guide.refreshAll();

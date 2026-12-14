@@ -3,6 +3,14 @@
 Toutes les évolutions notables de Kastideo sont consignées ici.
 Les notes de chaque version sont reprises automatiquement dans la GitHub Release correspondante.
 
+## [1.19.22] - 2026-12-14
+
+- **Guide TV** : nouveau réglage **Chaînes à l'ouverture du guide** (Toutes les chaînes par défaut, Favoris ou Récents) ; sur iPhone/iPad le guide ne s'ouvre plus d'office sur les Favoris (souvent vides de programmes) ; bouton **Afficher toutes les chaînes** quand la sélection est vide.
+
+## [1.19.21] - 2026-12-13
+
+- **Réglages** : titres de rubriques mis en valeur partout (couleur d'accent, gras) et plus grands, désormais aussi sur iPhone, iPad et Apple TV (y compris la fiche d'une source et l'ajout de source) ; taille augmentée sur Mac, Windows, Linux et Android.
+
 ## [1.19.20] - 2026-12-13
 
 - **Guide TV** : sans chaîne de direct dans l'abonnement (ou avec les seules Chaînes du monde comme source), « Toutes les chaînes » affiche les chaînes du monde ayant un programme, au lieu de « Aucune chaîne » ; sur Apple TV, le guide s'ouvre sur la rubrique 🌍 Chaînes du monde.

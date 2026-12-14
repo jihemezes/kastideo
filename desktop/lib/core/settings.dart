@@ -139,6 +139,9 @@ class AppSettings extends ChangeNotifier {
 
   /// Guide TV à l'ouverture : « now » (heure actuelle) ou « last » (heure et catégorie de la dernière visite).
   String get guideStart => _prefs.getString('guide.start') ?? 'now';
+
+  /// Chaînes affichées à l'ouverture du guide : all, favorites ou recents.
+  String get guideChannels => _prefs.getString('guide.channels') ?? 'all';
   int? get guideLastStart => _prefs.getInt('guide.last.start');
   String get guideLastCategory => _prefs.getString('guide.last.category') ?? '';
   void rememberGuide(int startS, String category) {

@@ -1,18 +1,21 @@
 import SwiftUI
 
 extension View {
-    /// Titre de rubrique des Réglages : sur Mac, en couleur d'accent et en gras pour bien se repérer dans la fenêtre.
+    /// Titre de rubrique des Réglages : en couleur d'accent, gras et plus grand, pour bien se repérer (Mac, iPhone,
+    /// iPad, Apple TV). Sur iPhone/iPad, sans les majuscules forcées des en-têtes de liste.
     @ViewBuilder
     func settingsHeader() -> some View {
         #if os(macOS)
-        self.font(.headline).foregroundStyle(Color.accentColor)
+        self.font(.title3.weight(.bold)).foregroundStyle(Color.accentColor)
+        #elseif os(tvOS)
+        self.font(.title3.weight(.bold)).foregroundStyle(Color.accentColor)
         #else
-        self
+        self.font(.title3.weight(.bold)).foregroundStyle(Color.accentColor).textCase(nil)
         #endif
     }
 }
 
-/// Section de formulaire dont le titre est mis en valeur (couleur d'accent sur Mac) ; identique à `Section("Titre")` ailleurs.
+/// Section de formulaire dont le titre est mis en valeur (couleur d'accent, gras, plus grand) sur toutes les plateformes Apple.
 struct AccentSection<Content: View>: View {
     let title: LocalizedStringKey
     @ViewBuilder let content: () -> Content

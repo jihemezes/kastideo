@@ -11,7 +11,7 @@ import '../core/settings.dart' show AppSettings;
 import '../core/themes.dart';
 import '../l10n.dart';
 import '../theme.dart';
-import 'guide_view.dart' show AllChannels, CategoryChannels, ChannelFilter, FavoriteChannels, RecentChannels, ThemeChannels, WorldChannels, channelFilterTitle, channelsFor;
+import 'guide_view.dart' show AllChannels, CategoryChannels, ChannelFilter, FavoriteChannels, RecentChannels, ThemeChannels, WorldChannels, channelFilterTitle, openingFilter, channelsFor;
 import 'themes_view.dart' show hm, timeRange;
 import 'tv_shell.dart';
 import 'widgets.dart' show LogoView;
@@ -62,6 +62,7 @@ class _TvGuideState extends State<TvGuide> with TvKeys<TvGuide> {
     if (_ready) return;
     _ready = true;
     final settings = _settings = context.settings;
+    _filter = openingFilter(settings);
     if (settings.guideStart == 'last') {
       final start = settings.guideLastStart;
       if (start != null) {

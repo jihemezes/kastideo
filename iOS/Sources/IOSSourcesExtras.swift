@@ -23,7 +23,7 @@ struct IOSActiveSourceSection: View {
                     set: { store.dedupeSources = $0 }))
                     .disabled(store.activeSource != nil)
             } header: {
-                Text("Abonnements")
+                Text("Abonnements").settingsHeader()
             } footer: {
                 Text("Choisissez l'abonnement à afficher sans désactiver les autres. Avec « Toutes les sources », un film ou une série fourni par plusieurs comptes n'apparaît qu'une fois.")
             }

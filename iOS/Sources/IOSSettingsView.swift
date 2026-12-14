@@ -51,7 +51,7 @@ struct IOSSettingsView: View {
         NavigationStack {
             Form {
                 if family == .content {
-                    Section("Sources") {
+                    AccentSection("Sources") {
                         ForEach(store.sources) { source in
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
@@ -123,12 +123,12 @@ struct IOSSettingsView: View {
                         NavigationLink { IOSSendToTVView() } label: { Label("Envoyer vers l'Apple TV…", systemImage: "appletv") }
                         if let message { Text(message).font(.caption).foregroundStyle(.secondary) }
                     } header: {
-                        Text("Sauvegarde")
+                        Text("Sauvegarde").settingsHeader()
                     } footer: {
                         Text("Même fichier que sur Mac, Windows, Linux et Android : enregistrez-le dans iCloud Drive pour le retrouver sur tous vos appareils.")
                     }
                 } else {
-                    Section("Lecture") {
+                    AccentSection("Lecture") {
                         Picker("Mise en mémoire", selection: $buffering) {
                             ForEach(BufferingMode.allCases) { Text($0.label).tag($0.rawValue) }
                         }
@@ -154,7 +154,7 @@ struct IOSSettingsView: View {
                     IOSCinemaSection()
                     IOSAppearanceSection()
                     HistoriesSection()
-                    Section("À propos") {
+                    AccentSection("À propos") {
                         LabeledContent("Version", value: ReleaseNotes.currentVersion)
                         if FileManager.default.fileExists(atPath: PlaybackLog.currentFile.path) {
                             ShareLink(item: PlaybackLog.currentFile) { Label("Partager le journal de lecture", systemImage: "doc.text") }

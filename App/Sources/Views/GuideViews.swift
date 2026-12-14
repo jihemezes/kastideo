@@ -8,6 +8,9 @@ struct GuideView: View {
     @AppStorage("guide.span") private var spanHours = 3
     @State private var windowStart = GuideView.defaultStart()
     @State private var filter: TVModel.Filter = .all
+    @State private var filterSet = false
+    /// Chaînes affichées à l'ouverture du guide (Réglages > Replay) : all, favorites ou recents.
+    @AppStorage("guide.channels") private var openChannels = "all"
     @State private var query = ""
     @State private var rows: [MediaItem] = []
 
@@ -32,6 +35,11 @@ struct GuideView: View {
             GuideErrorBanner().padding(.vertical, 6)
             Divider()
             content
+        }
+        .onAppear {
+            guard !filterSet else { return }
+            filterSet = true
+            filter = openChannels == "favorites" ? .favorites : openChannels == "recents" ? .recents : .all
         }
         .task(id: RowsKey(filter: filter, query: query,
                           guideChannels: store.epg.channelCount, liveCount: store.count(for: .live))) {
@@ -165,11 +173,17 @@ struct GuideView: View {
                 ProgressView("Chargement du guide TV…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ContentUnavailableView(query.isEmpty ? String(localized: "Aucun programme") : String(localized: "Aucun résultat"),
-                                       systemImage: "calendar",
-                                       description: Text(query.isEmpty
-                                            ? String(localized: "Le guide TV n'est pas chargé, ou aucune chaîne de ce filtre n'a de programmes. Vérifiez l'état des guides dans Réglages > Guides TV.")
-                                            : String(localized: "Aucune chaîne ne correspond à cette recherche.")))
+                ContentUnavailableView {
+                    Label(query.isEmpty ? String(localized: "Aucun programme") : String(localized: "Aucun résultat"), systemImage: "calendar")
+                } description: {
+                    Text(query.isEmpty
+                         ? String(localized: "Le guide TV n'est pas chargé, ou aucune chaîne de ce filtre n'a de programmes. Vérifiez l'état des guides dans Réglages > Guides TV.")
+                         : String(localized: "Aucune chaîne ne correspond à cette recherche."))
+                } actions: {
+                    if query.isEmpty, filter != .all {
+                        Button("Afficher toutes les chaînes") { filter = .all }
+                    }
+                }
             }
         } else {
             GeometryReader { geo in

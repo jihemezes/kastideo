@@ -130,11 +130,11 @@ struct IOSAddSourceView: View {
         Form {
             if existing == nil {
                 Picker("Type", selection: $mode) {
-                    Section("Abonnement IPTV") {
+                    AccentSection("Abonnement IPTV") {
                         Text("Xtream Codes").tag(Mode.xtream)
                         Text("Liste M3U (URL)").tag(Mode.m3u)
                     }
-                    Section("Mes vidéos") {
+                    AccentSection("Mes vidéos") {
                         Text("Jellyfin").tag(Mode.jellyfin)
                         Text("Emby").tag(Mode.emby)
                         Text("Plex").tag(Mode.plex)
@@ -147,13 +147,13 @@ struct IOSAddSourceView: View {
                 LabeledContent("Type", value: mode.label)
             }
 
-            Section("Nom (facultatif)") {
+            AccentSection("Nom (facultatif)") {
                 TextField(mode.isIPTV ? "Mon abonnement IPTV" : "Mes vidéos", text: $name)
             }
 
             switch mode {
             case .xtream:
-                Section("Connexion") {
+                AccentSection("Connexion") {
                     TextField("Serveur (http://exemple.com:8080)", text: $server)
                         .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
                     TextField("Identifiant", text: $username)
@@ -170,7 +170,7 @@ struct IOSAddSourceView: View {
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             case .m3u:
-                Section("Playlist") {
+                AccentSection("Playlist") {
                     TextField("https://…/playlist.m3u", text: $playlist)
                         .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
                     if detectedXtream != nil {
@@ -187,7 +187,7 @@ struct IOSAddSourceView: View {
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                     SecureField(existing == nil ? "Mot de passe (facultatif)" : "Mot de passe (vide : conserver)", text: $password)
                 } header: {
-                    Text("Serveur \(mode.label)")
+                    Text("Serveur \(mode.label)").settingsHeader()
                 } footer: {
                     Text("Sur le réseau de la maison, l'iPhone doit être sur le même Wi-Fi que le serveur (ou relié par un VPN). Films et séries apparaissent dans Films et Séries, sous « Mes vidéos ».")
                 }
@@ -198,7 +198,7 @@ struct IOSAddSourceView: View {
                     SecureField(existing == nil ? "Jeton Plex (facultatif)" : "Jeton Plex (vide : conserver)", text: $token)
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                 } header: {
-                    Text("Serveur Plex")
+                    Text("Serveur Plex").settingsHeader()
                 } footer: {
                     Text("Le jeton (X-Plex-Token) n'est pas nécessaire si le serveur est ouvert au réseau local.")
                 }
@@ -212,7 +212,7 @@ struct IOSAddSourceView: View {
                     }
                     Button { pickingFolder = true } label: { Label("Choisir un dossier…", systemImage: "plus.circle") }
                 } header: {
-                    Text("Dossiers")
+                    Text("Dossiers").settingsHeader()
                 } footer: {
                     Text("Dossiers de l'iPhone, d'iCloud Drive, d'une clé USB ou d'un NAS (partage réseau ajouté dans l'app Fichiers). Films et séries sont reconnus d'après les noms de fichiers.")
                 }
@@ -225,7 +225,7 @@ struct IOSAddSourceView: View {
                     GuidePresetMenu(title: String(localized: "Choisir un guide…")) { epg = $0 }
                         .frame(minHeight: 44)
                 } header: {
-                    Text("Guide TV")
+                    Text("Guide TV").settingsHeader()
                 } footer: {
                     Text("Vide : guide envoyé par votre fournisseur. Choisissez un guide xmltvfr.fr ou votre propre adresse pour le remplacer ; la fusion avec un guide complémentaire se règle dans Réglages > Guides TV.")
                 }

@@ -19,6 +19,8 @@ struct IOSGuideView: View {
     @State private var jumpToken = 0
     @AppStorage("guide.start") private var guideStart = "now"
     @AppStorage("ios.guide.lastScope") private var lastScope = ""
+    /// Chaînes affichées à l'ouverture du guide (Réglages > Replay et guide) : all, favorites ou recents.
+    @AppStorage("guide.channels") private var openChannels = "all"
     @AppStorage("ios.guide.lastSlot") private var lastSlot = -1
     @State private var restored = false
 
@@ -33,7 +35,7 @@ struct IOSGuideView: View {
     private static let hours = [8, 12, 14, 18, 20, 21, 22, 23]
 
     private var effectiveScope: Scope {
-        scope ?? (store.favoriteIDs.contains { store.shownItem(id: $0)?.kind == .live } ? .favorites : .all)
+        scope ?? (openChannels == "favorites" ? .favorites : openChannels == "recents" ? .recents : .all)
     }
 
     private var channels: [MediaItem] {
@@ -180,11 +182,20 @@ struct IOSGuideView: View {
     }
 
     private var emptyView: some View {
-        ContentUnavailableView("Aucune chaîne", systemImage: "calendar",
-                               description: Text(store.epg.isEmpty
-                                                 ? String(localized: "Le guide TV n'est pas encore chargé. Tirez pour actualiser depuis l'accueil.")
-                                                 : String(localized: "Aucune chaîne avec guide dans cette sélection.")))
-            .background(Color(.systemBackground))
+        ContentUnavailableView {
+            Label("Aucune chaîne", systemImage: "calendar")
+        } description: {
+            Text(store.epg.isEmpty
+                 ? String(localized: "Le guide TV n'est pas encore chargé. Tirez pour actualiser depuis l'accueil.")
+                 : String(localized: "Aucune chaîne avec guide dans cette sélection."))
+        } actions: {
+            if effectiveScope != .all {
+                Button("Afficher toutes les chaînes") { scope = .all }
+                    .buttonStyle(.borderedProminent)
+                    .frame(minHeight: 44)
+            }
+        }
+        .background(Color(.systemBackground))
     }
 
     private func dayStart(now: Date) -> Date {

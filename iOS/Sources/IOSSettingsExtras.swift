@@ -8,6 +8,7 @@ struct IOSReplaySection: View {
     @AppStorage(ReplaySettings.returnToLiveKey) private var returnToLive = true
     @AppStorage(ReplaySettings.offsetKey) private var offset = 0
     @AppStorage("guide.start") private var guideStart = "now"
+    @AppStorage("guide.channels") private var openChannels = "all"
 
     var body: some View {
         Section {
@@ -16,6 +17,11 @@ struct IOSReplaySection: View {
                 Text("En haut de la liste").tag("top")
                 Text("Dernière position").tag("last")
             }
+            Picker("Chaînes à l'ouverture du guide", selection: $openChannels) {
+                Text("Toutes les chaînes").tag("all")
+                Text("Favoris").tag("favorites")
+                Text("Récents").tag("recents")
+            }
             Toggle("Revoir les programmes passés (replay)", isOn: $enabled)
             if enabled {
                 Stepper("Jours passés dans le guide : \(guideDays)", value: $guideDays, in: 1...14)
@@ -23,7 +29,7 @@ struct IOSReplaySection: View {
                 Stepper("Correction de l'heure : \(offset) min", value: $offset, in: -180...180, step: 15)
             }
         } header: {
-            Text("Replay")
+            Text("Replay").settingsHeader()
         } footer: {
             Text("Disponible sur les chaînes marquées ↺ quand votre fournisseur garde une archive (souvent 3 à 14 jours). Si un replay démarre au mauvais moment, ajustez la correction de l'heure.")
         }
@@ -61,7 +67,7 @@ struct IOSCinemaSection: View {
                 Stepper("Défilement toutes les \(Int(interval)) s", value: $interval, in: 4...20, step: 1)
             }
         } header: {
-            Text("Affichage Cinéma")
+            Text("Affichage Cinéma").settingsHeader()
         } footer: {
             Text("Le bouton en haut à gauche de Direct, Films et Séries change l'affichage : Cinéma, liste, thèmes ou guide TV.")
         }

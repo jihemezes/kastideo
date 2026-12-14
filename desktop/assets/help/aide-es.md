@@ -418,6 +418,8 @@ El canal ocupa todo el cuadro, como en un televisor. La primera vez que aparece,
 
 ## La guía de TV en cuadrícula {#guide-grille}
 
+**Canales al abrir la guía** (Ajustes, sección Replay): **Todos los canales** (por defecto), **Favoritos** o **Recientes**. Si la selección está vacía, el botón **Mostrar todos los canales** la sustituye de un toque; el menú de filtro de arriba también permite cambiarla en cualquier momento.
+
 <!--pc-->
 Ajustes > General > Página de inicio > **Al abrir la guía**: **Ahora** (hora actual) o **Última posición** (la hora y la categoría de su última visita). En la ficha de una serie, **Visto / no visto** marca una temporada o toda la serie.
 <!--/pc-->

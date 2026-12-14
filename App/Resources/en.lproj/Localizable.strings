@@ -1725,3 +1725,5 @@
 "Guide non rechargé" = "Guide not reloaded";
 "Le dernier guide reçu reste affiché." = "The last guide received is still shown.";
 "Le guide TV n'est pas chargé, ou aucune chaîne de ce filtre n'a de programmes. Vérifiez l'état des guides dans Réglages > Guides TV." = "The TV guide is not loaded, or no channel in this filter has programmes. Check the state of the guides in Settings > TV guides.";
+"Chaînes à l'ouverture du guide" = "Channels when opening the guide";
+"Afficher toutes les chaînes" = "Show all channels";

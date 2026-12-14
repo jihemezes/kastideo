@@ -207,7 +207,7 @@ struct CountrySettingsSection: View {
                     .disabled(selected.isEmpty)
             }
         } header: {
-            Text("Pays et langues (interface Cinéma)")
+            Text("Pays et langues (interface Cinéma)").settingsHeader()
         } footer: {
             Text("Les derniers ajouts, les tendances, le bandeau « à la une » et les rangées par catégorie de l'interface Cinéma ne montrent que les pays choisis. Le pays est repéré dans le nom des catégories (« FR| », « |PT| », « FRANCE », « VOSTFR »…). Les listes et la recherche restent complètes.")
         }

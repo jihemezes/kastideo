@@ -560,7 +560,7 @@ struct IOSYouTubeSettingsSection: View {
             }
             Link("Ouvrir la console Google Cloud", destination: URL(string: "https://console.cloud.google.com/apis/library/youtube.googleapis.com")!)
         } header: {
-            Text("YouTube")
+            Text("YouTube").settingsHeader()
         } footer: {
             Text("Sans clé, vous pouvez suivre des chaînes (collez leur lien ou @pseudo) et lire des vidéos ou playlists collées. La recherche demande votre clé API Google, gratuite (environ 100 recherches par jour). Le fil « Pour vous » (tendances, rangées par thème) l'utilise aussi, ou à défaut la clé partagée de Kastideo, dont le quota commun peut être épuisé en fin de journée :\n1. Ouvrez console.cloud.google.com, créez un projet.\n2. Activez « YouTube Data API v3 ».\n3. Créez des identifiants > Clé API, puis collez-la ici.\nLa clé reste dans le trousseau de l'iPhone. La lecture utilise le lecteur officiel de YouTube en « mode confidentialité avancée » : ce n'est pas un bloqueur de publicités et rien n'est garanti.")
         }
@@ -640,7 +640,7 @@ struct AddChannelSheets: ViewModifier {
                             Text("YouTube ne permet pas de connecter un compte à une application tierce. Google vous fournit un fichier de vos abonnements : Kastideo le lit, sans compte ni mot de passe. Le lecteur reste en mode confidentialité avancée : rien ne change pour la publicité.")
                                 .font(.callout)
                         }
-                        Section("Étapes") {
+                        AccentSection("Étapes") {
                             Label("Ouvrez takeout.google.com (connecté à votre compte Google).", systemImage: "1.circle")
                             Label("Cliquez « Tout désélectionner », puis cochez « YouTube et YouTube Music ».", systemImage: "2.circle")
                             Label("« Toutes les données YouTube incluses » : ne gardez que « abonnements ».", systemImage: "3.circle")

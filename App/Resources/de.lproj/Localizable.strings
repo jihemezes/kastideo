@@ -1617,3 +1617,5 @@
 "Guide non rechargé" = "Programm nicht neu geladen";
 "Le dernier guide reçu reste affiché." = "Das zuletzt empfangene Programm wird weiter angezeigt.";
 "Le guide TV n'est pas chargé, ou aucune chaîne de ce filtre n'a de programmes. Vérifiez l'état des guides dans Réglages > Guides TV." = "Das TV-Programm ist nicht geladen oder kein Sender dieses Filters hat Sendungen. Prüfen Sie den Status unter Einstellungen > TV-Programme.";
+"Chaînes à l'ouverture du guide" = "Sender beim Öffnen des Programms";
+"Afficher toutes les chaînes" = "Alle Sender anzeigen";

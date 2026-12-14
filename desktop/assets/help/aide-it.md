@@ -418,6 +418,8 @@ Il canale riempie l'intero fotogramma, come su un televisore. La prima volta che
 
 ## La guida TV a griglia {#guide-grille}
 
+**Canali all'apertura della guida** (Impostazioni, sezione Replay): **Tutti i canali** (predefinito), **Preferiti** o **Recenti**. Se la selezione è vuota, il pulsante **Mostra tutti i canali** la sostituisce con un tocco; il menu filtro in alto permette di cambiarla in qualsiasi momento.
+
 <!--pc-->
 Impostazioni > Generale > Pagina iniziale > **All'apertura della guida**: **Adesso** (ora attuale) o **Ultima posizione** (ora e categoria dell'ultima visita). Nella scheda di una serie, **Visto / non visto** segna una stagione o l'intera serie.
 <!--/pc-->

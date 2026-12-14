@@ -26,7 +26,7 @@ struct TVSettingsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Sources") {
+                AccentSection("Sources") {
                     ForEach(store.sources) { source in
                         NavigationLink {
                             TVSourceDetailView(source: source)
@@ -55,13 +55,13 @@ struct TVSettingsView: View {
                 }
                 // Chaînes du monde (base libre iptv-org) : 10e onglet et tuile d'accueil quand la source est activée.
                 TVWorldSettingsSection()
-                Section("Langue") {
+                AccentSection("Langue") {
                     TVChoiceRow(title: String(localized: "Langue de l'application"),
                                 options: TVLanguage.options.map { TVOption(value: $0.value, label: $0.label) },
                                 selection: Binding(get: { language.choice }, set: { language.select($0) }))
                     Text("Le changement s'applique tout de suite.").font(.callout).foregroundStyle(.secondary)
                 }
-                Section("Page de départ") {
+                AccentSection("Page de départ") {
                     TVChoiceRow(title: String(localized: "Onglet au lancement"), options: [
                         TVOption(value: "home", label: String(localized: "Accueil")),
                         TVOption(value: "live", label: String(localized: "Direct")),
@@ -75,27 +75,27 @@ struct TVSettingsView: View {
                     startPicker(.movie, $startMovie)
                     startPicker(.series, $startSeries)
                 }
-                Section("Affichage") {
+                AccentSection("Affichage") {
                     TVChoiceRow(title: MediaKind.live.title, options: TVInterface.available(for: .live).map { TVOption(value: $0.rawValue, label: $0.label) }, selection: $styleLive)
                     TVChoiceRow(title: MediaKind.movie.title, options: TVInterface.available(for: .movie).map { TVOption(value: $0.rawValue, label: $0.label) }, selection: $styleMovie)
                     TVChoiceRow(title: MediaKind.series.title, options: TVInterface.available(for: .series).map { TVOption(value: $0.rawValue, label: $0.label) }, selection: $styleSeries)
                     Toggle("Affichage TV : lancer la dernière chaîne à l'ouverture", isOn: $autoStart)
                 }
-                Section("Guide TV") {
+                AccentSection("Guide TV") {
                     TVChoiceRow(title: String(localized: "À l'ouverture du guide"), options: [
                         TVOption(value: "now", label: String(localized: "Maintenant")),
                         TVOption(value: "last", label: String(localized: "Dernière position"))],
                                 selection: Binding(get: { guideStart == "last" ? "last" : "now" }, set: { guideStart = $0 }))
                 }
                 EPGFallbackSettingsSection()
-                Section("Catégories") {
+                AccentSection("Catégories") {
                     NavigationLink("Catégories du direct") { TVCategoriesView(kind: .live) }
                     NavigationLink("Catégories des films") { TVCategoriesView(kind: .movie) }
                     NavigationLink("Catégories des séries") { TVCategoriesView(kind: .series) }
                     AdultToggle(title: "Afficher les chaînes adultes") { ui.perform { store.refreshAdultFilter() } }
                     AdultPinSettings()
                 }
-                Section("Lecture") {
+                AccentSection("Lecture") {
                     TVChoiceRow(title: String(localized: "Zapping ↑ / ↓"), options: [
                         TVOption(value: "confirm", label: String(localized: "Avec confirmation (liste + clic)")),
                         TVOption(value: "direct", label: String(localized: "Direct (changement immédiat)"))], selection: $zapMode)
@@ -105,7 +105,7 @@ struct TVSettingsView: View {
                     Toggle("Toujours décoder en logiciel (flux qui se figent)", isOn: $softwareDecoding)
                     Toggle("Forcer IPv4 pour joindre les fournisseurs", isOn: $forceIPv4)
                 }
-                Section("TMDB") {
+                AccentSection("TMDB") {
                     SecureField("Clé API TMDB (facultatif)", text: Binding(get: { info.tmdbKey }, set: { info.tmdbKey = $0 }))
                     Text("Affiches, résumés, distribution et tendances sur l'Accueil et les fiches.").font(.callout).foregroundStyle(.secondary)
                 }
@@ -114,10 +114,10 @@ struct TVSettingsView: View {
                         .font(.callout).foregroundStyle(.secondary)
                 }
                 HistoriesSection()
-                Section("Diagnostic") {
+                AccentSection("Diagnostic") {
                     NavigationLink("Journal de lecture") { TVLogView() }
                 }
-                Section("À propos") {
+                AccentSection("À propos") {
                     Text("Kastideo \(ReleaseNotes.currentVersion)")
                     Button("Aide") { ui.tab = 8 }
                     Button("Avertissement légal") { ui.showDisclaimer = true }
@@ -242,7 +242,7 @@ struct TVSourceDetailView: View {
 
     var body: some View {
         Form {
-            Section("Source") {
+            AccentSection("Source") {
                 TextField("Nom", text: $name)
                 if isURL {
                     TextField(isXtream ? "Serveur (http://…)" : "Adresse de la liste (http://…)", text: $server)
@@ -260,7 +260,7 @@ struct TVSourceDetailView: View {
                     GuidePresetMenu(title: epg.isEmpty ? String(localized: "Guide du fournisseur (automatique)") : epg) { epg = $0 }
                 }
             }
-            Section("Ordre d'affichage") {
+            AccentSection("Ordre d'affichage") {
                 let position = store.sources.firstIndex(where: { $0.id == source.id })
                 let total = store.sources.count
                 Text(String(localized: "Position \((position ?? 0) + 1) sur \(total)"))
