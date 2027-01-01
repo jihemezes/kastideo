@@ -35,6 +35,8 @@ struct HomeView: View {
     @Environment(\.openWindow) private var openWindow
     @State private var query = ""
     @State private var results: [MediaItem] = []
+    @State private var sections: [SearchSection] = []
+    @State private var expanded: Set<String> = []
     @State private var showReplay = false
 
     var body: some View {
@@ -106,11 +108,14 @@ struct HomeView: View {
             let key = query.kastideoSearchKey
             guard !key.isEmpty else {
                 results = []
+                sections = []
                 return
             }
             try? await Task.sleep(for: .milliseconds(220))
             guard !Task.isCancelled else { return }
-            results = search(key)
+            sections = store.searchSections(query, limit: 25)
+            results = sections.flatMap(\.items)
+            expanded = []
         }
     }
 
@@ -403,62 +408,28 @@ struct HomeView: View {
 
     // MARK: Recherche globale
 
-    private func search(_ key: String) -> [MediaItem] {
-        var found: [MediaItem] = []
-        for kind in [MediaKind.live, .movie, .series] {
-            var perKind = 0
-            for item in store.items(for: .all(kind)) where item.searchKey.contains(key) {
-                found.append(item)
-                perKind += 1
-                if perKind >= 25 { break }
-            }
-        }
-        // Vidéothèque (dossiers, serveurs).
-        var inLibrary = 0
-        for item in store.libraryItems() where item.searchKey.contains(key) {
-            found.append(item)
-            inLibrary += 1
-            if inLibrary >= 25 { break }
-        }
-        return found
-    }
-
+    /// Résultats rangés par type (Films, Séries, Direct, Mes vidéos), avec les infos qui évitent les confusions.
     @ViewBuilder
     private var searchResults: some View {
-        if results.isEmpty {
+        if sections.isEmpty {
             Text("Aucun résultat")
                 .foregroundStyle(.white.opacity(0.7))
                 .padding(.top, 30)
         } else {
             VStack(alignment: .leading, spacing: 18) {
-                let library = results.filter { store.isLibraryItem($0) }
-                if !library.isEmpty {
+                ForEach(sections) { section in
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Mes vidéos")
-                            .font(.headline)
-                            .foregroundStyle(.white.opacity(0.75))
-                        ForEach(library) { item in
-                            HomeResultRow(item: item) {
-                                if item.kind == .movie || item.kind == .series {
-                                    navigation.showLibrary(.home)
-                                    navigation.infoItemID = item.id
-                                } else {
-                                    navigation.open(item, inLibrary: true)
-                                }
-                            }
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(section.title).font(.headline).foregroundStyle(.white.opacity(0.85))
+                            Text("\(section.total)").font(.caption).foregroundStyle(.white.opacity(0.6))
                         }
-                    }
-                }
-                ForEach([MediaKind.live, .movie, .series], id: \.self) { kind in
-                    let group = results.filter { $0.kind == kind && !store.isLibraryItem($0) }
-                    if !group.isEmpty {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(kind.title)
-                                .font(.headline)
-                                .foregroundStyle(.white.opacity(0.75))
-                            ForEach(group) { item in
-                                HomeResultRow(item: item) { navigation.open(item) }
-                            }
+                        let list = expanded.contains(section.id) ? store.searchAll(query, section: section.id) : section.items
+                        ForEach(list) { item in
+                            HomeResultRow(item: item) { open(item, library: section.id == "library") }
+                        }
+                        if section.total > section.items.count, !expanded.contains(section.id) {
+                            Button("Voir tout (\(section.total))") { expanded.insert(section.id) }
+                                .buttonStyle(.link)
                         }
                     }
                 }
@@ -466,139 +437,18 @@ struct HomeView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
-}
 
-/// Grand pavé d'accès à une section.
-struct HomeBigTile: View {
-    let title: LocalizedStringKey
-    let icon: String
-    let subtitle: String
-    let colors: [Color]
-    var height: CGFloat = 210
-    let action: () -> Void
-    @State private var hovering = false
-
-    var body: some View {
-        Button(action: action) {
-            ZStack(alignment: .bottomLeading) {
-                RoundedRectangle(cornerRadius: 26, style: .continuous)
-                    .fill(LinearGradient(colors: colors.map { $0.opacity(0.88) }, startPoint: .topLeading, endPoint: .bottomTrailing))
-                Image(systemName: icon)
-                    .font(.system(size: 120, weight: .regular))
-                    .foregroundStyle(.white.opacity(0.18))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                    .padding(.top, 14)
-                    .padding(.trailing, 10)
-                    .clipped()
-                VStack(alignment: .leading, spacing: 4) {
-                    Image(systemName: icon)
-                        .font(.system(size: 30, weight: .semibold))
-                    Text(title)
-                        .font(.system(size: 32, weight: .bold, design: .rounded))
-                    Text(subtitle)
-                        .font(.callout)
-                        .foregroundStyle(.white.opacity(0.8))
-                        .frame(minHeight: 18, alignment: .leading)
-                }
-                .foregroundStyle(.white)
-                .padding(22)
+    private func open(_ item: MediaItem, library: Bool) {
+        if library {
+            if item.kind == .movie || item.kind == .series {
+                navigation.showLibrary(.home)
+                navigation.infoItemID = item.id
+            } else {
+                navigation.open(item, inLibrary: true)
             }
-            .frame(maxWidth: .infinity)
-            .frame(height: height)
-            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .strokeBorder(.white.opacity(hovering ? 0.7 : 0.15), lineWidth: hovering ? 2.5 : 1))
-            .shadow(color: .black.opacity(hovering ? 0.5 : 0.3), radius: hovering ? 18 : 10, y: 6)
-            .scaleEffect(hovering ? 1.025 : 1)
-            .animation(.easeOut(duration: 0.14), value: hovering)
-            .contentShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        } else {
+            navigation.open(item)
         }
-        .buttonStyle(.plain)
-        .onHover { hovering = $0 }
-    }
-}
-
-/// Petit bouton d'accès rapide.
-struct HomeSmallButton: View {
-    let title: LocalizedStringKey
-    let icon: String
-    let badge: Int
-    let action: () -> Void
-    @State private var hovering = false
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 10) {
-                Image(systemName: icon)
-                    .font(.title3)
-                    .foregroundStyle(KastideoPalette.orange)
-                    .frame(width: 26)
-                Text(title)
-                    .font(.headline)
-                Spacer(minLength: 4)
-                if badge > 0 {
-                    Text(badge.formatted())
-                        .font(.caption.monospacedDigit().weight(.semibold))
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 2)
-                        .background(.white.opacity(0.18), in: Capsule())
-                }
-            }
-            .foregroundStyle(.white)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 14)
-            .background(.white.opacity(hovering ? 0.2 : 0.11),
-                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(.white.opacity(hovering ? 0.4 : 0.12), lineWidth: 1))
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        }
-        .buttonStyle(.plain)
-        .onHover { hovering = $0 }
-    }
-}
-
-/// Affiche d'un contenu entamé, avec sa barre de progression.
-struct HomeResumeCard: View {
-    let item: MediaItem
-    let fraction: Double
-    var onRemove: () -> Void = {}
-    var onClear: () -> Void = {}
-    let action: () -> Void
-    @State private var hovering = false
-
-    var body: some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 6) {
-                PosterView(url: item.logoURL, name: item.name)
-                    .frame(width: 124, height: 186)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .overlay(alignment: .bottom) {
-                        ProgressView(value: fraction)
-                            .progressViewStyle(.linear)
-                            .tint(KastideoPalette.orange)
-                            .padding(.horizontal, 8)
-                            .padding(.bottom, 8)
-                            .shadow(color: .black.opacity(0.6), radius: 2)
-                    }
-                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .strokeBorder(.white.opacity(hovering ? 0.7 : 0.12), lineWidth: hovering ? 2 : 1))
-                Text(item.name)
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(.white)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-                    .frame(width: 124, alignment: .leading)
-            }
-            .scaleEffect(hovering ? 1.03 : 1)
-            .animation(.easeOut(duration: 0.12), value: hovering)
-        }
-        .buttonStyle(.plain)
-        .onHover { hovering = $0 }
-        .contextMenu {
-            Button("Retirer de « Reprendre la lecture »", action: onRemove)
-            Button("Vider « Reprendre la lecture »", action: onClear)
-        }
-        .help(item.name)
     }
 }
 
@@ -616,10 +466,7 @@ struct HomeResultRow: View {
                     Text(item.name)
                         .font(.body)
                         .lineLimit(1)
-                    Text(item.group)
-                        .font(.caption)
-                        .foregroundStyle(.white.opacity(0.6))
-                        .lineLimit(1)
+                    ItemTagsView(item: item)
                 }
                 Spacer()
                 Image(systemName: "chevron.right")

@@ -1629,3 +1629,8 @@
 "Tout décocher (afficher tous les pays)" = "Desmarcar todo (mostrar todos los países)";
 "Tout décocher" = "Desmarcar todo";
 "OK coche ou décoche. Aucun pays coché : tous sont affichés." = "OK marca o desmarca. Ningún país marcado: se muestran todos.";
+"Voir tout (%lld)" = "Ver todo (%lld)";
+"Retour aux rangées" = "Volver a las filas";
+"Saisir / Ouvrir" = "Escribir / Abrir";
+"Se déplacer" = "Moverse";
+"Revenir" = "Volver";

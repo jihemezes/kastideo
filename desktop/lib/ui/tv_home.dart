@@ -16,6 +16,7 @@ import '../version.dart';
 import 'tv_multiview.dart';
 import 'tv_recordings.dart';
 import 'tv_settings.dart';
+import 'tv_search.dart';
 import 'tv_shell.dart';
 import 'widgets.dart';
 
@@ -122,7 +123,7 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
     } else {
       switch (_buttonIds[_col.clamp(0, _buttonIds.length - 1)]) {
         case 'search':
-          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TvItemsPage(title: 'Recherche', search: true)));
+          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TvSearchPage()));
         case 'favorites':
           Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TvItemsPage(title: 'Favoris', items: _favorites)));
         case 'recents':
@@ -494,30 +495,17 @@ class _TvItemsPageState extends State<TvItemsPage> with TvKeys<TvItemsPage> {
                     : LayoutBuilder(builder: (context, box) {
                         const spacing = 20.0;
                         final width = (box.maxWidth - 24 - spacing * (_columns - 1)) / _columns;
-                        final height = width * 1.5;
-                        _rowHeight = height + 40 + spacing;
+                        final height = items.map((i) => TvTaggedCard.extentFor(i, width)).fold<double>(0, (a, b) => a > b ? a : b);
+                        _rowHeight = height + spacing;
                         return GridView.builder(
                           controller: _scroll,
                           padding: const EdgeInsets.fromLTRB(12, 12, 12, 30),
-                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: _columns, mainAxisSpacing: spacing, crossAxisSpacing: spacing, mainAxisExtent: height + 40),
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: _columns, mainAxisSpacing: spacing, crossAxisSpacing: spacing, mainAxisExtent: height),
                           itemCount: items.length,
                           itemBuilder: (context, i) {
                             final item = items[i];
                             final selected = _zone == 1 && i == _cell;
-                            final fraction = context.watch.fraction(item.id);
-                            return Column(children: [
-                              TvFocusBox(
-                                selected: selected,
-                                radius: 12,
-                                child: Stack(children: [
-                                  PosterImage(url: item.logo, name: item.name, width: width, height: height, fit: item.kind == MediaKind.live ? BoxFit.contain : BoxFit.cover),
-                                  if (fraction != null && fraction > 0 && fraction < 1)
-                                    Positioned(left: 0, right: 0, bottom: 0, child: LinearProgressIndicator(value: fraction, minHeight: 5, color: KPalette.orange)),
-                                ]),
-                              ),
-                              const SizedBox(height: 6),
-                              TvMarquee(item.displayName, active: selected, style: kTextD(15, weight: selected ? FontWeight.w700 : FontWeight.w500)),
-                            ]);
+                            return TvTaggedCard(item: item, width: width, selected: selected);
                           },
                         );
                       }),

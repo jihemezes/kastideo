@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.24-desktop25 / android65] - 2027-01-02
+
+- **Recherche** : résultats rangés par type (Films, Séries, Direct, Mes vidéos) avec nombre et **Voir tout** ; sous chaque titre, type, année, qualité (4K, FHD, HDR…), langue (MULTI, VOSTFR, VF…) et catégorie du fournisseur, titre complet qui défile sur TV ; bouton **Rechercher** sur les écrans Direct, Films, Séries et Mes vidéos des TV (Android TV : ▲ depuis les catégories ou la première rangée) ; sur ordinateur, la recherche dans une catégorie porte sur tout l'écran.
+
 ## [1.19.23-desktop24 / android64] - 2027-01-02
 
 - **Séries sans clé TMDB** : une série restée sans épisodes (premier chargement échoué ou trop tôt, au survol dans le Cinéma) est rechargée à l'ouverture de ses épisodes, au lieu de rester vide jusqu'au redémarrage ; sur Android TV, OK relance le chargement. Une fiche mal formée n'empêche plus la liste des épisodes. Le Journal indique si le fournisseur n'a renvoyé aucun épisode ou pas d'identifiant de série.

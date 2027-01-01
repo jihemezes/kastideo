@@ -235,6 +235,8 @@ While the channels, movies and series of a subscription are being checked or dow
 
 ## The Home screen {#accueil}
 
+**Search results**: one row per type (Movies, Series, Live, My videos) with the number of results and **See all**. Under each title: type, year, quality (4K, FHD, HDR…), language (MULTI, VOSTFR, VF…) and the provider's category, to tell versions of the same film apart; on TV, the full title scrolls when the tile is selected. On TV, each Live, Movies, Series and My videos screen also has a **Search** button (▲ from the categories on Android TV) that searches the whole screen; on a computer, searching a category also covers the whole screen.
+
 <!--mac-->
 ![The Home screen](img:home)
 

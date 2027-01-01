@@ -101,6 +101,7 @@ struct TVBrowseView: View {
                                  if case .category(let name) = value { UserDefaults.standard.set(name, forKey: StartPage.lastKey(kind)) }
                              }))
             TVStyleButton(kind: kind)
+            TVSearchButton(kind: kind)
             Spacer()
         }
         .padding(.vertical, 10)

@@ -207,6 +207,7 @@ struct TVCinemaView: View {
             LazyVStack(alignment: .leading, spacing: 18) {
                 HStack {
                     TVStyleButton(kind: kind)
+                    TVSearchButton(kind: kind)
                     Spacer()
                 }
                 .padding(.horizontal, 60)
@@ -334,6 +335,7 @@ struct TVLiveTVView: View {
                              listTitle: String(localized: "Catégorie"), options: scopeOptions,
                              selection: Binding(get: { effective }, set: { scope = $0 }))
                 TVStyleButton(kind: .live)
+                TVSearchButton(kind: .live)
                 Spacer()
             }
             .padding(.horizontal, 60)

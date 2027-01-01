@@ -13,7 +13,10 @@ import 'widgets.dart';
 /// Style Cinéma à la télécommande : bannière de l'élément sélectionné, puis rangées d'affiches
 /// (reprise, favoris, récents, catégories). Les touches sont transmises par l'écran parent (`handle`).
 class TvRails extends StatefulWidget {
-  const TvRails({super.key, required this.kind, required this.onOpen, required this.onSeeAll, required this.onCategories});
+  const TvRails({super.key, required this.kind, required this.onOpen, required this.onSeeAll, required this.onCategories, this.onTop});
+
+  /// ▲ depuis la première rangée (bouton Rechercher au-dessus).
+  final VoidCallback? onTop;
   final MediaKind kind;
   final void Function(MediaItem item) onOpen;
 
@@ -123,6 +126,8 @@ class TvRailsState extends State<TvRails> {
           if (_row > 0) {
             _row--;
             _col = _col.clamp(0, rails[_row].length - 1);
+          } else {
+            widget.onTop?.call();
           }
         case TvKey.down:
           if (_row < rails.length - 1) {

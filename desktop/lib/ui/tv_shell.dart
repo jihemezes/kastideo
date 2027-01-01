@@ -19,6 +19,7 @@ import '../theme.dart';
 import '../core/settings.dart' show InterfaceStyle;
 import 'player_pane.dart';
 import 'tv_cinema.dart';
+import 'tv_search.dart';
 import 'tv_view.dart';
 import 'widgets.dart';
 
@@ -175,6 +176,8 @@ class TvCatalog extends StatefulWidget {
 
 class _TvCatalogState extends State<TvCatalog> with TvKeys<TvCatalog> {
   int _chip = 0;
+  /// Bouton « Rechercher » en haut de l'écran (▲ depuis les catégories ou la première rangée).
+  bool _inSearch = false;
   int _cell = 0;
   bool _inChips = false;
   _Mode _mode = _Mode.grid;
@@ -318,6 +321,11 @@ class _TvCatalogState extends State<TvCatalog> with TvKeys<TvCatalog> {
     setState(() {
       switch (_mode) {
         case _Mode.grid:
+          if (_inSearch) {
+            if (key == TvKey.ok) _openSearch();
+            if (key == TvKey.down) _inSearch = false;
+            return;
+          }
           if (_useRails) {
             _rails.currentState?.handle(key);
           } else {
@@ -351,6 +359,7 @@ class _TvCatalogState extends State<TvCatalog> with TvKeys<TvCatalog> {
         case TvKey.down:
           if (items.isNotEmpty) _inChips = false;
         case TvKey.up:
+          _inSearch = true;
         case TvKey.ok:
         case TvKey.menu:
           break;
@@ -703,12 +712,36 @@ class _TvCatalogState extends State<TvCatalog> with TvKeys<TvCatalog> {
     );
   }
 
+  /// Recherche limitée à cet écran (toutes les catégories de ce type).
+  void _openSearch() {
+    _inSearch = false;
+    final title = widget.library ? tr('Mes vidéos') : (_live ? tr('Direct') : (widget.kind == MediaKind.movie ? tr('Films') : tr('Séries')));
+    Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => TvSearchPage(kinds: widget.library ? null : {widget.kind}, libraryOnly: widget.library, scope: title)));
+  }
+
+  Widget _searchButton(String title) => TvFocusBox(
+        selected: _inSearch,
+        radius: 24,
+        child: Container(
+          height: 52,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          color: Colors.white.withValues(alpha: _inSearch ? 0.24 : 0.12),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.search_rounded, color: Colors.white, size: 26),
+            const SizedBox(width: 10),
+            Text('${tr('Rechercher')} (▲)', style: kTextD(18, weight: FontWeight.w700)),
+          ]),
+        ),
+      );
+
   Widget _gridView(BuildContext context) {
     final names = _chipNames;
     final items = _items;
     final title = widget.library ? tr('Mes vidéos') : (_live ? tr('Direct') : (widget.kind == MediaKind.movie ? tr('Films') : tr('Séries')));
     if (_useRails) {
       return Column(children: [
+        Padding(padding: const EdgeInsets.fromLTRB(60, 20, 60, 0), child: Align(alignment: Alignment.centerRight, child: _searchButton(title))),
         Expanded(
           child: TvRails(
             key: _rails,
@@ -719,6 +752,7 @@ class _TvCatalogState extends State<TvCatalog> with TvKeys<TvCatalog> {
             },
             onSeeAll: _openAll,
             onCategories: _pickCategory,
+            onTop: () => setState(() => _inSearch = true),
           ),
         ),
         const Padding(padding: EdgeInsets.only(bottom: 14), child: TvHints()),
@@ -733,6 +767,8 @@ class _TvCatalogState extends State<TvCatalog> with TvKeys<TvCatalog> {
             Text(title, style: kTextD(38, weight: FontWeight.w800)),
             const SizedBox(width: 20),
             Text('${items.length}', style: kTextD(22, color: Colors.white60)),
+            const Spacer(),
+            _searchButton(title),
           ]),
           const SizedBox(height: 18),
           SizedBox(

@@ -235,6 +235,8 @@ Mentre i canali, i film e le serie di un abbonamento vengono verificati o scaric
 
 ## La schermata Home {#accueil}
 
+**Risultati della ricerca**: una riga per tipo (Film, Serie, Diretta, I miei video) con il numero di risultati e **Vedi tutto**. Sotto ogni titolo: tipo, anno, qualità (4K, FHD, HDR…), lingua (MULTI, VOSTFR, VF…) e categoria del fornitore, per distinguere versioni dello stesso film; sulla TV, il titolo completo scorre quando la miniatura è selezionata. Sulla TV, ogni schermata Diretta, Film, Serie e I miei video ha anche un pulsante **Cerca** (▲ dalle categorie su Android TV) che cerca in tutta la schermata; sul computer, la ricerca in una categoria copre anch'essa tutta la schermata.
+
 <!--mac-->
 ![La schermata Home](img:home)
 

@@ -1361,4 +1361,7 @@ const Map<String, List<String>> kTranslations = {
   'Envoi impossible': ['Envío imposible', 'Senden nicht möglich', 'Invio impossibile', 'Envio impossível', 'Envio impossível'],
   'Aucun épisode reçu du fournisseur.': ['No se ha recibido ningún episodio del proveedor.', 'Keine Folgen vom Anbieter erhalten.', 'Nessun episodio ricevuto dal fornitore.', 'Nenhum episódio recebido do provedor.', 'Nenhum episódio recebido do fornecedor.'],
   'OK : réessayer. Le Journal (Réglages > Journal) indique la réponse du fournisseur.': ['OK: reintentar. El Registro (Ajustes > Registro) indica la respuesta del proveedor.', 'OK: erneut versuchen. Das Protokoll (Einstellungen > Protokoll) zeigt die Antwort des Anbieters.', 'OK: riprova. Il Registro (Impostazioni > Registro) indica la risposta del fornitore.', 'OK: tentar de novo. O Registro (Ajustes > Registro) mostra a resposta do provedor.', 'OK: tentar novamente. O Registo (Definições > Registo) indica a resposta do fornecedor.'],
+  'Retour aux rangées': ['Volver a las filas', 'Zurück zu den Reihen', 'Torna alle righe', 'Voltar às fileiras', 'Voltar às filas'],
+  'Film': ['Película', 'Film', 'Film', 'Filme', 'Filme'],
+  'Série': ['Serie', 'Serie', 'Serie', 'Série', 'Série'],
 };

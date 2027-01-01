@@ -517,7 +517,9 @@ List<MediaItem> filteredItems(BuildContext context, MediaKind kind) {
   };
   final key = navigation.search.searchKey;
   if (key.isEmpty) return base;
-  return base.where((i) => i.searchKey.contains(key)).toList();
+  // Une recherche dans une catégorie porte sur tout l'écran (toutes les catégories de ce type).
+  final pool = navigation.filter(kind) is CategoryFilter ? library.items(kind) : base;
+  return pool.where((i) => i.searchKey.contains(key)).toList();
 }
 
 String filterTitle(BuildContext context, MediaKind kind) => switch (context.navigation.filter(kind)) {

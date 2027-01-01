@@ -123,6 +123,8 @@ struct IOSHomeView: View {
     @Environment(IOSUI.self) private var ui
     @State private var query = ""
     @State private var results: [MediaItem] = []
+    @State private var sections: [SearchSection] = []
+    @State private var expanded: Set<String> = []
 
     private var resumeCount: Int {
         store.recentIDs.compactMap { store.shownItem(id: $0) }.filter { $0.kind != .live && watch.inResume($0.id) }.count
@@ -165,10 +167,12 @@ struct IOSHomeView: View {
         .environment(\.colorScheme, .dark)
         .task(id: query) {
             let key = query.kastideoSearchKey
-            guard !key.isEmpty else { results = []; return }
+            guard !key.isEmpty else { results = []; sections = []; return }
             try? await Task.sleep(for: .milliseconds(220))
             guard !Task.isCancelled else { return }
-            results = search(key)
+            sections = store.searchSections(query, limit: 25)
+            results = sections.flatMap(\.items)
+            expanded = []
         }
     }
 
@@ -317,48 +321,44 @@ struct IOSHomeView: View {
 
     // MARK: Recherche
 
-    private func search(_ key: String) -> [MediaItem] {
-        var found: [MediaItem] = []
-        for kind in [MediaKind.live, .movie, .series] {
-            var perKind = 0
-            for item in store.items(for: .all(kind)) where item.searchKey.contains(key) {
-                found.append(item)
-                perKind += 1
-                if perKind >= 25 { break }
-            }
-        }
-        var inLibrary = 0
-        for item in store.libraryItems() where item.searchKey.contains(key) {
-            found.append(item)
-            inLibrary += 1
-            if inLibrary >= 25 { break }
-        }
-        return found
-    }
-
+    /// Résultats rangés par type (Films, Séries, Direct, Mes vidéos), avec type, année, qualité, langue et catégorie.
     @ViewBuilder
     private var searchResults: some View {
-        if results.isEmpty {
+        if sections.isEmpty {
             Text("Aucun résultat").foregroundStyle(.white.opacity(0.7)).padding(.top, 30)
         } else {
-            LazyVStack(spacing: 8) {
-                ForEach(results) { item in
-                    Button { ui.open(item, store: store, playback: playback) } label: {
-                        HStack(spacing: 12) {
-                            ArtworkView(url: item.logoURL, name: item.name)
-                                .frame(width: item.kind == .live ? 64 : 44, height: item.kind == .live ? 40 : 64)
-                                .clipShape(RoundedRectangle(cornerRadius: 8))
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(item.name).font(.subheadline.weight(.semibold)).lineLimit(2)
-                                Text(kindLabel(item.kind)).font(.caption).foregroundStyle(.white.opacity(0.65))
-                            }
-                            Spacer(minLength: 0)
-                        }
-                        .foregroundStyle(.white)
-                        .padding(8)
-                        .background(.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            LazyVStack(alignment: .leading, spacing: 8) {
+                ForEach(sections) { section in
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(section.title).font(.headline)
+                        Text("\(section.total)").font(.caption).foregroundStyle(.white.opacity(0.6))
                     }
-                    .buttonStyle(.plain)
+                    .foregroundStyle(.white)
+                    .padding(.top, 10)
+                    let list = expanded.contains(section.id) ? store.searchAll(query, section: section.id) : section.items
+                    ForEach(list) { item in
+                        Button { ui.open(item, store: store, playback: playback) } label: {
+                            HStack(spacing: 12) {
+                                ArtworkView(url: item.logoURL, name: item.name)
+                                    .frame(width: item.kind == .live ? 64 : 44, height: item.kind == .live ? 40 : 64)
+                                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.name).font(.subheadline.weight(.semibold)).lineLimit(2)
+                                    ItemTagsView(item: item)
+                                }
+                                Spacer(minLength: 0)
+                            }
+                            .foregroundStyle(.white)
+                            .padding(8)
+                            .frame(minHeight: 56)
+                            .background(.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    if section.total > section.items.count, !expanded.contains(section.id) {
+                        Button("Voir tout (\(section.total))") { expanded.insert(section.id) }
+                            .frame(minHeight: 44)
+                    }
                 }
             }
         }

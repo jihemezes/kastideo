@@ -185,6 +185,7 @@ targets:
       - path: App/Sources
         includes:
           - LibraryStore.swift
+          - SearchSections.swift
           - LoadingBanner.swift
           - Storage.swift
           - NavigationModel.swift
@@ -327,6 +328,7 @@ targets:
       - path: App/Sources
         includes:
           - LibraryStore.swift
+          - SearchSections.swift
           - Storage.swift
           - NavigationModel.swift
           - StartPage.swift

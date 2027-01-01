@@ -108,6 +108,9 @@ class L10n {
   }
 
   static const Map<String, String> _en = {
+    'Retour aux rangées': 'Back to rows',
+    'Film': 'Movie',
+    'Série': 'Series',
     'Aucun épisode reçu du fournisseur.': 'No episodes received from the provider.',
     'OK : réessayer. Le Journal (Réglages > Journal) indique la réponse du fournisseur.': 'OK: try again. The Log (Settings > Log) shows the provider\'s answer.',
     'Même bande Wi-Fi (2,4 ou 5 GHz) : certaines box séparent les deux bandes.': 'Same Wi-Fi band (2.4 or 5 GHz): some routers keep the two bands apart.',

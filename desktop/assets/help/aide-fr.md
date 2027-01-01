@@ -235,6 +235,8 @@ Pendant la vérification ou le téléchargement des chaînes, films et séries d
 
 ## L'écran d'accueil {#accueil}
 
+**Résultats de la recherche** : une rangée par type (Films, Séries, Direct, Mes vidéos) avec le nombre de résultats et **Voir tout**. Sous chaque titre : type, année, qualité (4K, FHD, HDR…), langue (MULTI, VOSTFR, VF…) et catégorie du fournisseur, pour distinguer les versions d'un même film ; sur TV, le titre complet défile quand la vignette est choisie. Sur TV, chaque écran Direct, Films, Séries et Mes vidéos a aussi un bouton **Rechercher** (▲ depuis les catégories sur Android TV) qui cherche dans tout l'écran ; sur ordinateur, la recherche d'une catégorie porte elle aussi sur tout l'écran.
+
 <!--mac-->
 ![L'écran d'accueil](img:home)
 

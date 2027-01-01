@@ -235,6 +235,8 @@ Enquanto os canais, filmes e séries de uma assinatura são verificados ou baixa
 
 ## A tela inicial {#accueil}
 
+**Resultados da busca**: uma fileira por tipo (Filmes, Séries, Ao vivo, Meus vídeos) com o número de resultados e **Ver tudo**. Abaixo de cada título: tipo, ano, qualidade (4K, FHD, HDR…), idioma (MULTI, VOSTFR, VF…) e categoria do provedor, para distinguir versões do mesmo filme; na TV, o título completo rola quando a miniatura é selecionada. Na TV, cada tela Ao vivo, Filmes, Séries e Meus vídeos também tem um botão **Buscar** (▲ a partir das categorias na Android TV) que busca na tela inteira; no computador, a busca numa categoria também abrange a tela inteira.
+
 <!--mac-->
 ![A tela inicial](img:home)
 

@@ -5,7 +5,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../core/item_tags.dart';
 import '../core/models.dart';
+import '../core/search_sections.dart';
 import '../core/world_tv.dart';
 import '../core/text.dart';
 import '../l10n.dart';
@@ -31,7 +33,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _query = TextEditingController();
-  List<MediaItem> _results = [];
+  List<SearchSection> _sections = const [];
+  final Set<String> _expanded = {};
   Timer? _debounce;
 
   @override
@@ -44,29 +47,10 @@ class _HomeScreenState extends State<HomeScreen> {
   void _search(String text) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 220), () {
-      final key = text.searchKey;
-      final library = context.library;
-      final found = <MediaItem>[];
-      if (key.isNotEmpty) {
-        for (final kind in [MediaKind.live, MediaKind.movie, MediaKind.series]) {
-          var perKind = 0;
-          for (final item in library.items(kind)) {
-            if (item.searchKey.contains(key)) {
-              found.add(item);
-              if (++perKind >= 25) break;
-            }
-          }
-        }
-        // Vidéothèque (dossiers, serveurs).
-        var inLibrary = 0;
-        for (final item in library.libraryItems()) {
-          if (item.searchKey.contains(key)) {
-            found.add(item);
-            if (++inLibrary >= 25) break;
-          }
-        }
-      }
-      setState(() => _results = found);
+      if (!mounted) return;
+      setState(() {
+        _sections = searchSections(context.library, text, limit: 25);
+      });
     });
   }
 
@@ -257,7 +241,7 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             onPressed: () {
               _query.clear();
-              setState(() => _results = []);
+              setState(() => _sections = const []);
             },
             icon: Icon(Icons.cancel_rounded, color: Colors.white.withValues(alpha: 0.6), size: 20),
           ),
@@ -520,40 +504,64 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Résultats rangés par type (Films, Séries, Direct, Mes vidéos), avec les infos qui évitent les confusions.
   Widget _searchResults(BuildContext context) {
-    if (_results.isEmpty) {
+    if (_sections.isEmpty) {
       return Padding(
         padding: const EdgeInsets.only(top: 40),
         child: Center(child: Text(tr('Aucun résultat'), style: kTextD(15, color: Colors.white.withValues(alpha: 0.6)))),
       );
     }
-    return Column(children: [
-      for (final item in _results)
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      for (final sec in _sections) ...[
         Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Hover(
-            onTap: () => openItem(context, item),
-            builder: (context, hovering) => Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: hovering ? 0.16 : 0.07),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(children: [
-                LogoView(url: item.logo, name: item.name, size: 38),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(item.name, style: kTextD(14), maxLines: 1, overflow: TextOverflow.ellipsis),
-                    Text(item.group, style: kTextD(12, color: Colors.white.withValues(alpha: 0.6)), maxLines: 1),
-                  ]),
-                ),
-                Icon(Icons.chevron_right_rounded, color: Colors.white.withValues(alpha: 0.4)),
+          padding: const EdgeInsets.fromLTRB(4, 12, 4, 6),
+          child: Row(children: [
+            Text(sec.title, style: kTextD(17, weight: FontWeight.w800)),
+            const SizedBox(width: 8),
+            Text('${sec.total}', style: kTextD(13, color: Colors.white.withValues(alpha: 0.6))),
+          ]),
+        ),
+        for (final item in _expanded.contains(sec.key) ? sec.all(context.library, _query.text) : sec.items) _resultRow(context, item),
+        if (sec.total > sec.items.length && !_expanded.contains(sec.key))
+          TextButton(
+            style: TextButton.styleFrom(minimumSize: const Size(48, 44)),
+            onPressed: () => setState(() => _expanded.add(sec.key)),
+            child: Text('${tr('Voir tout')} (${sec.total})'),
+          ),
+      ],
+    ]);
+  }
+
+  Widget _resultRow(BuildContext context, MediaItem item) {
+    final tags = ItemTags.of(item);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Hover(
+        onTap: () => openItem(context, item),
+        builder: (context, hovering) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          constraints: const BoxConstraints(minHeight: 52),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: hovering ? 0.16 : 0.07),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(children: [
+            LogoView(url: item.logo, name: item.name, size: 38),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(item.name, style: kTextD(14), maxLines: 2, overflow: TextOverflow.ellipsis),
+                Text(tags.line(tr(tags.kind)), style: kTextD(12, weight: FontWeight.w600, color: KPalette.orange), maxLines: 1, overflow: TextOverflow.ellipsis),
+                if (tags.category.isNotEmpty)
+                  Text(tags.category, style: kTextD(12, color: Colors.white.withValues(alpha: 0.6)), maxLines: 1, overflow: TextOverflow.ellipsis),
               ]),
             ),
-          ),
+            Icon(Icons.chevron_right_rounded, color: Colors.white.withValues(alpha: 0.4)),
+          ]),
         ),
-    ]);
+      ),
+    );
   }
 }
 

@@ -232,6 +232,7 @@ struct TVLibraryView: View {
                                      selection: Binding(get: { group.isEmpty ? TVScope.all : TVScope.category(group) }, set: { value in
                                          if case .category(let name) = value { group = name } else { group = "" }
                                      }))
+                    TVSearchButton(libraryOnly: true)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 220, maximum: 260), spacing: 36, alignment: .top)], spacing: 40) {
                         ForEach(shown.prefix(240)) { item in
                             Button { ui.detail = item } label: {

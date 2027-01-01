@@ -235,6 +235,8 @@ Während die Sender, Filme und Serien eines Abos geprüft oder geladen werden (u
 
 ## Der Startbildschirm {#accueil}
 
+**Suchergebnisse**: eine Reihe pro Typ (Filme, Serien, Live, Meine Videos) mit Trefferzahl und **Alle anzeigen**. Unter jedem Titel: Typ, Jahr, Qualität (4K, FHD, HDR…), Sprache (MULTI, VOSTFR, VF…) und Kategorie des Anbieters, um Versionen desselben Films zu unterscheiden; auf dem Fernseher läuft der ganze Titel, wenn die Kachel gewählt ist. Auf dem Fernseher hat jeder Bildschirm Live, Filme, Serien und Meine Videos auch eine Taste **Suchen** (▲ von den Kategorien auf Android TV), die den ganzen Bildschirm durchsucht; am Computer umfasst die Suche in einer Kategorie ebenfalls den ganzen Bildschirm.
+
 <!--mac-->
 ![Der Startbildschirm](img:home)
 

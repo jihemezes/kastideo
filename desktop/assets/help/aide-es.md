@@ -235,6 +235,8 @@ Mientras se comprueban o descargan los canales, películas y series de una suscr
 
 ## La pantalla de inicio {#accueil}
 
+**Resultados de búsqueda**: una fila por tipo (Películas, Series, Directo, Mis vídeos) con el número de resultados y **Ver todo**. Bajo cada título: tipo, año, calidad (4K, FHD, HDR…), idioma (MULTI, VOSTFR, VF…) y categoría del proveedor, para distinguir versiones de una misma película; en la TV, el título completo se desplaza al seleccionar la miniatura. En la TV, cada pantalla Directo, Películas, Series y Mis vídeos tiene también un botón **Buscar** (▲ desde las categorías en Android TV) que busca en toda la pantalla; en el ordenador, la búsqueda en una categoría también abarca toda la pantalla.
+
 <!--mac-->
 ![La pantalla de inicio](img:home)
 
