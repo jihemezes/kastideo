@@ -6,6 +6,17 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.23</title>
+      <pubDate>Fri, 01 Jan 2027 20:11:37 GMT</pubDate>
+      <sparkle:version>116</sparkle:version>
+      <sparkle:shortVersionString>1.19.23</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Chaînes du monde — Mes pays&lt;/b&gt; : choisir les pays affichés (Réglages &amp;gt; Sources &amp;gt; Chaînes du monde &amp;gt; Mes pays, ou appui long / clic droit sur un pays ; appui long sur OK sur TV) ; mes pays en tête de la colonne par nombre de chaînes, les autres masqués, aussi dans les listes par catégorie et par langue ; bouton &lt;b&gt;Tous les pays&lt;/b&gt; pour les revoir le temps d&amp;#x27;une visite.&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.23/Kastideo-1.19.23.dmg" length="50499342" type="application/octet-stream" sparkle:edSignature="04wFR8yt3vwSecrbGOsNbw8PqV6PWNp7iaw2cBjCTBwWSnOP2+zkzRi6aRI0T8HpoF1bdgl2apap052Qo9YSAw==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.22</title>
       <pubDate>Mon, 14 Dec 2026 18:17:40 GMT</pubDate>
       <sparkle:version>115</sparkle:version>
@@ -460,15 +471,6 @@
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description>&lt;p&gt;&lt;b&gt;Texte sur la gratuité.&lt;/b&gt; Kastideo est gratuit, mais la promesse qu&amp;#x27;il « le restera » est retirée partout (Réglages &amp;gt; À propos, info-bulle du bouton Ko-fi, aide, README).&lt;/p&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.10/Kastideo-1.7.10.dmg" length="47684850" type="application/octet-stream" sparkle:edSignature="sDDDlEyblvu9XC1f/ERdqvxnmldqBvsQTZ3D0uwQh8qPI8H0iUzE/4XIg2jvKhuixDYnUxaOki/SurZpNyOlBg==" />
-    </item>
-    <item>
-      <title>Kastideo 1.7.9</title>
-      <pubDate>Sat, 31 Oct 2026 17:26:50 GMT</pubDate>
-      <sparkle:version>72</sparkle:version>
-      <sparkle:shortVersionString>1.7.9</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;Avertissement légal.&lt;/b&gt; Au premier lancement et après chaque mise à jour, Kastideo affiche un avertissement en français ou en anglais : aucun contenu fourni, aucune affiliation, vos propres sources et contenus, droit d&amp;#x27;auteur, responsabilité. Il faut l&amp;#x27;accepter (« J&amp;#x27;ai compris et j&amp;#x27;accepte ») ou quitter. Il se relit dans Réglages &amp;gt; À propos &amp;gt; Avertissement légal, dans la nouvelle page d&amp;#x27;aide « Avertissement légal » et dans le README.&lt;/p&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.9/Kastideo-1.7.9.dmg" length="47685427" type="application/octet-stream" sparkle:edSignature="aQWymCNzoCN4WlUcEoLTUpofrrt28x7j/M9SFR3njK99EZgCz6af8Km9thGY9RRiPZNMMulZh07iHQiHpcqADw==" />
     </item>
   </channel>
 </rss>
