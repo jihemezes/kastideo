@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.22-android61] - 2027-01-01
+
+- **Android TV — ajout d'une source avec le téléphone** : choix de l'adresse de la télévision plus fiable (Wi-Fi et Ethernet d'abord ; VPN, données mobiles, interfaces virtuelles écartés), toutes les adresses possibles avec ◀ ▶ (QR code mis à jour), aide de connexion (même Wi-Fi, données mobiles et VPN coupés, réseau invité, isolation Wi-Fi) avec ▼ ou seule au bout de 40 s sans visite, adresses et interfaces notées dans le Journal.
+
 ## [1.19.22-desktop21 / android60] - 2026-12-14
 
 - **Guide TV** : nouveau réglage **Chaînes à l'ouverture du guide** (Toutes les chaînes par défaut, Favoris ou Récents) ; sur iPhone/iPad le guide ne s'ouvre plus d'office sur les Favoris (souvent vides de programmes) ; bouton **Afficher toutes les chaînes** quand la sélection est vide.

@@ -18,6 +18,14 @@ class TvSetupServer {
   HttpServer? _server;
   String code = '';
   String? address;
+
+  /// Toutes les adresses possibles de la télévision (la plus probable d'abord) : un boîtier peut avoir l'Ethernet et
+  /// le Wi-Fi, ou un VPN. `address` est celle affichée.
+  List<String> addresses = const [];
+
+  /// Vrai dès qu'un appareil a ouvert la page : sert à afficher l'aide de connexion si rien n'arrive.
+  bool visited = false;
+  void Function()? onVisit;
   String? error;
   int _failures = 0;
 
@@ -28,10 +36,13 @@ class TvSetupServer {
     code = (1000 + math.Random.secure().nextInt(9000)).toString();
     try {
       _server = await HttpServer.bind(InternetAddress.anyIPv4, 0);
-      final ip = await _localAddress();
-      address = ip == null ? null : 'http://$ip:${_server!.port}/';
+      final found = await localAddresses();
+      addresses = [for (final f in found) 'http://${f.ip}:${_server!.port}/'];
+      address = addresses.isEmpty ? null : addresses.first;
       _server!.listen(_handle, onError: (_) {});
-      PlaybackLog.shared.note('Ajout de source depuis un téléphone : serveur ouvert sur ${address ?? '?'}');
+      PlaybackLog.shared.note('Ajout de source depuis un téléphone : serveur ouvert sur ${address ?? '?'}'
+          '${found.length > 1 ? ' (autres adresses : ${found.skip(1).map((f) => '${f.ip} ${f.name}').join(', ')})' : ''}'
+          '${found.isEmpty ? '' : ' ; interface ${found.first.name}'}');
     } catch (e) {
       error = '$e';
       PlaybackLog.shared.error('Ajout de source depuis un téléphone : $e');
@@ -44,25 +55,52 @@ class TvSetupServer {
     await server?.close(force: true);
   }
 
-  static Future<String?> _localAddress() async {
+  /// Adresses IPv4 locales classées : Wi-Fi et Ethernet d'abord, réseaux privés de box (192.168.x) avant 10.x et
+  /// 172.x ; interfaces VPN, données mobiles, partage de connexion et interfaces virtuelles écartées.
+  static Future<List<({String ip, String name})>> localAddresses() async {
     try {
       final all = await NetworkInterface.list(type: InternetAddressType.IPv4);
-      String? fallback;
-      for (final i in all) {
-        for (final a in i.addresses) {
-          if (a.isLoopback) continue;
-          final ip = a.address;
-          if (ip.startsWith('192.168.') || ip.startsWith('10.') || RegExp(r'^172\.(1[6-9]|2\d|3[01])\.').hasMatch(ip)) return ip;
-          fallback ??= ip;
-        }
-      }
-      return fallback;
+      return rankAddresses([for (final i in all) for (final a in i.addresses) if (!a.isLoopback) (ip: a.address, name: i.name)]);
     } catch (_) {
-      return null;
+      return const [];
     }
   }
 
+  static const _ignored = ['tun', 'tap', 'ppp', 'rmnet', 'ccmni', 'wwan', 'docker', 'veth', 'br-', 'virbr', 'dummy', 'p2p', 'vpn', 'ipsec', 'wg', 'utun', 'lo'];
+
+  /// Classement testable sans réseau.
+  static List<({String ip, String name})> rankAddresses(List<({String ip, String name})> list) {
+    int score(({String ip, String name}) a) {
+      final n = a.name.toLowerCase();
+      var s = 0;
+      if (n.startsWith('wlan') || n.startsWith('eth') || n.startsWith('en') || n.startsWith('wl')) s += 100;
+      if (a.ip.startsWith('192.168.')) {
+        s += 30;
+      } else if (a.ip.startsWith('10.')) {
+        s += 20;
+      } else if (RegExp(r'^172\.(1[6-9]|2\d|3[01])\.').hasMatch(a.ip)) {
+        s += 10;
+      }
+      if (a.ip.startsWith('169.254.')) s -= 200; // adresse automatique : pas de box joignable
+      return s;
+    }
+
+    final kept = [
+      for (final a in list)
+        if (!_ignored.any((p) => a.name.toLowerCase().startsWith(p)) && !a.ip.startsWith('169.254.')) a
+    ];
+    final pool = kept.isEmpty ? list.where((a) => !a.ip.startsWith('127.')).toList() : kept;
+    final order = {for (var i = 0; i < pool.length; i++) pool[i]: i};
+    pool.sort((x, y) => score(x) != score(y) ? score(y).compareTo(score(x)) : order[x]!.compareTo(order[y]!));
+    final seen = <String>{};
+    return [for (final a in pool) if (seen.add(a.ip)) a];
+  }
+
   Future<void> _handle(HttpRequest request) async {
+    if (!visited) {
+      visited = true;
+      onVisit?.call();
+    }
     try {
       if (request.method == 'POST' && (request.uri.path == '/add' || request.uri.path == '/tmdb')) {
         final body = await utf8DecodeBody(request);

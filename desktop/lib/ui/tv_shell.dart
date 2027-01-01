@@ -1226,6 +1226,9 @@ class _TvQrPageState extends State<TvQrPage> with TvKeys<TvQrPage> {
   TvSetupServer? _server;
   Source? _added;
   bool _ready = false;
+  int _choice = 0;
+  bool _showHelp = false;
+  Timer? _helpTimer;
 
   @override
   void initState() {
@@ -1239,14 +1242,23 @@ class _TvQrPageState extends State<TvQrPage> with TvKeys<TvQrPage> {
         if (mounted) setState(() => _added = source);
       });
       _server = server;
+      server.onVisit = () {
+        _helpTimer?.cancel();
+        if (mounted) setState(() => _showHelp = false);
+      };
       await server.start();
       if (mounted) setState(() => _ready = true);
+      // Personne n'a ouvert la page au bout de 40 s : on affiche l'aide de connexion.
+      _helpTimer = Timer(const Duration(seconds: 40), () {
+        if (mounted && !(server.visited)) setState(() => _showHelp = true);
+      });
     });
   }
 
   @override
   void dispose() {
     stopTvKeys();
+    _helpTimer?.cancel();
     _server?.stop();
     super.dispose();
   }
@@ -1255,13 +1267,19 @@ class _TvQrPageState extends State<TvQrPage> with TvKeys<TvQrPage> {
   bool onTvKey(TvKey key) {
     if (key == TvKey.menu) openTvLog(context);
     if (key == TvKey.ok && _added != null) Navigator.of(context).pop();
+    final count = _server?.addresses.length ?? 0;
+    if (count > 1 && (key == TvKey.left || key == TvKey.right)) {
+      setState(() => _choice = (_choice + (key == TvKey.right ? 1 : count - 1)) % count);
+    }
+    if (key == TvKey.down || key == TvKey.up) setState(() => _showHelp = key == TvKey.down);
     return true;
   }
 
   @override
   Widget build(BuildContext context) {
     final server = _server;
-    final address = server?.address;
+    final all = server?.addresses ?? const <String>[];
+    final address = all.isEmpty ? server?.address : all[_choice % all.length];
     return TvBackground(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(100, 32, 100, 20),
@@ -1299,6 +1317,11 @@ class _TvQrPageState extends State<TvQrPage> with TvKeys<TvQrPage> {
                                   Text(tr('2. Scannez le code, ou ouvrez cette adresse :'), style: kTextD(24)),
                                   const SizedBox(height: 8),
                                   Text(address, style: kTextD(26, weight: FontWeight.w800, color: KPalette.orange)),
+                                  if (all.length > 1) ...[
+                                    const SizedBox(height: 6),
+                                    Text('${tr('Adresse')} ${_choice % all.length + 1}/${all.length} — ${tr('◀ ▶ pour essayer une autre adresse de la télévision')}',
+                                        style: kTextD(18, color: Colors.white70)),
+                                  ],
                                   const SizedBox(height: 10),
                                   Text(tr('3. Saisissez ce code, puis les informations de la source :'), style: kTextD(24)),
                                   const SizedBox(height: 8),
@@ -1306,6 +1329,9 @@ class _TvQrPageState extends State<TvQrPage> with TvKeys<TvQrPage> {
                                   if (_added != null) ...[
                                     const SizedBox(height: 18),
                                     _AddedStatus(source: _added!),
+                                  ] else if (_showHelp) ...[
+                                    const SizedBox(height: 18),
+                                    const _ConnectHelp(),
                                   ],
                                 ]),
                               ),
@@ -1314,9 +1340,39 @@ class _TvQrPageState extends State<TvQrPage> with TvKeys<TvQrPage> {
                         ]);
                       }),
           ),
-          const TvHints(items: [('OK', 'Terminer'), ('Retour', 'Revenir')]),
+          TvHints(items: [
+            ('OK', 'Terminer'),
+            if (all.length > 1) ('◀ ▶', 'Autre adresse'),
+            ('▼', 'Aide'),
+            ('Retour', 'Revenir'),
+          ]),
         ]),
       ),
+    );
+  }
+}
+
+/// Aide affichée quand aucun téléphone n'a ouvert la page : les causes réseau les plus fréquentes
+/// (erreur « ERR_ADDRESS_UNREACHABLE » ou « site inaccessible » sur le téléphone).
+class _ConnectHelp extends StatelessWidget {
+  const _ConnectHelp();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget line(String text) => Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text('•  $text', style: kTextD(19, color: Colors.white)),
+        );
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: KPalette.orange.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(14)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(tr('Le téléphone n\'arrive pas à ouvrir la page ?'), style: kTextD(21, weight: FontWeight.w800)),
+        line(tr('Même Wi-Fi que la télévision, pas le réseau « invité » de la box.')),
+        line(tr('Données mobiles et VPN coupés sur le téléphone.')),
+        line(tr('L\'adresse IP du téléphone (Réglages > Wi-Fi) doit commencer comme celle de la télévision.')),
+        line(tr('Sinon, désactivez l\'« isolation Wi-Fi » (isolation AP) dans les réglages de la box ou du répéteur.')),
+      ]),
     );
   }
 }

@@ -108,6 +108,14 @@ class L10n {
   }
 
   static const Map<String, String> _en = {
+    'Adresse': 'Address',
+    '◀ ▶ pour essayer une autre adresse de la télévision': '◀ ▶ to try another address of the TV',
+    'Autre adresse': 'Other address',
+    'Le téléphone n\'arrive pas à ouvrir la page ?': 'The phone can\'t open the page?',
+    'Même Wi-Fi que la télévision, pas le réseau « invité » de la box.': 'Same Wi-Fi as the TV, not the router\'s “guest” network.',
+    'Données mobiles et VPN coupés sur le téléphone.': 'Mobile data and VPN turned off on the phone.',
+    'L\'adresse IP du téléphone (Réglages > Wi-Fi) doit commencer comme celle de la télévision.': 'The phone\'s IP address (Settings > Wi-Fi) must start like the TV\'s.',
+    'Sinon, désactivez l\'« isolation Wi-Fi » (isolation AP) dans les réglages de la box ou du répéteur.': 'Otherwise, turn off “Wi-Fi isolation” (AP isolation) in the router or repeater settings.',
     'Chaînes à l\'ouverture du guide': 'Channels when opening the guide',
     'Afficher toutes les chaînes': 'Show all channels',
     'Guides TV': 'TV guides',
