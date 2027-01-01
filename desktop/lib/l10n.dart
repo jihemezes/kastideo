@@ -108,6 +108,8 @@ class L10n {
   }
 
   static const Map<String, String> _en = {
+    'Aucun épisode reçu du fournisseur.': 'No episodes received from the provider.',
+    'OK : réessayer. Le Journal (Réglages > Journal) indique la réponse du fournisseur.': 'OK: try again. The Log (Settings > Log) shows the provider\'s answer.',
     'Même bande Wi-Fi (2,4 ou 5 GHz) : certaines box séparent les deux bandes.': 'Same Wi-Fi band (2.4 or 5 GHz): some routers keep the two bands apart.',
     'Configuration reçue': 'Configuration received',
     'Toute la configuration d\'un téléphone Android : dans Kastideo sur le téléphone, Réglages > Sauvegarde > Envoyer ma configuration à une TV, avec cette adresse et ce code.': 'The whole configuration of an Android phone: in Kastideo on the phone, Settings > Backup > Send my configuration to a TV, with this address and code.',

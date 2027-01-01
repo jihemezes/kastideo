@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.23-desktop24 / android64] - 2027-01-02
+
+- **Séries sans clé TMDB** : une série restée sans épisodes (premier chargement échoué ou trop tôt, au survol dans le Cinéma) est rechargée à l'ouverture de ses épisodes, au lieu de rester vide jusqu'au redémarrage ; sur Android TV, OK relance le chargement. Une fiche mal formée n'empêche plus la liste des épisodes. Le Journal indique si le fournisseur n'a renvoyé aucun épisode ou pas d'identifiant de série.
+
 ## [1.19.23-desktop23 / android63] - 2027-01-01
 
 - **Envoyer ma configuration à une TV** (Réglages > Sauvegarde, téléphone et ordinateur) : sources avec mots de passe et réglages envoyés à l'écran « Ajouter une source avec mon téléphone » d'une Android TV (adresse + code) ; la télévision fusionne sans rien effacer (favoris, catégories et présentation inchangés).

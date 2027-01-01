@@ -536,6 +536,7 @@ class _TvCatalogState extends State<TvCatalog> with TvKeys<TvCatalog> {
         final item = _item!;
         if (_button == 0) {
           if (item.kind == MediaKind.series) {
+            context.info.load(item); // retente si la série était restée sans épisodes
             _mode = _Mode.episodes;
             _season = 0;
             _episode = 0;
@@ -558,7 +559,10 @@ class _TvCatalogState extends State<TvCatalog> with TvKeys<TvCatalog> {
 
   void _episodesKey(TvKey key) {
     final seasons = context.info.seasons(_item!.id) ?? const [];
-    if (seasons.isEmpty) return;
+    if (seasons.isEmpty) {
+      if (key == TvKey.ok && !context.info.isLoading(_item!.id)) context.info.load(_item!, force: true);
+      return;
+    }
     _season = _season.clamp(0, seasons.length - 1);
     final episodes = seasons[_season].episodes;
     _episode = _episode.clamp(-1, episodes.isEmpty ? -1 : episodes.length - 1);
@@ -994,8 +998,15 @@ class _TvCatalogState extends State<TvCatalog> with TvKeys<TvCatalog> {
     final item = _item!;
     final seasons = context.info.seasons(item.id);
     if (seasons == null || seasons.isEmpty) {
+      final loading = context.info.isLoading(item.id);
       return Center(
-        child: Text(context.info.isLoading(item.id) ? tr('Chargement…') : tr('Aucun épisode.'), style: kTextD(26, color: Colors.white70)),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(loading ? tr('Chargement…') : tr('Aucun épisode reçu du fournisseur.'), style: kTextD(26, color: Colors.white70)),
+          if (!loading) ...[
+            const SizedBox(height: 12),
+            Text(tr('OK : réessayer. Le Journal (Réglages > Journal) indique la réponse du fournisseur.'), style: kTextD(18, color: Colors.white54)),
+          ],
+        ]),
       );
     }
     final s = _season.clamp(0, seasons.length - 1);

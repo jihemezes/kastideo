@@ -126,11 +126,17 @@ extension XtreamDetails on XtreamClient {
     final root = await _get(api('get_series_info', {'series_id': series.seriesId ?? ''}));
     if (root is! Map) throw XtreamException('Réponse du serveur illisible.');
     final info = root['info'] is Map ? root['info'] as Map : {};
-    final d = _detailsFromInfo(info)
-      ..title = XtreamClient.str(info['name'])
-      ..poster = XtreamClient.url(info['cover']);
-    final run = int.tryParse(XtreamClient.str(info['episode_run_time']) ?? '');
-    if (run != null && run > 0) d.runtime = run;
+    // Une fiche mal formée ne doit jamais empêcher de lister les épisodes.
+    MediaDetails d;
+    try {
+      d = _detailsFromInfo(info)
+        ..title = XtreamClient.str(info['name'])
+        ..poster = XtreamClient.url(info['cover']);
+      final run = int.tryParse(XtreamClient.str(info['episode_run_time']) ?? '');
+      if (run != null && run > 0) d.runtime = run;
+    } catch (_) {
+      d = MediaDetails()..sources = ['IPTV'];
+    }
     final bySeason = <int, List<MediaItem>>{};
     void add(Map e, int? hint) {
       final id = XtreamClient.str(e['id']);

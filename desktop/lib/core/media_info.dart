@@ -24,13 +24,20 @@ class MediaInfoStore extends ChangeNotifier {
 
   MediaDetails? details(String id) => _cache[id];
   List<SeriesSeason>? seasons(String id) => _seasons[id];
+  final Map<String, DateTime> _lastTry = {};
   bool isLoading(String id) => _loading.contains(id);
 
   String get _language => L10n.tmdb;
 
   /// Charge la fiche (une seule fois par session) ; pour une série Xtream, aussi les saisons.
   Future<void> load(MediaItem item, {bool force = false}) async {
-    if (!force && (_cache.containsKey(item.id) || _loading.contains(item.id))) return;
+    if (_loading.contains(item.id)) return;
+    // Série restée sans épisodes (fournisseur lent, source pas encore prête au premier survol…) : on retente,
+    // au plus toutes les 20 s, au lieu de garder une liste vide jusqu'au redémarrage.
+    final noEpisodes = item.kind == MediaKind.series && (_seasons[item.id]?.isEmpty ?? true);
+    final retry = noEpisodes && DateTime.now().difference(_lastTry[item.id] ?? DateTime(2000)) > const Duration(seconds: 20);
+    if (!force && _cache.containsKey(item.id) && !retry) return;
+    _lastTry[item.id] = DateTime.now();
     await _loadFixes();
     _loading.add(item.id);
     notifyListeners();
@@ -65,8 +72,12 @@ class MediaInfoStore extends ChangeNotifier {
     try {
       final client = local || server ? null : await library.xtreamClient(item.sourceId);
       if (client != null) {
+        if (series && item.seriesId == null) {
+          PlaybackLog.shared.note('Série « ${item.name} » : identifiant de série absent dans la liste du fournisseur');
+        }
         if (series && item.seriesId != null) {
           final (info, seasons) = await client.seriesInfo(item);
+          if (seasons.isEmpty) PlaybackLog.shared.note('Série « ${item.name} » : le fournisseur n\'a renvoyé aucun épisode');
           _seasons[item.id] = seasons;
           d = info..title ??= item.name;
           d.plot ??= item.info;
