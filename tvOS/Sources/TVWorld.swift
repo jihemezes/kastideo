@@ -64,6 +64,19 @@ struct TVWorldView: View {
                             Spacer(minLength: 8)
                             Text("\(entry.count)").font(.caption).foregroundStyle(.secondary)
                         }
+                        .contextMenu {
+                            if model.mode == .countries {
+                                Button(world.isMine(entry.key) ? String(localized: "Retirer de mes pays") : String(localized: "Ajouter à mes pays")) {
+                                    world.toggleMine(entry.key)
+                                }
+                            }
+                        }
+                    }
+                    if model.mode == .countries, !world.myCountries.isEmpty {
+                        sideButton(selected: false, action: { model.showAllCountries.toggle() }) {
+                            Image(systemName: "globe").frame(width: 40)
+                            Text(model.showAllCountries ? String(localized: "Mes pays seulement") : String(localized: "Tous les pays"))
+                        }
                     }
                 }
                 .padding(.vertical, 30)
@@ -196,9 +209,13 @@ struct TVWorldSettingsSection: View {
                 Toggle("Tester les chaînes affichées depuis cet appareil", isOn: $world.checkOnDevice)
                 Button("Actualiser la liste") { Task { await world.refresh(force: true) } }
                     .disabled(world.loading)
+                NavigationLink(world.myCountries.isEmpty ? String(localized: "Mes pays : tous")
+                                                         : String(localized: "Mes pays : \(world.myCountries.count)")) {
+                    WorldMyCountriesList()
+                }
             }
         } header: {
-            Text("Chaînes du monde")
+            Text("Chaînes du monde").settingsHeader()
         } footer: {
             Text("Chaînes gratuites du monde entier, classées par pays, catégorie et langue, tirées de la base libre iptv-org. Ajoute la tuile « Chaînes du monde » à l'accueil.")
         }

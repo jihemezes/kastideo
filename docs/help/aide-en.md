@@ -464,6 +464,8 @@ Sidebar > **Themes**: **Right now**, **Tonight** (8–11 pm) or **Channels**, fi
 
 ## World channels (iptv-org) {#chaines-du-monde}
 
+**My countries**: Settings > Sources > World channels > **My countries**, or long-press a country in the column (right-click on a computer; long-press OK on the remote, ★ = in my countries). Only ticked countries stay in the column, first and by number of channels, and in the lists by category or language; **All countries**, at the bottom of the column, shows them all for the current visit. No country ticked: all are shown.
+
 **TV programme**: French, Belgian, Swiss, Luxembourg and Monaco channels get their programme (xmltvfr.fr guide, same identifiers as iptv-org, or otherwise the programme of the same channel in your subscription). Each channel shows **Now** with a progress bar and **Next**; tap the programme line to open its **details** (on Apple TV: long press > **Current programme**). In the **TV guide**, the **🌍 World channels** entry places them in the grid.
 
 Without a subscription (or without live channels in it), **All channels** in the TV guide shows these world channels directly.

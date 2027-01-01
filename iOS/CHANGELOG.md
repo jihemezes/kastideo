@@ -2,6 +2,10 @@
 
 Versions envoyées à TestFlight avec les tags `vX.Y.Z-iosN` (le numéro X.Y.Z est celui de la version de référence).
 
+## [1.19.23-ios56] - 2027-01-01
+
+- **Chaînes du monde — Mes pays** : choisir les pays affichés (Réglages > Sources > Chaînes du monde > Mes pays, ou appui long / clic droit sur un pays ; appui long sur OK sur TV) ; mes pays en tête de la colonne par nombre de chaînes, les autres masqués, aussi dans les listes par catégorie et par langue ; bouton **Tous les pays** pour les revoir le temps d'une visite.
+
 ## [1.19.22-ios55] - 2026-12-14
 
 - **Guide TV** : nouveau réglage **Chaînes à l'ouverture du guide** (Toutes les chaînes par défaut, Favoris ou Récents) ; sur iPhone/iPad le guide ne s'ouvre plus d'office sur les Favoris (souvent vides de programmes) ; bouton **Afficher toutes les chaînes** quand la sélection est vide.

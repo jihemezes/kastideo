@@ -816,6 +816,17 @@ class _SourcesTabState extends State<_SourcesTab> {
             onChanged: world.setCheckOnDevice,
           ),
           Padding(
+            padding: const EdgeInsets.only(left: 40),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.flag_rounded),
+              title: Text(tr('Mes pays'), style: kText(13)),
+              subtitle: Text(world.myCountries.isEmpty ? tr('Tous les pays') : '${world.myCountries.length} ${tr('pays')}', style: kText(11, color: KPalette.ink60)),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => showDialog<void>(context: context, builder: (_) => const _MyCountriesDialog()),
+            ),
+          ),
+          Padding(
             padding: const EdgeInsets.only(left: 40, top: 4),
             child: Wrap(spacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: [
               OutlinedButton.icon(
@@ -2278,6 +2289,63 @@ class _HistoriesSection extends StatelessWidget {
           const SizedBox(height: 6),
           Text(tr('Les favoris, les sources et les réglages ne sont pas touchés.'), style: kText(12, color: KPalette.ink54)),
         ]);
+      },
+    );
+  }
+}
+
+/// « Mes pays » : pays à afficher dans les Chaînes du monde ; aucun coché = tous les pays.
+class _MyCountriesDialog extends StatefulWidget {
+  const _MyCountriesDialog();
+
+  @override
+  State<_MyCountriesDialog> createState() => _MyCountriesDialogState();
+}
+
+class _MyCountriesDialogState extends State<_MyCountriesDialog> {
+  String _filter = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final world = WorldTv.shared;
+    return ListenableBuilder(
+      listenable: world,
+      builder: (context, _) {
+        final mine = world.myCountries;
+        final list = [
+          for (final c in world.countries)
+            if (_filter.isEmpty || c.name.toLowerCase().contains(_filter.toLowerCase())) c
+        ]..sort((a, b) => mine.contains(a.code) != mine.contains(b.code) ? (mine.contains(a.code) ? -1 : 1) : a.name.compareTo(b.name));
+        return AlertDialog(
+          title: Text(tr('Mes pays')),
+          content: SizedBox(
+            width: dialogWidth(460),
+            height: 480,
+            child: Column(children: [
+              Text(tr('Cochez les pays qui vous intéressent : les autres disparaissent de la colonne des pays et des listes par catégorie ou par langue. Aucun pays coché : tous sont affichés.'),
+                  style: kText(12, color: KPalette.ink60)),
+              TextField(
+                decoration: InputDecoration(isDense: true, prefixIcon: const Icon(Icons.search_rounded, size: 18), hintText: tr('Rechercher un pays')),
+                onChanged: (v) => setState(() => _filter = v),
+              ),
+              Expanded(
+                child: ListView(children: [
+                  for (final c in list)
+                    CheckboxListTile(
+                      dense: true,
+                      value: mine.contains(c.code),
+                      title: Text(c.name, style: kText(13)),
+                      onChanged: (_) => world.toggleMine(c.code),
+                    ),
+                ]),
+              ),
+            ]),
+          ),
+          actions: [
+            if (mine.isNotEmpty) TextButton(onPressed: world.clearMine, child: Text(tr('Tout décocher'))),
+            FilledButton(onPressed: () => Navigator.pop(context), child: Text(tr('OK'))),
+          ],
+        );
       },
     );
   }

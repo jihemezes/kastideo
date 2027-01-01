@@ -100,6 +100,53 @@ class WorldTv extends ChangeNotifier {
   /// Dernier pays ouvert (France par défaut).
   String country = 'FR';
 
+  /// « Mes pays » : pays affichés dans la colonne et dans les listes par catégorie ou par langue. Vide = tous.
+  Set<String> myCountries = {};
+
+  /// « Tous les pays » : revoir temporairement la liste complète malgré « Mes pays » (non mémorisé).
+  bool showAllCountries = false;
+
+  bool isMine(String code) => myCountries.contains(code);
+
+  /// Le pays de cette chaîne passe le filtre « Mes pays » (toujours vrai si aucun pays n'est choisi).
+  bool countryAllowed(WorldChannel c) => myCountries.isEmpty || showAllCountries || myCountries.contains(c.country);
+
+  void toggleMine(String code) {
+    if (!myCountries.remove(code)) myCountries.add(code);
+    _prefs.setStringList('world.myCountries', myCountries.toList()..sort());
+    if (myCountries.isNotEmpty && !myCountries.contains(country)) setCountry((myCountries.toList()..sort()).first);
+    notifyListeners();
+  }
+
+  void clearMine() {
+    myCountries = {};
+    _prefs.setStringList('world.myCountries', const []);
+    notifyListeners();
+  }
+
+  void setShowAllCountries(bool value) {
+    showAllCountries = value;
+    notifyListeners();
+  }
+
+  /// Colonne des pays : filtrés par « Mes pays » (sauf « Tous les pays »), mes pays en tête (les plus fournis
+  /// d'abord), puis les autres par ordre alphabétique (France d'abord quand aucun pays n'est choisi).
+  List<WorldCountry> orderedCountries(Map<String, int> counts) {
+    final mine = myCountries;
+    final list = [
+      for (final c in countries)
+        if ((counts[c.code] ?? 0) > 0 && (mine.isEmpty || showAllCountries || mine.contains(c.code))) c
+    ];
+    list.sort((a, b) {
+      final ma = mine.contains(a.code), mb = mine.contains(b.code);
+      if (ma != mb) return ma ? -1 : 1;
+      if (ma) return (counts[b.code] ?? 0).compareTo(counts[a.code] ?? 0);
+      if (mine.isEmpty && (a.code == 'FR' || b.code == 'FR')) return a.code == 'FR' ? -1 : 1;
+      return a.name.compareTo(b.name);
+    });
+    return list;
+  }
+
   List<WorldChannel> channels = const [];
   List<WorldCountry> countries = const [];
   Map<String, String> categoryNames = const {};
@@ -154,6 +201,7 @@ class WorldTv extends ChangeNotifier {
     enabled = _prefs.getBool('world.enabled') ?? false;
     showOffline = _prefs.getBool('world.showOffline') ?? false;
     checkOnDevice = _prefs.getBool('world.checkOnDevice') ?? true;
+    myCountries = (_prefs.getStringList('world.myCountries') ?? const []).toSet();
     country = _prefs.getString('world.country') ?? 'FR';
     try {
       final raw = jsonDecode(_prefs.getString('world.checks') ?? '{}') as Map<String, dynamic>;

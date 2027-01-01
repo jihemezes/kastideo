@@ -71,10 +71,10 @@ List<WorldChannel> worldSelection(BuildContext context) {
         if (_WorldState.category != null) list = list.where((c) => c.categories.contains(_WorldState.category));
       case WorldMode.categories:
         final cat = _WorldState.category;
-        list = cat == null ? const [] : list.where((c) => c.categories.contains(cat));
+        list = cat == null ? const [] : list.where((c) => c.categories.contains(cat) && world.countryAllowed(c));
       case WorldMode.languages:
         final lang = _WorldState.language;
-        list = lang == null ? const [] : list.where((c) => c.languages.contains(lang));
+        list = lang == null ? const [] : list.where((c) => c.languages.contains(lang) && world.countryAllowed(c));
       case WorldMode.favorites:
         list = list.where((c) => library.isFavorite(c.itemId));
     }
@@ -156,7 +156,7 @@ class _WorldSidebarState extends State<_WorldSidebar> {
   Widget build(BuildContext context) {
     final world = WorldTv.shared;
     final adult = context.library.showAdult;
-    final visible = [for (final c in world.channels) if (world.visible(c, adult: adult)) c];
+    final visible = [for (final c in world.channels) if (world.visible(c, adult: adult) && (_WorldState.mode == WorldMode.countries || world.countryAllowed(c))) c];
     final filter = _WorldState.sideFilter.toLowerCase();
     final entries = <(String, String, Widget, int, bool, VoidCallback)>[];
     switch (_WorldState.mode) {
@@ -165,14 +165,17 @@ class _WorldSidebarState extends State<_WorldSidebar> {
         for (final c in visible) {
           counts[c.country] = (counts[c.country] ?? 0) + 1;
         }
-        final list = world.countries.where((c) => (counts[c.code] ?? 0) > 0).toList()
-          ..sort((a, b) => a.code == 'FR' ? -1 : b.code == 'FR' ? 1 : a.name.compareTo(b.name));
+        final list = world.orderedCountries(counts);
         for (final c in list) {
           if (filter.isNotEmpty && !c.name.toLowerCase().contains(filter)) continue;
           entries.add((c.code, c.name, WorldFlag(country: c), counts[c.code]!, c.code == world.country, () => _select(() {
                 world.setCountry(c.code);
                 _WorldState.category = null;
               })));
+        }
+        if (world.myCountries.isNotEmpty) {
+          entries.add(('all:countries', world.showAllCountries ? tr('Mes pays seulement') : tr('Tous les pays'),
+              Icon(Icons.public_rounded, size: 18, color: KPalette.ink70), 0, false, () => world.setShowAllCountries(!world.showAllCountries)));
         }
       case WorldMode.categories:
         final counts = <String, int>{};
@@ -256,21 +259,44 @@ class _WorldSidebarState extends State<_WorldSidebar> {
                   itemCount: entries.length,
                   itemBuilder: (context, i) {
                     final e = entries[i];
-                    return ListTile(
+                    final country = _WorldState.mode == WorldMode.countries && !e.$1.startsWith('all:');
+                    return GestureDetector(
+                      onSecondaryTap: country ? () => _countryMenu(context, e.$1) : null,
+                      child: ListTile(
                       dense: true,
                       selected: e.$5,
                       selectedTileColor: KPalette.accent.withValues(alpha: 0.18),
                       leading: SizedBox(width: 26, child: Center(child: e.$3)),
                       title: Text(e.$2, style: kText(13, weight: e.$5 ? FontWeight.w700 : FontWeight.w400), maxLines: 1, overflow: TextOverflow.ellipsis),
-                      trailing: Text('${e.$4}', style: kText(11, color: KPalette.ink54)),
+                      trailing: e.$1.startsWith('all:') ? null : Text('${e.$4}', style: kText(11, color: KPalette.ink54)),
                       onTap: e.$6,
-                    );
+                      // Appui long (téléphone) ou clic droit : ajouter ou retirer ce pays de « Mes pays ».
+                      onLongPress: country ? () => _countryMenu(context, e.$1) : null,
+                    ));
                   },
                 ),
         ),
       ]),
     );
   }
+}
+
+/// Menu d'un pays : ajouter à « Mes pays » ou l'en retirer.
+Future<void> _countryMenu(BuildContext context, String code) async {
+  final world = WorldTv.shared;
+  final mine = world.isMine(code);
+  final ok = await showModalBottomSheet<bool>(
+    context: context,
+    builder: (c) => SafeArea(
+      child: ListTile(
+        leading: Icon(mine ? Icons.remove_circle_outline_rounded : Icons.add_circle_outline_rounded),
+        title: Text(mine ? tr('Retirer de mes pays') : tr('Ajouter à mes pays')),
+        subtitle: Text(world.countryOf(code)?.name ?? code),
+        onTap: () => Navigator.pop(c, true),
+      ),
+    ),
+  );
+  if (ok == true) world.toggleMine(code);
 }
 
 /// Nom traduit d'une catégorie iptv-org (identifiant anglais).
@@ -714,20 +740,23 @@ class _TvWorldScreenState extends State<TvWorldScreen> {
       }, _WorldState.mode == m, () => setState(() => _WorldState.mode = m)));
     }
     out.add(('mode:offline', tr('Hors ligne aussi'), null, world.showOffline ? Icons.check_box_rounded : Icons.check_box_outline_blank_rounded, false, () => world.setShowOffline(!world.showOffline)));
-    final visible = [for (final c in world.channels) if (world.visible(c, adult: adult)) c];
+    final visible = [for (final c in world.channels) if (world.visible(c, adult: adult) && (_WorldState.mode == WorldMode.countries || world.countryAllowed(c))) c];
     switch (_WorldState.mode) {
       case WorldMode.countries:
         final counts = <String, int>{};
         for (final c in visible) {
           counts[c.country] = (counts[c.country] ?? 0) + 1;
         }
-        final list = world.countries.where((c) => (counts[c.code] ?? 0) > 0).toList()
-          ..sort((a, b) => a.code == 'FR' ? -1 : b.code == 'FR' ? 1 : a.name.compareTo(b.name));
+        final list = world.orderedCountries(counts);
         for (final c in list) {
           out.add((c.code, '${c.name}  ${counts[c.code]}', c, null, c.code == world.country, () => setState(() {
                 world.setCountry(c.code);
                 _WorldState.category = null;
               })));
+        }
+        if (world.myCountries.isNotEmpty) {
+          out.add(('all:countries', world.showAllCountries ? tr('Mes pays seulement') : tr('Tous les pays'), null, Icons.public_rounded, false,
+              () => setState(() => world.setShowAllCountries(!world.showAllCountries))));
         }
       case WorldMode.categories:
         final counts = <String, int>{};
@@ -800,15 +829,19 @@ class _TvWorldScreenState extends State<TvWorldScreen> {
                       itemCount: side.length,
                       itemBuilder: (context, i) {
                         final e = side[i];
+                        final country = _WorldState.mode == WorldMode.countries && e.$3 != null;
                         return _TvItem(
                           autofocus: e.$5 && !e.$1.startsWith('mode:'),
                           selected: e.$5,
                           onSelect: e.$6,
+                          // Appui long sur OK : ajouter ou retirer ce pays de « Mes pays » (★ = dans mes pays).
+                          onLongSelect: country ? () => setState(() => world.toggleMine(e.$1)) : null,
                           builder: (focused) => Row(children: [
                             const SizedBox(width: 14),
                             if (e.$3 != null) WorldFlag(country: e.$3, height: 22) else Icon(e.$4, color: Colors.white70, size: 24),
                             const SizedBox(width: 14),
                             Expanded(child: TvMarquee(e.$2, style: kTextD(18, weight: e.$5 ? FontWeight.w800 : FontWeight.w500), active: focused)),
+                            if (country && world.isMine(e.$1)) const Padding(padding: EdgeInsets.only(right: 10), child: Icon(Icons.star_rounded, color: KPalette.orange, size: 20)),
                           ]),
                         );
                       },

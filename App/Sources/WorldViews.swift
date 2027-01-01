@@ -116,6 +116,23 @@ struct WorldSideList: View {
                     }
                     .buttonStyle(.plain)
                     .listRowBackground(model.isSelected(entry.key) && !compact ? Color.accentColor.opacity(0.18) : nil)
+                    .contextMenu {
+                        if model.mode == .countries {
+                            Button(world.isMine(entry.key) ? String(localized: "Retirer de mes pays") : String(localized: "Ajouter à mes pays"),
+                                   systemImage: world.isMine(entry.key) ? "minus.circle" : "plus.circle") {
+                                world.toggleMine(entry.key)
+                            }
+                        }
+                    }
+                }
+                if model.mode == .countries, !world.myCountries.isEmpty {
+                    Button {
+                        model.showAllCountries.toggle()
+                    } label: {
+                        Label(model.showAllCountries ? String(localized: "Mes pays seulement") : String(localized: "Tous les pays"),
+                              systemImage: model.showAllCountries ? "line.3.horizontal.decrease.circle" : "globe")
+                            .frame(minHeight: 44)
+                    }
                 }
             }
             .listStyle(.plain)
@@ -391,7 +408,17 @@ struct WorldSourceSettings: View {
                     .disabled(world.loading)
                 Text(summary).font(.caption).foregroundStyle(.secondary)
             }
+            #if os(macOS)
+            DisclosureGroup(myCountriesTitle) { WorldMyCountriesList().frame(height: 260) }
+            #else
+            NavigationLink(myCountriesTitle) { WorldMyCountriesList().navigationTitle("Mes pays") }
+            #endif
         }
+    }
+
+    private var myCountriesTitle: String {
+        world.myCountries.isEmpty ? String(localized: "Mes pays : tous")
+                                  : String(localized: "Mes pays : \(world.myCountries.count)")
     }
 
     private var summary: String {
@@ -402,3 +429,4 @@ struct WorldSourceSettings: View {
         return text
     }
 }
+

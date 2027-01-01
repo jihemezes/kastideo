@@ -108,6 +108,15 @@ class L10n {
   }
 
   static const Map<String, String> _en = {
+    'Retirer de mes pays': 'Remove from my countries',
+    'Ajouter à mes pays': 'Add to my countries',
+    'Mes pays seulement': 'My countries only',
+    'Mes pays': 'My countries',
+    'Mes pays : tous': 'My countries: all',
+    'Cochez les pays qui vous intéressent : les autres disparaissent de la colonne des pays et des listes par catégorie ou par langue. Aucun pays coché : tous sont affichés.': 'Tick the countries you are interested in: the others disappear from the country column and from the lists by category or language. No country ticked: all are shown.',
+    'Tout décocher (afficher tous les pays)': 'Untick all (show all countries)',
+    'Tout décocher': 'Untick all',
+    'OK coche ou décoche. Aucun pays coché : tous sont affichés.': 'OK ticks or unticks. No country ticked: all are shown.',
     'Adresse': 'Address',
     '◀ ▶ pour essayer une autre adresse de la télévision': '◀ ▶ to try another address of the TV',
     'Autre adresse': 'Other address',

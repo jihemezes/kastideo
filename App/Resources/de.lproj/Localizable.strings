@@ -1619,3 +1619,13 @@
 "Le guide TV n'est pas chargé, ou aucune chaîne de ce filtre n'a de programmes. Vérifiez l'état des guides dans Réglages > Guides TV." = "Das TV-Programm ist nicht geladen oder kein Sender dieses Filters hat Sendungen. Prüfen Sie den Status unter Einstellungen > TV-Programme.";
 "Chaînes à l'ouverture du guide" = "Sender beim Öffnen des Programms";
 "Afficher toutes les chaînes" = "Alle Sender anzeigen";
+"Retirer de mes pays" = "Aus meinen Ländern entfernen";
+"Ajouter à mes pays" = "Zu meinen Ländern hinzufügen";
+"Mes pays seulement" = "Nur meine Länder";
+"Mes pays" = "Meine Länder";
+"Mes pays : tous" = "Meine Länder: alle";
+"Mes pays : %lld" = "Meine Länder: %lld";
+"Cochez les pays qui vous intéressent : les autres disparaissent de la colonne des pays et des listes par catégorie ou par langue. Aucun pays coché : tous sont affichés." = "Haken Sie die Länder an, die Sie interessieren: Die anderen verschwinden aus der Länderspalte und aus den Listen nach Kategorie oder Sprache. Kein Land angehakt: Alle werden angezeigt.";
+"Tout décocher (afficher tous les pays)" = "Alle abwählen (alle Länder anzeigen)";
+"Tout décocher" = "Alle abwählen";
+"OK coche ou décoche. Aucun pays coché : tous sont affichés." = "OK hakt an oder ab. Kein Land angehakt: Alle werden angezeigt.";

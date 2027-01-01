@@ -18,6 +18,19 @@ final class WorldStore {
         static let checkOnDevice = "world.checkOnDevice"
         static let country = "world.country"
         static let checks = "world.checks.v1"
+        static let myCountries = "world.myCountries"
+    }
+
+    /// « Mes pays » : pays affichés dans la colonne et dans les listes par catégorie ou par langue. Vide = tous.
+    var myCountries: Set<String> = Set(UserDefaults.standard.stringArray(forKey: Keys.myCountries) ?? []) {
+        didSet { UserDefaults.standard.set(Array(myCountries).sorted(), forKey: Keys.myCountries) }
+    }
+
+    func isMine(_ code: String) -> Bool { myCountries.contains(code) }
+
+    func toggleMine(_ code: String) {
+        if myCountries.contains(code) { myCountries.remove(code) } else { myCountries.insert(code) }
+        if !myCountries.isEmpty, !myCountries.contains(country), let first = myCountries.sorted().first { country = first }
     }
 
     private static let maxAge: TimeInterval = 24 * 3600
@@ -314,6 +327,8 @@ final class WorldBrowserModel {
     static let shared = WorldBrowserModel()
 
     var mode: WorldMode = .countries
+    /// « Tous les pays » : revoir temporairement la liste complète malgré « Mes pays » (non mémorisé).
+    var showAllCountries = false
     var category: String?
     var language: String?
     var query = ""
@@ -321,14 +336,26 @@ final class WorldBrowserModel {
     private var world: WorldStore { .shared }
 
     /// Entrées de la colonne de gauche : (clé, nom, nombre).
+    /// Filtre « Mes pays » (sauf pendant « Tous les pays ») : vide = tous les pays.
+    private var countryFilter: Set<String>? { world.myCountries.isEmpty || showAllCountries ? nil : world.myCountries }
+
     func sideEntries() -> [WorldSideEntry] {
-        let visible = world.channels.filter(world.isVisible)
+        var visible = world.channels.filter(world.isVisible)
+        if mode != .countries, let mine = countryFilter { visible = visible.filter { mine.contains($0.c) } }
         switch mode {
         case .countries:
             var counts: [String: Int] = [:]
             for c in visible { counts[c.c, default: 0] += 1 }
-            return world.countries.filter { counts[$0.code, default: 0] > 0 }
-                .sorted { $0.code == "FR" ? true : $1.code == "FR" ? false : $0.name.localizedCompare($1.name) == .orderedAscending }
+            let mine = world.myCountries
+            return world.countries.filter { counts[$0.code, default: 0] > 0 && (countryFilter?.contains($0.code) ?? true) }
+                .sorted { a, b in
+                    // Mes pays en tête (les plus fournis d'abord), puis les autres par ordre alphabétique (France d'abord).
+                    let ma = mine.contains(a.code), mb = mine.contains(b.code)
+                    if ma != mb { return ma }
+                    if ma { return counts[a.code, default: 0] > counts[b.code, default: 0] }
+                    if mine.isEmpty, a.code == "FR" || b.code == "FR" { return a.code == "FR" }
+                    return a.name.localizedCompare(b.name) == .orderedAscending
+                }
                 .map { WorldSideEntry(key: $0.code, name: $0.name, count: counts[$0.code] ?? 0) }
         case .categories:
             var counts: [String: Int] = [:]
@@ -375,7 +402,8 @@ final class WorldBrowserModel {
     }
 
     func channels(favorites: (String) -> Bool) -> [WorldChannel] {
-        let visible = world.channels.filter(world.isVisible)
+        var visible = world.channels.filter(world.isVisible)
+        if mode == .categories || mode == .languages, let mine = countryFilter { visible = visible.filter { mine.contains($0.c) } }
         let q = query.trimmingCharacters(in: .whitespaces)
         let list: [WorldChannel]
         if !q.isEmpty {
@@ -465,4 +493,45 @@ struct WorldLiveDot: View {
 extension Notification.Name {
     /// Chaînes du monde activées, désactivées ou rechargées (le guide TV doit les rapprocher à nouveau).
     static let kastideoWorldChanged = Notification.Name("kastideo.world.changed")
+}
+
+/// « Mes pays » : pays à afficher dans les Chaînes du monde (cochés) ; aucun coché = tous les pays.
+/// Mac, iPhone / iPad et Apple TV.
+struct WorldMyCountriesList: View {
+    @Bindable private var world = WorldStore.shared
+    @State private var filter = ""
+
+    var body: some View {
+        let mine = world.myCountries
+        let list = world.countries
+            .filter { filter.isEmpty || $0.name.localizedCaseInsensitiveContains(filter) }
+            .sorted { a, b in mine.contains(a.code) != mine.contains(b.code) ? mine.contains(a.code) : a.name.localizedCompare(b.name) == .orderedAscending }
+        List {
+            Section {
+                Text("Cochez les pays qui vous intéressent : les autres disparaissent de la colonne des pays et des listes par catégorie ou par langue. Aucun pays coché : tous sont affichés.")
+                    .font(.caption).foregroundStyle(.secondary)
+                if !mine.isEmpty {
+                    Button("Tout décocher (afficher tous les pays)") { world.myCountries = [] }
+                }
+            }
+            ForEach(list, id: \.code) { country in
+                Button {
+                    world.toggleMine(country.code)
+                } label: {
+                    HStack(spacing: 12) {
+                        WorldFlag(country: country)
+                        Text(country.name)
+                        Spacer()
+                        if mine.contains(country.code) { Image(systemName: "checkmark").foregroundStyle(Color.accentColor) }
+                    }
+                    .frame(minHeight: 36)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        #if !os(tvOS)
+        .searchable(text: $filter, prompt: Text("Rechercher un pays"))
+        #endif
+    }
 }

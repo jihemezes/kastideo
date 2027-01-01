@@ -83,6 +83,28 @@ void _choose(BuildContext context, String title, List<(String value, String labe
 
 // MARK: Sources
 
+/// « Mes pays » : OK coche ou décoche un pays ; aucun coché = tous les pays.
+void _openMyCountries(BuildContext context) {
+  _open(
+    context,
+    TvPanelSpec(
+      title: tr('Mes pays'),
+      footer: tr('OK coche ou décoche. Aucun pays coché : tous sont affichés.'),
+      entries: (context) {
+        final world = WorldTv.shared;
+        final mine = world.myCountries;
+        final list = List.of(world.countries)
+          ..sort((a, b) => mine.contains(a.code) != mine.contains(b.code) ? (mine.contains(a.code) ? -1 : 1) : a.name.compareTo(b.name));
+        return [
+          if (mine.isNotEmpty) TvEntry(tr('Tout décocher (afficher tous les pays)'), (c) => world.clearMine(), icon: Icons.public_rounded),
+          for (final country in list)
+            TvEntry(country.name, (c) => world.toggleMine(country.code), detail: mine.contains(country.code) ? '✓' : ''),
+        ];
+      },
+    ),
+  );
+}
+
 void _openSources(BuildContext context) {
   _open(
     context,
@@ -97,6 +119,8 @@ void _openSources(BuildContext context) {
           if (world.enabled) ...[
             TvEntry(tr('Afficher aussi les chaînes hors ligne'), (c) => world.setShowOffline(!world.showOffline), detail: _yes(world.showOffline)),
             TvEntry(tr('Tester les chaînes affichées depuis cet appareil'), (c) => world.setCheckOnDevice(!world.checkOnDevice), detail: _yes(world.checkOnDevice)),
+            TvEntry(tr('Mes pays'), (c) => _openMyCountries(c),
+                detail: world.myCountries.isEmpty ? tr('Tous') : '${world.myCountries.length}', icon: Icons.flag_rounded),
             TvEntry(tr('Actualiser la liste'), (c) {
               world.refresh(force: true);
               _toast(c, tr('Actualisation en cours…'));

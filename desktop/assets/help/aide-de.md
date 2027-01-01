@@ -464,6 +464,8 @@ Seitenleiste > **Themen**: **Gerade jetzt**, **Heute Abend** (20–23 Uhr) oder 
 
 ## Weltsender (iptv-org) {#chaines-du-monde}
 
+**Meine Länder**: Einstellungen > Quellen > Weltsender > **Meine Länder**, oder ein Land in der Spalte lange drücken (Rechtsklick am Computer; OK auf der Fernbedienung lange drücken, ★ = in meinen Ländern). Nur angehakte Länder bleiben in der Spalte, zuerst und nach Senderanzahl, und in den Listen nach Kategorie oder Sprache; **Alle Länder** unten in der Spalte zeigt für den aktuellen Besuch alle. Kein Land angehakt: Alle werden angezeigt.
+
 **TV-Programm**: Französische, belgische, Schweizer, luxemburgische und monegassische Sender erhalten ihr Programm (xmltvfr.fr, gleiche Kennungen wie iptv-org, sonst das Programm desselben Senders in Ihrem Abo). Jeder Sender zeigt **Jetzt** mit Fortschrittsbalken und **Danach**; tippen Sie auf die Programmzeile, um die **Details** zu öffnen (Apple TV: lange drücken > **Laufende Sendung**). Im **TV-Programm** zeigt der Eintrag **🌍 Weltsender** sie im Raster.
 
 Ohne Abo (oder ohne Live-Sender darin) zeigt **Alle Sender** im TV-Programm direkt diese Weltsender.

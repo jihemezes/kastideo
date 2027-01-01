@@ -464,6 +464,8 @@ Barra laterale > **Temi**: **In questo momento**, **Stasera** (20–23) o **Cana
 
 ## Canali del mondo (iptv-org) {#chaines-du-monde}
 
+**I miei paesi**: Impostazioni > Sorgenti > Canali del mondo > **I miei paesi**, oppure pressione prolungata su un paese della colonna (clic destro sul computer; pressione prolungata su OK col telecomando, ★ = nei miei paesi). Solo i paesi selezionati restano nella colonna, in cima e per numero di canali, e negli elenchi per categoria o lingua; **Tutti i paesi**, in fondo alla colonna, li mostra tutti per la visita in corso. Nessun paese selezionato: sono mostrati tutti.
+
 **Programma TV**: i canali francesi, belgi, svizzeri, lussemburghesi e monegaschi ricevono il loro programma (guida xmltvfr.fr, stessi identificativi di iptv-org, altrimenti il programma dello stesso canale nel tuo abbonamento). Ogni canale mostra **Ora** con una barra di avanzamento e **A seguire**; tocca la riga del programma per aprirne la **scheda** (su Apple TV: pressione prolungata > **Programma in corso**). Nella **Guida TV**, la voce **🌍 Canali del mondo** li mostra nella griglia.
 
 Senza abbonamento (o senza canali in diretta), **Tutti i canali** della Guida TV mostra direttamente questi canali del mondo.

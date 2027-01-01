@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.23-desktop22 / android62] - 2027-01-01
+
+- **Chaînes du monde — Mes pays** : choisir les pays affichés (Réglages > Sources > Chaînes du monde > Mes pays, ou appui long / clic droit sur un pays ; appui long sur OK sur TV) ; mes pays en tête de la colonne par nombre de chaînes, les autres masqués, aussi dans les listes par catégorie et par langue ; bouton **Tous les pays** pour les revoir le temps d'une visite.
+
 ## [1.19.22-android61] - 2027-01-01
 
 - **Android TV — ajout d'une source avec le téléphone** : choix de l'adresse de la télévision plus fiable (Wi-Fi et Ethernet d'abord ; VPN, données mobiles, interfaces virtuelles écartés), toutes les adresses possibles avec ◀ ▶ (QR code mis à jour), aide de connexion (même Wi-Fi, données mobiles et VPN coupés, réseau invité, isolation Wi-Fi) avec ▼ ou seule au bout de 40 s sans visite, adresses et interfaces notées dans le Journal.
