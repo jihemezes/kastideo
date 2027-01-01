@@ -1254,6 +1254,55 @@ class _BackupTabState extends State<_BackupTab> {
   bool _includePasswords = true;
   String? _message;
   bool _busy = false;
+  final _tvAddress = TextEditingController();
+  final _tvCode = TextEditingController();
+  String? _tvMessage;
+  bool _sending = false;
+
+  @override
+  void dispose() {
+    _tvAddress.dispose();
+    _tvCode.dispose();
+    super.dispose();
+  }
+
+  /// Envoie sources (mots de passe compris) et réglages à l'écran « Ajouter une source avec mon téléphone »
+  /// d'une Android TV, sur le même Wi-Fi ; la télévision fusionne sans rien effacer.
+  Future<void> _sendToTv() async {
+    var text = _tvAddress.text.trim();
+    if (text.isEmpty) return;
+    if (!text.startsWith('http')) text = 'http://$text';
+    final base = Uri.tryParse(text);
+    if (base == null || base.host.isEmpty) {
+      setState(() => _tvMessage = tr('Adresse invalide : recopiez celle affichée par la télévision.'));
+      return;
+    }
+    setState(() {
+      _sending = true;
+      _tvMessage = tr('Envoi en cours…');
+    });
+    try {
+      final config = await context.library.makeExport(includePasswords: true, settings: context.settings, app: 'android');
+      final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
+      try {
+        final request = await client.postUrl(base.replace(path: '/config'));
+        request.headers.contentType = ContentType.json;
+        request.write(jsonEncode({'code': _tvCode.text.trim(), 'config': config}));
+        final response = await request.close().timeout(const Duration(seconds: 60));
+        final body = jsonDecode(await response.transform(utf8.decoder).join()) as Map<String, dynamic>;
+        final ok = body['ok'] == true;
+        setState(() => _tvMessage = ok ? '✓ ${tr('Reçue par la télévision')} : ${body['message']}' : '${body['message']}');
+      } finally {
+        client.close(force: true);
+      }
+    } on SocketException catch (_) {
+      setState(() => _tvMessage = tr('Télévision injoignable : vérifiez que son écran « Ajouter une source avec mon téléphone » est ouvert, que les deux appareils sont sur le même Wi-Fi et la même bande (2,4 ou 5 GHz), sans données mobiles ni VPN.'));
+    } catch (e) {
+      setState(() => _tvMessage = '${tr('Envoi impossible')} : $e');
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
 
   Future<void> _export() async {
     final location = await getSaveLocation(
@@ -1321,6 +1370,39 @@ class _BackupTabState extends State<_BackupTab> {
           ]),
           if (_message != null) ...[const SizedBox(height: 10), Text(_message!, style: kText(13, color: KPalette.ink70))],
         ]),
+        if (!Device.isTv)
+          _section(tr('Envoyer ma configuration à une TV'), [
+            Text(
+              tr('Sur la télévision Android : Réglages > Ajouter une source avec mon téléphone. Recopiez ici l\'adresse et le code affichés. '
+                  'Les sources (mots de passe compris) et les réglages sont ajoutés à ceux de la télévision, sans rien effacer ; ses favoris, catégories et sa présentation ne changent pas.'),
+              style: kText(13, color: KPalette.ink70),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _tvAddress,
+              keyboardType: TextInputType.url,
+              autocorrect: false,
+              decoration: InputDecoration(labelText: tr('Adresse de la télévision'), hintText: 'http://192.168.1.20:34929/'),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _tvCode,
+              keyboardType: TextInputType.number,
+              maxLength: 4,
+              decoration: InputDecoration(labelText: tr('Code affiché par la télévision'), counterText: ''),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 48,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(backgroundColor: KPalette.accent),
+                onPressed: _sending ? null : _sendToTv,
+                icon: const Icon(Icons.cast_rounded),
+                label: Text(tr('Envoyer à la télévision')),
+              ),
+            ),
+            if (_tvMessage != null) ...[const SizedBox(height: 10), Text(_tvMessage!, style: kText(13, color: KPalette.ink70))],
+          ]),
       ]);
 }
 

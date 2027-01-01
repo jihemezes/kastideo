@@ -108,6 +108,19 @@ class L10n {
   }
 
   static const Map<String, String> _en = {
+    'Même bande Wi-Fi (2,4 ou 5 GHz) : certaines box séparent les deux bandes.': 'Same Wi-Fi band (2.4 or 5 GHz): some routers keep the two bands apart.',
+    'Configuration reçue': 'Configuration received',
+    'Toute la configuration d\'un téléphone Android : dans Kastideo sur le téléphone, Réglages > Sauvegarde > Envoyer ma configuration à une TV, avec cette adresse et ce code.': 'The whole configuration of an Android phone: in Kastideo on the phone, Settings > Backup > Send my configuration to a TV, with this address and code.',
+    'Envoyer ma configuration à une TV': 'Send my configuration to a TV',
+    'Sur la télévision Android : Réglages > Ajouter une source avec mon téléphone. Recopiez ici l\'adresse et le code affichés. Les sources (mots de passe compris) et les réglages sont ajoutés à ceux de la télévision, sans rien effacer ; ses favoris, catégories et sa présentation ne changent pas.': 'On the Android TV: Settings > Add a source with my phone. Copy the address and code shown there. Sources (passwords included) and settings are added to the TV\'s, without erasing anything; its favorites, categories and layout stay unchanged.',
+    'Adresse de la télévision': 'TV address',
+    'Code affiché par la télévision': 'Code shown by the TV',
+    'Envoyer à la télévision': 'Send to the TV',
+    'Adresse invalide : recopiez celle affichée par la télévision.': 'Invalid address: copy the one shown by the TV.',
+    'Envoi en cours…': 'Sending…',
+    'Reçue par la télévision': 'Received by the TV',
+    'Télévision injoignable : vérifiez que son écran « Ajouter une source avec mon téléphone » est ouvert, que les deux appareils sont sur le même Wi-Fi et la même bande (2,4 ou 5 GHz), sans données mobiles ni VPN.': 'TV unreachable: check that its “Add a source with my phone” screen is open, and that both devices are on the same Wi-Fi and band (2.4 or 5 GHz), without mobile data or VPN.',
+    'Envoi impossible': 'Sending failed',
     'Retirer de mes pays': 'Remove from my countries',
     'Ajouter à mes pays': 'Add to my countries',
     'Mes pays seulement': 'My countries only',

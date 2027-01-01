@@ -1225,6 +1225,7 @@ class TvQrPage extends StatefulWidget {
 class _TvQrPageState extends State<TvQrPage> with TvKeys<TvQrPage> {
   TvSetupServer? _server;
   Source? _added;
+  String? _received;
   bool _ready = false;
   int _choice = 0;
   bool _showHelp = false;
@@ -1240,6 +1241,13 @@ class _TvQrPageState extends State<TvQrPage> with TvKeys<TvQrPage> {
         // Le catalogue se charge ici, avec un suivi visible (la page du téléphone n'attend pas).
         if (source.kind.isIptv) library.refresh(source);
         if (mounted) setState(() => _added = source);
+      }, onConfig: (summary) {
+        _helpTimer?.cancel();
+        if (!mounted) return;
+        setState(() {
+          _received = summary;
+          _showHelp = false;
+        });
       });
       _server = server;
       server.onVisit = () {
@@ -1326,9 +1334,14 @@ class _TvQrPageState extends State<TvQrPage> with TvKeys<TvQrPage> {
                                   Text(tr('3. Saisissez ce code, puis les informations de la source :'), style: kTextD(24)),
                                   const SizedBox(height: 8),
                                   Text(server!.code, style: kTextD(64, weight: FontWeight.w800)),
+                                  const SizedBox(height: 10),
+                                  Text(tr('Toute la configuration d\'un téléphone Android : dans Kastideo sur le téléphone, Réglages > Sauvegarde > Envoyer ma configuration à une TV, avec cette adresse et ce code.'), style: kTextD(16, color: Colors.white70)),
                                   if (_added != null) ...[
                                     const SizedBox(height: 18),
                                     _AddedStatus(source: _added!),
+                                  ] else if (_received != null) ...[
+                                    const SizedBox(height: 18),
+                                    Text('✓ ${tr('Configuration reçue')} : $_received', style: kTextD(20, weight: FontWeight.w700, color: Colors.greenAccent)),
                                   ] else if (_showHelp) ...[
                                     const SizedBox(height: 18),
                                     const _ConnectHelp(),
@@ -1369,6 +1382,7 @@ class _ConnectHelp extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(tr('Le téléphone n\'arrive pas à ouvrir la page ?'), style: kTextD(21, weight: FontWeight.w800)),
         line(tr('Même Wi-Fi que la télévision, pas le réseau « invité » de la box.')),
+        line(tr('Même bande Wi-Fi (2,4 ou 5 GHz) : certaines box séparent les deux bandes.')),
         line(tr('Données mobiles et VPN coupés sur le téléphone.')),
         line(tr('L\'adresse IP du téléphone (Réglages > Wi-Fi) doit commencer comme celle de la télévision.')),
         line(tr('Sinon, désactivez l\'« isolation Wi-Fi » (isolation AP) dans les réglages de la box ou du répéteur.')),

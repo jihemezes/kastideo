@@ -2,6 +2,11 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.23-desktop23 / android63] - 2027-01-01
+
+- **Envoyer ma configuration à une TV** (Réglages > Sauvegarde, téléphone et ordinateur) : sources avec mots de passe et réglages envoyés à l'écran « Ajouter une source avec mon téléphone » d'une Android TV (adresse + code) ; la télévision fusionne sans rien effacer (favoris, catégories et présentation inchangés).
+- Aide de connexion Android TV : même bande Wi-Fi (2,4 ou 5 GHz).
+
 ## [1.19.23-desktop22 / android62] - 2027-01-01
 
 - **Chaînes du monde — Mes pays** : choisir les pays affichés (Réglages > Sources > Chaînes du monde > Mes pays, ou appui long / clic droit sur un pays ; appui long sur OK sur TV) ; mes pays en tête de la colonne par nombre de chaînes, les autres masqués, aussi dans les listes par catégorie et par langue ; bouton **Tous les pays** pour les revoir le temps d'une visite.

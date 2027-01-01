@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
@@ -10,10 +11,13 @@ import 'log.dart';
 /// Ajout d'une source depuis un téléphone (Android TV, sans clavier) : la télévision affiche un QR code,
 /// le téléphone ouvre la page de saisie servie sur le réseau local et envoie la source, protégée par un code à 4 chiffres.
 class TvSetupServer {
-  TvSetupServer(this.library, {this.settings, this.onAdded});
+  TvSetupServer(this.library, {this.settings, this.onAdded, this.onConfig});
   final LibraryStore library;
   final AppSettings? settings;
   final void Function(Source source)? onAdded;
+
+  /// Configuration reçue d'un téléphone (« Envoyer ma configuration à une TV ») : résumé de l'import.
+  final void Function(String summary)? onConfig;
 
   HttpServer? _server;
   String code = '';
@@ -102,7 +106,13 @@ class TvSetupServer {
       onVisit?.call();
     }
     try {
-      if (request.method == 'POST' && (request.uri.path == '/add' || request.uri.path == '/tmdb')) {
+      if (request.method == 'POST' && request.uri.path == '/config') {
+        final (status, text) = await _config(request);
+        request.response
+          ..statusCode = status
+          ..headers.contentType = ContentType.json
+          ..write(jsonEncode({'ok': status == 200, 'message': text}));
+      } else if (request.method == 'POST' && (request.uri.path == '/add' || request.uri.path == '/tmdb')) {
         final body = await utf8DecodeBody(request);
         final f = Uri.splitQueryString(body.replaceAll('+', ' '));
         final message = request.uri.path == '/tmdb' ? await _tmdb(f) : await _add(f);
@@ -143,6 +153,47 @@ class TvSetupServer {
   }
 
   /// Clé d'API TMDB (affiches et résumés des films et séries).
+  /// Réception d'une configuration complète envoyée par Kastideo sur un téléphone ou un ordinateur :
+  /// JSON {code, config}. On fusionne sources (mots de passe compris) et réglages, sans toucher aux favoris,
+  /// récents, catégories ni à la présentation propre à la télévision.
+  Future<(int, String)> _config(HttpRequest request) async {
+    final bytes = <int>[];
+    await for (final chunk in request) {
+      bytes.addAll(chunk);
+      if (bytes.length > 4 * 1024 * 1024) return (413, 'Configuration trop volumineuse.');
+    }
+    final Map<String, dynamic> body;
+    try {
+      body = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+    } catch (_) {
+      return (400, 'Envoi illisible.');
+    }
+    final refused = await _checkCode({'code': '${body['code'] ?? ''}'});
+    if (refused != null) return (403, refused);
+    final target = settings;
+    final config = body['config'];
+    if (config is! Map<String, dynamic> || target == null) return (400, 'Configuration absente.');
+    final data = Map<String, dynamic>.from(config)
+      ..['favorites'] = const []
+      ..['recents'] = const []
+      ..remove('categories')
+      ..remove('fiches');
+    if (data['settings'] is Map) {
+      data['settings'] = {
+        for (final e in (data['settings'] as Map).entries)
+          if (!'${e.key}'.startsWith('interface.')) e.key: e.value,
+      };
+    }
+    try {
+      final summary = await library.importConfig(data, target);
+      PlaybackLog.shared.note('Configuration reçue depuis ${request.connectionInfo?.remoteAddress.address ?? 'un appareil'} : $summary');
+      onConfig?.call(summary);
+      return (200, summary);
+    } catch (e) {
+      return (400, '$e');
+    }
+  }
+
   Future<String> _tmdb(Map<String, String> f) async {
     final refused = await _checkCode(f);
     if (refused != null) return refused;
