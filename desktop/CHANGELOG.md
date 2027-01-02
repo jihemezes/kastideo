@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.28-desktop28 / android68] - 2027-01-02
+
+- **Android TV** : la saisie (recherche de l'accueil, de Films, Séries, Direct, Mes vidéos et champs des réglages) s'ouvre dans une fenêtre Android native avec le clavier virtuel du boîtier — le clavier ne s'ouvrait toujours pas sur certains boîtiers avec la ligne de saisie de Kastideo.
+
 ## [1.19.27-desktop27 / android67] - 2027-01-02
 
 - **Android TV** : le clavier virtuel s'ouvre maintenant vraiment dans la recherche et les autres champs de saisie (ouverture forcée côté Android : la télécommande était prise pour un clavier physique) ; OK dans la ligne active le rouvre.

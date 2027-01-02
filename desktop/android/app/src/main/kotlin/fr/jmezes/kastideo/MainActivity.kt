@@ -24,6 +24,12 @@ import android.provider.Settings
 import android.speech.RecognizerIntent
 import android.view.KeyEvent
 import android.view.View
+import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.text.InputType
+import android.app.AlertDialog
 import android.view.inputmethod.InputMethodManager
 import androidx.core.app.NotificationCompat
 import androidx.core.content.FileProvider
@@ -151,6 +157,14 @@ class MainActivity : FlutterActivity() {
                             showKeyboard()
                             result.success(null)
                         }
+                        "textInput" -> textInput(
+                            call.argument<String>("title") ?: "",
+                            call.argument<String>("text") ?: "",
+                            call.argument<String>("hint") ?: "",
+                            call.argument<String>("ok") ?: "OK",
+                            call.argument<String>("cancel") ?: "Annuler",
+                            result
+                        )
                         "voiceAvailable" -> result.success(voiceAvailable())
                         "dictate" -> dictate(call.argument<String>("language") ?: "", result)
                         "galleryStatus" -> result.success(galleryStatus())
@@ -186,6 +200,56 @@ class MainActivity : FlutterActivity() {
             } catch (_: Exception) {
             }
         }, 180)
+    }
+
+    /// Saisie de texte dans une fenêtre Android (champ natif) : sur Android TV, c'est le seul moyen sûr d'obtenir le
+    /// clavier virtuel du boîtier (Gboard, Leanback, Fire TV…), qui s'ouvre avec le champ. Renvoie le texte, ou null si annulé.
+    private fun textInput(title: String, text: String, hint: String, ok: String, cancel: String, result: MethodChannel.Result) {
+        var answered = false
+        fun answer(value: String?) {
+            if (answered) return
+            answered = true
+            result.success(value)
+        }
+        val edit = EditText(this).apply {
+            setText(text)
+            setSelection(text.length)
+            this.hint = hint
+            isSingleLine = true
+            inputType = InputType.TYPE_CLASS_TEXT
+            imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI
+        }
+        val box = FrameLayout(this).apply {
+            val pad = (20 * resources.displayMetrics.density).toInt()
+            setPadding(pad, pad / 2, pad, 0)
+            addView(edit)
+        }
+        val dialog = AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(title)
+            .setView(box)
+            .setPositiveButton(ok) { _, _ -> answer(edit.text.toString()) }
+            .setNegativeButton(cancel) { _, _ -> answer(null) }
+            .setOnCancelListener { answer(null) }
+            .create()
+        edit.setOnEditorActionListener { _, _, _ ->
+            answer(edit.text.toString())
+            dialog.dismiss()
+            true
+        }
+        dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
+        dialog.setOnShowListener {
+            edit.requestFocus()
+            Handler(Looper.getMainLooper()).postDelayed({
+                try {
+                    val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                    @Suppress("DEPRECATION")
+                    if (!imm.showSoftInput(edit, InputMethodManager.SHOW_FORCED)) imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, 0)
+                } catch (_: Exception) {
+                }
+            }, 150)
+        }
+        dialog.setOnDismissListener { answer(null) }
+        dialog.show()
     }
 
     // MARK: Dictée vocale (service de reconnaissance du système : Google, opérateur…)

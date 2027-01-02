@@ -68,6 +68,19 @@ class Device {
     if (isAndroid) _channel.invokeMethod<void>('showKeyboard').catchError((_) {});
   }
 
+  /// Saisie de texte dans une fenêtre Android native (le clavier virtuel du boîtier s'y ouvre toujours).
+  /// `ok` faux : fenêtre indisponible (ordinateur, erreur) ; sinon `text` est le texte saisi, ou null si annulé.
+  static Future<({bool ok, String? text})> textInput({required String title, String text = '', String hint = '', String okLabel = 'OK', String cancelLabel = 'Annuler'}) async {
+    if (!isAndroid) return (ok: false, text: null);
+    try {
+      final value = await _channel.invokeMethod<String>('textInput', {'title': title, 'text': text, 'hint': hint, 'ok': okLabel, 'cancel': cancelLabel});
+      return (ok: true, text: value);
+    } catch (e) {
+      debugPrint('Saisie : $e');
+      return (ok: false, text: null);
+    }
+  }
+
   /// Dictée vocale disponible (service de reconnaissance de Google, d'un opérateur…). Faux sur ordinateur et sur les
   /// boîtiers qui n'en ont pas (souvent les Fire TV, où Alexa garde le micro).
   static Future<bool> voiceAvailable() async {

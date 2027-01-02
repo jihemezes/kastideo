@@ -1619,3 +1619,22 @@ class TvLogShortcut {
     });
   }
 }
+
+/// Saisie de texte à la télécommande. Android TV : fenêtre native du système, où le clavier virtuel s'ouvre toujours
+/// (donner le focus à une ligne de saisie Flutter ne l'ouvre pas sur tous les boîtiers). Ailleurs, ou si la fenêtre
+/// n'est pas disponible : la ligne de saisie prend le focus. [onDone] reçoit le texte validé.
+Future<void> tvEditText(TextEditingController controller, FocusNode focus, {required String title, String hint = '', void Function(String text)? onDone}) async {
+  if (Device.isAndroid) {
+    final r = await Device.textInput(title: title, text: controller.text, hint: hint, okLabel: tr('OK'), cancelLabel: tr('Annuler'));
+    if (r.ok) {
+      final t = r.text;
+      if (t != null) {
+        controller.value = TextEditingValue(text: t, selection: TextSelection.collapsed(offset: t.length));
+        onDone?.call(t);
+      }
+      return;
+    }
+  }
+  focus.requestFocus();
+  Device.showKeyboard();
+}

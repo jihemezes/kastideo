@@ -144,8 +144,12 @@ class _TvSearchPageState extends State<TvSearchPage> with TvKeys<TvSearchPage> {
       _zone = _Zone.field;
       _fieldCol = 0;
     });
-    _field.requestFocus();
-    Device.showKeyboard();
+    tvEditText(_query, _field, title: widget.scope == null ? tr('Rechercher') : '${tr('Rechercher')} · ${widget.scope}',
+        hint: tr('Titre, chaîne, acteur…'), onDone: (t) {
+      if (!mounted) return;
+      setState(() {});
+      _run(t, remember: true, thenRows: true);
+    });
   }
 
   Future<void> _dictate() async {

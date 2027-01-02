@@ -1367,4 +1367,5 @@ const Map<String, List<String>> kTranslations = {
   'Recherches récentes': ['Búsquedas recientes', 'Letzte Suchen', 'Ricerche recenti', 'Pesquisas recentes', 'Pesquisas recentes'],
   'Parlez…': ['Hable…', 'Sprechen Sie…', 'Parla…', 'Fale…', 'Fale…'],
   'Dictée': ['Dictado', 'Diktat', 'Dettatura', 'Ditado', 'Ditado'],
+  'Titre, chaîne, acteur…': ['Título, canal, actor…', 'Titel, Sender, Schauspieler…', 'Titolo, canale, attore…', 'Título, canal, ator…', 'Título, canal, ator…'],
 };
