@@ -452,6 +452,140 @@ struct HomeView: View {
     }
 }
 
+/// Grand pavé d'accès à une section.
+struct HomeBigTile: View {
+    let title: LocalizedStringKey
+    let icon: String
+    let subtitle: String
+    let colors: [Color]
+    var height: CGFloat = 210
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            ZStack(alignment: .bottomLeading) {
+                RoundedRectangle(cornerRadius: 26, style: .continuous)
+                    .fill(LinearGradient(colors: colors.map { $0.opacity(0.88) }, startPoint: .topLeading, endPoint: .bottomTrailing))
+                Image(systemName: icon)
+                    .font(.system(size: 120, weight: .regular))
+                    .foregroundStyle(.white.opacity(0.18))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                    .padding(.top, 14)
+                    .padding(.trailing, 10)
+                    .clipped()
+                VStack(alignment: .leading, spacing: 4) {
+                    Image(systemName: icon)
+                        .font(.system(size: 30, weight: .semibold))
+                    Text(title)
+                        .font(.system(size: 32, weight: .bold, design: .rounded))
+                    Text(subtitle)
+                        .font(.callout)
+                        .foregroundStyle(.white.opacity(0.8))
+                        .frame(minHeight: 18, alignment: .leading)
+                }
+                .foregroundStyle(.white)
+                .padding(22)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: height)
+            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .strokeBorder(.white.opacity(hovering ? 0.7 : 0.15), lineWidth: hovering ? 2.5 : 1))
+            .shadow(color: .black.opacity(hovering ? 0.5 : 0.3), radius: hovering ? 18 : 10, y: 6)
+            .scaleEffect(hovering ? 1.025 : 1)
+            .animation(.easeOut(duration: 0.14), value: hovering)
+            .contentShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+    }
+}
+
+/// Petit bouton d'accès rapide.
+struct HomeSmallButton: View {
+    let title: LocalizedStringKey
+    let icon: String
+    let badge: Int
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: icon)
+                    .font(.title3)
+                    .foregroundStyle(KastideoPalette.orange)
+                    .frame(width: 26)
+                Text(title)
+                    .font(.headline)
+                Spacer(minLength: 4)
+                if badge > 0 {
+                    Text(badge.formatted())
+                        .font(.caption.monospacedDigit().weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 2)
+                        .background(.white.opacity(0.18), in: Capsule())
+                }
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .background(.white.opacity(hovering ? 0.2 : 0.11),
+                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(.white.opacity(hovering ? 0.4 : 0.12), lineWidth: 1))
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+    }
+}
+
+/// Affiche d'un contenu entamé, avec sa barre de progression.
+struct HomeResumeCard: View {
+    let item: MediaItem
+    let fraction: Double
+    var onRemove: () -> Void = {}
+    var onClear: () -> Void = {}
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 6) {
+                PosterView(url: item.logoURL, name: item.name)
+                    .frame(width: 124, height: 186)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .overlay(alignment: .bottom) {
+                        ProgressView(value: fraction)
+                            .progressViewStyle(.linear)
+                            .tint(KastideoPalette.orange)
+                            .padding(.horizontal, 8)
+                            .padding(.bottom, 8)
+                            .shadow(color: .black.opacity(0.6), radius: 2)
+                    }
+                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .strokeBorder(.white.opacity(hovering ? 0.7 : 0.12), lineWidth: hovering ? 2 : 1))
+                Text(item.name)
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.white)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                    .frame(width: 124, alignment: .leading)
+            }
+            .scaleEffect(hovering ? 1.03 : 1)
+            .animation(.easeOut(duration: 0.12), value: hovering)
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+        .contextMenu {
+            Button("Retirer de « Reprendre la lecture »", action: onRemove)
+            Button("Vider « Reprendre la lecture »", action: onClear)
+        }
+        .help(item.name)
+    }
+}
+
 /// Ligne de résultat de la recherche globale.
 struct HomeResultRow: View {
     let item: MediaItem
