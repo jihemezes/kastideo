@@ -14,6 +14,7 @@ import '../core/log.dart';
 import '../core/models.dart';
 import '../core/tv_setup.dart';
 import '../l10n.dart';
+import 'tv_home.dart' show tvOpenItem;
 import 'tv_keyboard.dart';
 import '../main.dart' show mediaSync;
 import '../theme.dart';
@@ -52,10 +53,40 @@ mixin TvKeys<T extends StatefulWidget> on State<T> {
   void startTvKeys() => HardwareKeyboard.instance.addHandler(_tvHandler);
   void stopTvKeys() => HardwareKeyboard.instance.removeHandler(_tvHandler);
 
+  /// Vrai quand l'élément sélectionné a un appui long sur OK : OK agit alors au relâchement, l'appui long
+  /// (plus de 0,55 s) appelle [onTvLongOk].
+  bool get tvWantsLongOk => false;
+  void onTvLongOk() {}
+  DateTime? _okDown;
+  bool _longFired = false;
+
   bool _tvHandler(KeyEvent event) {
-    if (!mounted || event is KeyUpEvent) return false;
+    if (!mounted) return false;
     if (!(ModalRoute.of(context)?.isCurrent ?? true)) return false;
+    if (_okDown != null && tvKeyOf(event) == TvKey.ok) {
+      const threshold = Duration(milliseconds: 550);
+      final held = DateTime.now().difference(_okDown!);
+      if (event is KeyRepeatEvent) {
+        if (!_longFired && held > threshold) {
+          _longFired = true;
+          onTvLongOk();
+        }
+        return true;
+      }
+      if (event is KeyUpEvent) {
+        final fired = _longFired;
+        _okDown = null;
+        if (!fired) held > threshold ? onTvLongOk() : onTvKey(TvKey.ok);
+        return true;
+      }
+    }
+    if (event is KeyUpEvent) return false;
     final key = tvKeyOf(event);
+    if (key == TvKey.ok && event is KeyDownEvent && tvWantsLongOk) {
+      _okDown = DateTime.now();
+      _longFired = false;
+      return true;
+    }
     if (key == null) return false;
     // OK et Menu ne se répètent pas (appui long).
     if (event is KeyRepeatEvent && (key == TvKey.ok || key == TvKey.menu)) return true;
@@ -315,6 +346,12 @@ class _TvCatalogState extends State<TvCatalog> with TvKeys<TvCatalog> {
       _ => library.itemsInCategory(kind, library.categories(kind)[_chip - 3]),
     };
   }
+
+  @override
+  bool get tvWantsLongOk => _mode == _Mode.grid && !_inSearch && _useRails && (_rails.currentState?.onResume ?? false);
+
+  @override
+  void onTvLongOk() => _rails.currentState?.resumeMenu();
 
   @override
   bool onTvKey(TvKey key) {
@@ -1659,4 +1696,28 @@ Future<void> tvEditText(BuildContext context, TextEditingController controller, 
   if (Device.isTv && context.mounted) return kastideo(controller.text);
   focus.requestFocus();
   Device.showKeyboard();
+}
+
+/// Menu d'un contenu de « Reprendre la lecture » (touche Menu ou appui long sur OK) : Lire, Retirer, Vider la rangée.
+void openTvResumeMenu(BuildContext context, MediaItem item, List<MediaItem> all) {
+  final watch = context.watch;
+  Navigator.of(context).push(MaterialPageRoute<void>(
+    builder: (_) => TvMenuPage(
+      title: item.name,
+      entries: (_) => [
+        TvEntry(tr('Reprendre la lecture'), (c) {
+          Navigator.of(c).pop();
+          tvOpenItem(context, item);
+        }, icon: Icons.play_arrow_rounded),
+        TvEntry(tr('Retirer de « Reprendre la lecture »'), (c) {
+          watch.hideResume([item.id]);
+          Navigator.of(c).pop();
+        }, icon: Icons.remove_circle_outline_rounded),
+        TvEntry(tr('Vider « Reprendre la lecture »'), (c) {
+          watch.hideResume([for (final i in all) i.id]);
+          Navigator.of(c).pop();
+        }, icon: Icons.delete_sweep_rounded),
+      ],
+    ),
+  ));
 }

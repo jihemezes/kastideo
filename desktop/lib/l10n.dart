@@ -108,6 +108,7 @@ class L10n {
   }
 
   static const Map<String, String> _en = {
+
     'Clavier Kastideo': 'Kastideo keyboard',
     'ABC (grille alphabétique)': 'ABC (alphabetical grid)',
     'Maj': 'Shift',

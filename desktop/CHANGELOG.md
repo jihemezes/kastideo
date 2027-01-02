@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.30-desktop30 / android70] - 2027-01-02
+
+- **Android TV** : « Reprendre la lecture » (accueil et écrans Films / Séries) — appui long sur OK ou touche Menu sur un contenu : Reprendre, Retirer de la rangée, Vider la rangée, sans marquer comme vu.
+
 ## [1.19.29-desktop29 / android69] - 2027-01-02
 
 - **Clavier Kastideo (TV)** : bouton « Clavier Kastideo » dans la fenêtre de saisie Android pour les boîtiers dont le clavier ne s'affiche pas — clavier à l'écran parcouru aux flèches, majuscules, accents, chiffres et symboles, raccourcis 4K / FHD / HD / HDR / VF / VOSTFR / MULTI / VO dans les recherches, résultats mis à jour à chaque lettre, Menu efface une lettre ; disposition ABC ou AZERTY dans Réglages > Style d'affichage. Partout sur TV : recherches, Films, Séries, réglages (adresses, identifiants, clé TMDB).

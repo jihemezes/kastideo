@@ -1375,4 +1375,5 @@ const Map<String, List<String>> kTranslations = {
   'Taper': ['Escribir', 'Tippen', 'Digita', 'Digitar', 'Escrever'],
   'Effacer une lettre': ['Borrar una letra', 'Buchstaben löschen', 'Cancella una lettera', 'Apagar uma letra', 'Apagar uma letra'],
   'Fermer le clavier': ['Cerrar el teclado', 'Tastatur schließen', 'Chiudi la tastiera', 'Fechar o teclado', 'Fechar o teclado'],
+
 };

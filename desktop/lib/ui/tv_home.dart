@@ -72,6 +72,14 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
     super.dispose();
   }
 
+  @override
+  bool get tvWantsLongOk => _rows[_row.clamp(0, _rows.length - 1)] == 'rail';
+
+  @override
+  void onTvLongOk() {
+    if (_rail.isNotEmpty) openTvResumeMenu(context, _rail[_col.clamp(0, _rail.length - 1)], _rail);
+  }
+
   /// Boutons du bas : Recherche, Favoris, Récents, Guide TV, Enregistrements, [MultiVue], Aide, Réglages.
   int get _buttonCount => _buttonIds.length;
   List<String> get _buttonIds => ['search', 'favorites', 'recents', 'guide', if (hasReplayChannels(context)) 'replay', 'recordings', if (context.settings.multiviewAvailableFor(context.library.multiviewSources)) 'multiview', 'help', 'settings'];
@@ -104,7 +112,11 @@ class _TvHomeState extends State<TvHome> with TvKeys<TvHome> {
             _col = _col.clamp(0, _count(rows[_row]) - 1);
           }
         case TvKey.menu:
-          openTvLog(context);
+          if (rows[_row] == 'rail' && _rail.isNotEmpty) {
+            openTvResumeMenu(context, _rail[_col.clamp(0, _rail.length - 1)], _rail);
+          } else {
+            openTvLog(context);
+          }
         case TvKey.ok:
           _activate(rows[_row]);
       }

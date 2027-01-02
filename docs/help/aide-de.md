@@ -239,6 +239,8 @@ Während die Sender, Filme und Serien eines Abos geprüft oder geladen werden (u
 
 **Eingabe und Diktat am Fernseher**: OK auf der Suchzeile öffnet ein Eingabefenster mit der Bildschirmtastatur der Box; bestätigen Sie, um zu suchen. Erscheint die Tastatur der Box nicht, wählen Sie in diesem Fenster **Kastideo-Tastatur**: eine Bildschirmtastatur, die mit den Pfeilen bedient wird, mit Großbuchstaben, Akzenten (àéç), Ziffern und Symbolen (&@#) und in Suchen den Kürzeln 4K, FHD, HD, HDR, VF, VOSTFR, MULTI, VO; die Ergebnisse aktualisieren sich bei jedem Buchstaben, Menü löscht einen Buchstaben, Zurück schließt die Tastatur. Layout ABC oder AZERTY unter Einstellungen > Anzeigestil > Kastideo-Tastatur. Auf Android-TV-Boxen mit Diktat (NVIDIA Shield, Mi TV Stick, Google TV, Anbieter-Boxen mit Google Assistant…) startet eine **Mikrofon**-Taste rechts neben der Zeile (▶, dann OK) das Diktat; die Such- oder Mikrofontaste der Fernbedienung tut dasselbe, wenn die Box sie Kastideo überlässt (sonst öffnet sie den Assistenten der Box). Ohne Diktat (oft bei Fire TV) ist die Taste ausgeblendet: das Mikrofon der Tastatur der Box funktioniert weiterhin. Auf Apple TV halten Sie in der Tastatur die Mikrofontaste der Siri Remote gedrückt. **Letzte Suchen**: Ihre letzten Suchen erscheinen unter der Suchzeile; OK startet sie erneut, Menü entfernt eine, „Verlauf löschen“ entfernt alle.
 
+**Weiterschauen am Fernseher**: auf einem Inhalt der Reihe **OK lange drücken** (oder die Menütaste), um ihn aus der Reihe zu entfernen oder die ganze Reihe zu leeren, ohne ihn als gesehen zu markieren.
+
 <!--mac-->
 ![Der Startbildschirm](img:home)
 

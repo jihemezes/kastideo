@@ -239,6 +239,8 @@ Mientras se comprueban o descargan los canales, películas y series de una suscr
 
 **Escritura y dictado en la TV**: OK en la línea de búsqueda abre una ventana de entrada con el teclado en pantalla del dispositivo; confirme para buscar. Si el teclado del dispositivo no aparece, elija **Teclado Kastideo** en esa ventana: un teclado en pantalla que se recorre con las flechas, con mayúsculas, acentos (àéç), cifras y símbolos (&@#) y, en las búsquedas, los atajos 4K, FHD, HD, HDR, VF, VOSTFR, MULTI, VO; los resultados se actualizan con cada letra, Menú borra una letra, Volver cierra el teclado. Disposición ABC o AZERTY en Ajustes > Estilo de visualización > Teclado Kastideo. En los dispositivos Android TV con dictado (NVIDIA Shield, Mi TV Stick, Google TV, decodificadores de operador con Google Assistant…), un botón de **micrófono** a la derecha de la línea (▶ y luego OK) inicia el dictado; la tecla Buscar o micrófono del mando hace lo mismo cuando el dispositivo la deja a Kastideo (si no, abre su asistente). Sin dictado (a menudo en Fire TV), el botón se oculta: el micrófono del teclado del dispositivo sigue funcionando. En Apple TV, mantenga pulsado el botón de micrófono del Siri Remote en el teclado. **Búsquedas recientes**: sus últimas búsquedas aparecen bajo la línea; OK la relanza, Menú quita una, «Borrar el historial» las quita todas.
 
+**Seguir viendo en la TV**: sobre un contenido de la fila, **mantenga pulsado OK** (o la tecla Menú) para quitarlo de la fila o vaciar toda la fila, sin marcarlo como visto.
+
 <!--mac-->
 ![La pantalla de inicio](img:home)
 

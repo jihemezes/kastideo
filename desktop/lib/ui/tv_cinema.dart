@@ -109,6 +109,22 @@ class TvRailsState extends State<TvRails> {
     return rails;
   }
 
+  /// Sélection sur un contenu de « Reprendre la lecture » (appui long sur OK ou Menu : menu Retirer / Vider).
+  bool get onResume {
+    final rails = _rails();
+    if (rails.isEmpty) return false;
+    final rail = rails[_row.clamp(0, rails.length - 1)];
+    final c = _col.clamp(0, rail.length - 1);
+    return rail.title == tr('Reprendre la lecture') && c > 0 && c < rail.length - 1;
+  }
+
+  void resumeMenu() {
+    if (!onResume) return;
+    final rails = _rails();
+    final rail = rails[_row.clamp(0, rails.length - 1)];
+    openTvResumeMenu(context, rail.items[_col.clamp(0, rail.length - 1) - 1], rail.full);
+  }
+
   /// Touches de la télécommande. Renvoie vrai si la touche a été utilisée.
   bool handle(TvKey key) {
     final rails = _rails();
@@ -144,7 +160,7 @@ class TvRailsState extends State<TvRails> {
             widget.onOpen(rail.items[c - 1]);
           }
         case TvKey.menu:
-          break;
+          if (onResume) WidgetsBinding.instance.addPostFrameCallback((_) => resumeMenu());
       }
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => _follow());

@@ -239,6 +239,8 @@ Mentre i canali, i film e le serie di un abbonamento vengono verificati o scaric
 
 **Digitazione e dettatura sulla TV**: OK sulla riga di ricerca apre una finestra di inserimento con la tastiera a schermo del box; conferma per cercare. Se la tastiera del box non appare, scegli **Tastiera Kastideo** in quella finestra: una tastiera a schermo da percorrere con le frecce, con maiuscole, accenti (àéç), cifre e simboli (&@#) e, nelle ricerche, le scorciatoie 4K, FHD, HD, HDR, VF, VOSTFR, MULTI, VO; i risultati si aggiornano a ogni lettera, Menu cancella una lettera, Indietro chiude la tastiera. Disposizione ABC o AZERTY in Impostazioni > Stile di visualizzazione > Tastiera Kastideo. Sui box Android TV con dettatura (NVIDIA Shield, Mi TV Stick, Google TV, box degli operatori con Google Assistant…), un pulsante **microfono** a destra della riga (▶ poi OK) avvia la dettatura; il tasto Cerca o microfono del telecomando fa lo stesso quando il box lo lascia a Kastideo (altrimenti apre l'assistente del box). Senza dettatura (spesso sui Fire TV) il pulsante è nascosto: il microfono della tastiera del box resta utilizzabile. Su Apple TV, tieni premuto il tasto microfono del Siri Remote nella tastiera. **Ricerche recenti**: le ultime ricerche appaiono sotto la riga; OK la rilancia, Menu ne rimuove una, «Cancella la cronologia» le rimuove tutte.
 
+**Continua a guardare sulla TV**: su un contenuto della riga, **tieni premuto OK** (o il tasto Menu) per rimuoverlo dalla riga o svuotare tutta la riga, senza segnarlo come visto.
+
 <!--mac-->
 ![La schermata Home](img:home)
 

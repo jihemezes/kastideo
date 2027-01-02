@@ -239,6 +239,8 @@ Pendant la vérification ou le téléchargement des chaînes, films et séries d
 
 **Saisie et dictée sur TV** : OK sur la ligne de saisie ouvre une fenêtre de saisie avec le clavier virtuel du boîtier ; validez pour lancer la recherche. Si le clavier du boîtier ne s'affiche pas, choisissez **Clavier Kastideo** dans cette fenêtre : un clavier à l'écran, parcouru aux flèches, avec majuscules, accents (àéç), chiffres et symboles (&@#), et dans les recherches des raccourcis 4K, FHD, HD, HDR, VF, VOSTFR, MULTI, VO ; les résultats se mettent à jour à chaque lettre, Menu efface une lettre, Retour ferme le clavier. Disposition ABC ou AZERTY dans Réglages > Style d'affichage > Clavier Kastideo. Sur les boîtiers Android TV qui ont une dictée (NVIDIA Shield, Mi TV Stick, Google TV, box d'opérateurs avec Google Assistant…), un bouton **micro** à droite de la ligne (▶ puis OK) lance la dictée ; la touche Recherche ou micro de la télécommande fait de même quand le boîtier la laisse à Kastideo (sinon, elle ouvre l'assistant du boîtier). Sans dictée disponible (souvent les Fire TV), le bouton est masqué : le micro du clavier du boîtier reste utilisable. Sur Apple TV, maintenez le bouton micro de la télécommande Siri dans le clavier. **Recherches récentes** : vos dernières recherches s'affichent sous la ligne de saisie ; OK les relance, Menu en retire une, « Effacer l'historique » les supprime toutes.
 
+**Reprendre la lecture sur TV** : sur un contenu de la rangée, **appui long sur OK** (ou touche Menu) pour le retirer de la rangée ou vider toute la rangée, sans le marquer comme vu.
+
 <!--mac-->
 ![L'écran d'accueil](img:home)
 

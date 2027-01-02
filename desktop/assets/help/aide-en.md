@@ -239,6 +239,8 @@ While the channels, movies and series of a subscription are being checked or dow
 
 **Typing and dictation on TV**: OK on the search line opens an input window with the box's on-screen keyboard; confirm to search. If the box's keyboard does not appear, choose **Kastideo keyboard** in that window: an on-screen keyboard you move around with the arrows, with capitals, accents (àéç), digits and symbols (&@#), and in searches the shortcuts 4K, FHD, HD, HDR, VF, VOSTFR, MULTI, VO; results update with every letter, Menu deletes a letter, Back closes the keyboard. ABC or AZERTY layout in Settings > Display style > Kastideo keyboard. On Android TV boxes with dictation (NVIDIA Shield, Mi TV Stick, Google TV, operator boxes with Google Assistant…), a **microphone** button to the right of the line (▶ then OK) starts dictation; the remote's Search or mic key does the same when the box leaves it to Kastideo (otherwise it opens the box's assistant). Without dictation (often Fire TV), the button is hidden: the mic on the box's keyboard still works. On Apple TV, hold the Siri Remote's mic button in the keyboard. **Recent searches**: your last searches appear under the search line; OK runs one again, Menu removes one, “Clear history” removes them all.
 
+**Continue watching on TV**: on an item of the row, **long-press OK** (or the Menu key) to remove it from the row or clear the whole row, without marking it as watched.
+
 <!--mac-->
 ![The Home screen](img:home)
 
