@@ -1364,4 +1364,7 @@ const Map<String, List<String>> kTranslations = {
   'Retour aux rangées': ['Volver a las filas', 'Zurück zu den Reihen', 'Torna alle righe', 'Voltar às fileiras', 'Voltar às filas'],
   'Film': ['Película', 'Film', 'Film', 'Filme', 'Filme'],
   'Série': ['Serie', 'Serie', 'Serie', 'Série', 'Série'],
+  'Recherches récentes': ['Búsquedas recientes', 'Letzte Suchen', 'Ricerche recenti', 'Pesquisas recentes', 'Pesquisas recentes'],
+  'Parlez…': ['Hable…', 'Sprechen Sie…', 'Parla…', 'Fale…', 'Fale…'],
+  'Dictée': ['Dictado', 'Diktat', 'Dettatura', 'Ditado', 'Ditado'],
 };

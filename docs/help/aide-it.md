@@ -237,6 +237,8 @@ Mentre i canali, i film e le serie di un abbonamento vengono verificati o scaric
 
 **Risultati della ricerca**: una riga per tipo (Film, Serie, Diretta, I miei video) con il numero di risultati e **Vedi tutto**. Sotto ogni titolo: tipo, anno, qualità (4K, FHD, HDR…), lingua (MULTI, VOSTFR, VF…) e categoria del fornitore, per distinguere versioni dello stesso film; sulla TV, il titolo completo scorre quando la miniatura è selezionata. Sulla TV, ogni schermata Diretta, Film, Serie e I miei video ha anche un pulsante **Cerca** (▲ dalle categorie su Android TV) che cerca in tutta la schermata; sul computer, la ricerca in una categoria copre anch'essa tutta la schermata.
 
+**Digitazione e dettatura sulla TV**: OK sulla riga di ricerca apre la tastiera a schermo del box. Sui box Android TV con dettatura (NVIDIA Shield, Mi TV Stick, Google TV, box degli operatori con Google Assistant…), un pulsante **microfono** a destra della riga (▶ poi OK) avvia la dettatura; il tasto Cerca o microfono del telecomando fa lo stesso quando il box lo lascia a Kastideo (altrimenti apre l'assistente del box). Senza dettatura (spesso sui Fire TV) il pulsante è nascosto: il microfono della tastiera del box resta utilizzabile. Su Apple TV, tieni premuto il tasto microfono del Siri Remote nella tastiera. **Ricerche recenti**: le ultime ricerche appaiono sotto la riga; OK la rilancia, Menu ne rimuove una, «Cancella la cronologia» le rimuove tutte.
+
 <!--mac-->
 ![La schermata Home](img:home)
 

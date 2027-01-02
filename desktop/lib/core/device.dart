@@ -59,6 +59,38 @@ class Device {
   /// Action de la notification de lecture : « toggle » (pause / lecture) ou « stop ».
   static void Function(String action)? onPlaybackAction;
 
+  /// Affiche le clavier virtuel du système : à la télécommande, donner le focus à une ligne de saisie ne suffit pas
+  /// (sur téléphone, c'est le toucher qui l'ouvre).
+  static void showKeyboard() {
+    SystemChannels.textInput.invokeMethod<void>('TextInput.show').catchError((_) {});
+  }
+
+  /// Dictée vocale disponible (service de reconnaissance de Google, d'un opérateur…). Faux sur ordinateur et sur les
+  /// boîtiers qui n'en ont pas (souvent les Fire TV, où Alexa garde le micro).
+  static Future<bool> voiceAvailable() async {
+    if (!isAndroid) return false;
+    try {
+      return await _channel.invokeMethod<bool>('voiceAvailable') ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Ouvre la dictée du système et renvoie le texte reconnu (null si annulée ou indisponible).
+  static Future<String?> dictate({String language = ''}) async {
+    if (!isAndroid) return null;
+    try {
+      final text = await _channel.invokeMethod<String>('dictate', {'language': language});
+      return (text == null || text.trim().isEmpty) ? null : text.trim();
+    } catch (e) {
+      debugPrint('Dictée : $e');
+      return null;
+    }
+  }
+
+  /// Touche Recherche / micro de la télécommande, quand le boîtier la laisse à l'application.
+  static void Function()? onVoiceKey;
+
   /// Démarre, met à jour ou arrête le service de lecture en arrière-plan.
   static Future<void> playbackService({required bool start, String title = '', bool playing = true}) async {
     if (!isAndroid) return;
@@ -92,6 +124,7 @@ class Device {
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'playbackAction') onPlaybackAction?.call(call.arguments as String);
       if (call.method == 'pipChanged') inPip.value = call.arguments as bool;
+      if (call.method == 'voiceKey') onVoiceKey?.call();
       return null;
     });
     try {

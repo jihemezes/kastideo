@@ -21,6 +21,8 @@ import android.app.PictureInPictureParams
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.speech.RecognizerIntent
+import android.view.KeyEvent
 import androidx.core.app.NotificationCompat
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
@@ -35,6 +37,7 @@ class MainActivity : FlutterActivity() {
     private var multicastLock: WifiManager.MulticastLock? = null
     private var pendingGallery: MethodChannel.Result? = null
     private var pipArmed = false
+    private var pendingDictation: MethodChannel.Result? = null
 
     companion object {
         private var channel: MethodChannel? = null
@@ -142,6 +145,8 @@ class MainActivity : FlutterActivity() {
                             }
                             result.success(null)
                         }
+                        "voiceAvailable" -> result.success(voiceAvailable())
+                        "dictate" -> dictate(call.argument<String>("language") ?: "", result)
                         "galleryStatus" -> result.success(galleryStatus())
                         "galleryRequest" -> requestGallery(result)
                         "galleryAlbums" -> inBackground(result) { galleryAlbums() }
@@ -156,6 +161,56 @@ class MainActivity : FlutterActivity() {
                 }
             }
         acquireMulticast()
+    }
+
+    // MARK: Dictée vocale (service de reconnaissance du système : Google, opérateur…)
+
+    private fun speechIntent(language: String): Intent {
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_WEB_SEARCH)
+            .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+        if (language.isNotEmpty()) intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
+        return intent
+    }
+
+    private fun voiceAvailable(): Boolean = try {
+        packageManager.queryIntentActivities(speechIntent(""), 0).isNotEmpty()
+    } catch (_: Exception) {
+        false
+    }
+
+    private fun dictate(language: String, result: MethodChannel.Result) {
+        pendingDictation?.success(null)
+        pendingDictation = result
+        try {
+            startActivityForResult(speechIntent(language), 1003)
+        } catch (e: Exception) {
+            pendingDictation = null
+            result.success(null)
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 1003) {
+            val text = if (resultCode == RESULT_OK) data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull() else null
+            pendingDictation?.success(text)
+            pendingDictation = null
+        }
+    }
+
+    /// Touche Recherche ou micro de la télécommande (quand le boîtier ne la réserve pas à son assistant).
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if ((event.keyCode == KeyEvent.KEYCODE_SEARCH || event.keyCode == KeyEvent.KEYCODE_VOICE_ASSIST) && isTelevision()) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) channel?.invokeMethod("voiceKey", null)
+            return true
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    override fun onSearchRequested(): Boolean {
+        channel?.invokeMethod("voiceKey", null)
+        return true
     }
 
     // MARK: Galerie (vidéos du téléphone, lues avec MediaStore)

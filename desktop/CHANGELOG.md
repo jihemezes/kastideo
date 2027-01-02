@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.25-desktop26 / android66] - 2027-01-02
+
+- **Android TV** : OK sur la ligne de recherche ouvre enfin le clavier virtuel (aussi dans les autres champs de saisie TV) ; bouton **micro** à droite de la ligne pour la dictée sur les boîtiers qui en ont une (masqué sinon) ; touche Recherche / micro de la télécommande prise en charge quand le boîtier la laisse à l'appli ; **recherches récentes** sous la ligne (OK relance, Menu retire, Effacer l'historique).
+
 ## [1.19.24-desktop25 / android65] - 2027-01-02
 
 - **Recherche** : résultats rangés par type (Films, Séries, Direct, Mes vidéos) avec nombre et **Voir tout** ; sous chaque titre, type, année, qualité (4K, FHD, HDR…), langue (MULTI, VOSTFR, VF…) et catégorie du fournisseur, titre complet qui défile sur TV ; bouton **Rechercher** sur les écrans Direct, Films, Séries et Mes vidéos des TV (Android TV : ▲ depuis les catégories ou la première rangée) ; sur ordinateur, la recherche dans une catégorie porte sur tout l'écran.

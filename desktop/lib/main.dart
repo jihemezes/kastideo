@@ -33,6 +33,7 @@ import 'l10n.dart';
 import 'core/playback.dart';
 import 'core/phone_media.dart';
 import 'theme.dart';
+import 'ui/tv_search.dart';
 import 'ui/world_view.dart';
 import 'ui/help_dialog.dart';
 import 'ui/home_screen.dart';
@@ -418,6 +419,7 @@ class _RootViewState extends State<RootView> {
     super.initState();
     pendingOpen.addListener(_openPending);
     TvLogShortcut.install(() => context);
+    if (Device.isTv) TvSearchPage.installVoiceKey(() => Navigator.maybeOf(context));
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       await LegalNotice.showIfNeeded(context);

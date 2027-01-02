@@ -108,6 +108,9 @@ class L10n {
   }
 
   static const Map<String, String> _en = {
+    'Recherches récentes': 'Recent searches',
+    'Parlez…': 'Speak…',
+    'Dictée': 'Dictation',
     'Retour aux rangées': 'Back to rows',
     'Film': 'Movie',
     'Série': 'Series',

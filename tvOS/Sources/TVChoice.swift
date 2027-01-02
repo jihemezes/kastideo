@@ -90,6 +90,18 @@ struct TVSearchView: View {
     @State private var sections: [SearchSection] = []
     @State private var expanded: String?
     @State private var searching = false
+    /// Dernières recherches (12 au plus), proposées sous la ligne de saisie. La dictée passe par le micro de la
+    /// télécommande Siri, directement dans le clavier de tvOS.
+    @AppStorage("search.history") private var historyRaw = ""
+
+    private var history: [String] { historyRaw.split(separator: "\n").map(String.init).filter { !$0.isEmpty } }
+
+    private func remember(_ text: String) {
+        let t = text.trimmingCharacters(in: .whitespaces)
+        guard t.count >= 2 else { return }
+        let list = [t] + history.filter { $0.lowercased() != t.lowercased() }
+        historyRaw = list.prefix(12).joined(separator: "\n")
+    }
 
     var body: some View {
         NavigationStack {
@@ -134,6 +146,17 @@ struct TVSearchView: View {
                 }
             }
             .searchable(text: $query, prompt: Text(libraryOnly ? "Mes vidéos" : "Chaînes, films, séries"))
+            .searchSuggestions {
+                if query.isEmpty {
+                    ForEach(history, id: \.self) { text in
+                        Label(text, systemImage: "clock.arrow.circlepath").searchCompletion(text)
+                    }
+                    if !history.isEmpty {
+                        Button(role: .destructive) { historyRaw = "" } label: { Label("Effacer l'historique", systemImage: "trash") }
+                    }
+                }
+            }
+            .onSubmit(of: .search) { remember(query) }
             .task(id: query) { await search() }
         }
     }
@@ -168,6 +191,7 @@ struct TVSearchView: View {
     }
 
     private func open(_ item: MediaItem) {
+        remember(query)
         if item.kind == .live {
             ui.play(item, list: sections.first { $0.id == "live" }?.items ?? [item], playback: playback)
         } else {

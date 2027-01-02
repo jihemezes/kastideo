@@ -237,6 +237,8 @@ Während die Sender, Filme und Serien eines Abos geprüft oder geladen werden (u
 
 **Suchergebnisse**: eine Reihe pro Typ (Filme, Serien, Live, Meine Videos) mit Trefferzahl und **Alle anzeigen**. Unter jedem Titel: Typ, Jahr, Qualität (4K, FHD, HDR…), Sprache (MULTI, VOSTFR, VF…) und Kategorie des Anbieters, um Versionen desselben Films zu unterscheiden; auf dem Fernseher läuft der ganze Titel, wenn die Kachel gewählt ist. Auf dem Fernseher hat jeder Bildschirm Live, Filme, Serien und Meine Videos auch eine Taste **Suchen** (▲ von den Kategorien auf Android TV), die den ganzen Bildschirm durchsucht; am Computer umfasst die Suche in einer Kategorie ebenfalls den ganzen Bildschirm.
 
+**Eingabe und Diktat am Fernseher**: OK auf der Suchzeile öffnet die Bildschirmtastatur der Box. Auf Android-TV-Boxen mit Diktat (NVIDIA Shield, Mi TV Stick, Google TV, Anbieter-Boxen mit Google Assistant…) startet eine **Mikrofon**-Taste rechts neben der Zeile (▶, dann OK) das Diktat; die Such- oder Mikrofontaste der Fernbedienung tut dasselbe, wenn die Box sie Kastideo überlässt (sonst öffnet sie den Assistenten der Box). Ohne Diktat (oft bei Fire TV) ist die Taste ausgeblendet: das Mikrofon der Tastatur der Box funktioniert weiterhin. Auf Apple TV halten Sie in der Tastatur die Mikrofontaste der Siri Remote gedrückt. **Letzte Suchen**: Ihre letzten Suchen erscheinen unter der Suchzeile; OK startet sie erneut, Menü entfernt eine, „Verlauf löschen“ entfernt alle.
+
 <!--mac-->
 ![Der Startbildschirm](img:home)
 

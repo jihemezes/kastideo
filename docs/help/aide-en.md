@@ -237,6 +237,8 @@ While the channels, movies and series of a subscription are being checked or dow
 
 **Search results**: one row per type (Movies, Series, Live, My videos) with the number of results and **See all**. Under each title: type, year, quality (4K, FHD, HDR…), language (MULTI, VOSTFR, VF…) and the provider's category, to tell versions of the same film apart; on TV, the full title scrolls when the tile is selected. On TV, each Live, Movies, Series and My videos screen also has a **Search** button (▲ from the categories on Android TV) that searches the whole screen; on a computer, searching a category also covers the whole screen.
 
+**Typing and dictation on TV**: OK on the search line opens the box's on-screen keyboard. On Android TV boxes with dictation (NVIDIA Shield, Mi TV Stick, Google TV, operator boxes with Google Assistant…), a **microphone** button to the right of the line (▶ then OK) starts dictation; the remote's Search or mic key does the same when the box leaves it to Kastideo (otherwise it opens the box's assistant). Without dictation (often Fire TV), the button is hidden: the mic on the box's keyboard still works. On Apple TV, hold the Siri Remote's mic button in the keyboard. **Recent searches**: your last searches appear under the search line; OK runs one again, Menu removes one, “Clear history” removes them all.
+
 <!--mac-->
 ![The Home screen](img:home)
 

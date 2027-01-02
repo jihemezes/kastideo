@@ -7,6 +7,7 @@ import '../core/models.dart';
 import '../core/paths.dart' show sizeText;
 import '../core/settings.dart' show InterfaceStyle;
 import '../core/volumes.dart';
+import '../core/device.dart';
 import '../l10n.dart';
 import '../theme.dart';
 import '../version.dart';
@@ -513,6 +514,7 @@ class _TvTextPageState extends State<TvTextPage> with TvKeys<TvTextPage> {
         case TvKey.ok:
           if (_index == 0) {
             _field.requestFocus();
+            Device.showKeyboard();
           } else {
             _save();
           }

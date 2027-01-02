@@ -10,6 +10,7 @@ import '../core/world_tv.dart';
 import '../core/help.dart';
 import '../core/models.dart';
 import '../core/text.dart';
+import '../core/device.dart';
 import '../l10n.dart';
 import '../theme.dart';
 import '../version.dart';
@@ -399,6 +400,7 @@ class _TvItemsPageState extends State<TvItemsPage> with TvKeys<TvItemsPage> {
         switch (key) {
           case TvKey.ok:
             _field.requestFocus();
+            Device.showKeyboard();
           case TvKey.down:
             if (items.isNotEmpty) _zone = 1;
           default:
