@@ -313,6 +313,10 @@ void _openStyles(BuildContext context) {
             _choose(c, label, [for (final o in options) (o.name, _styleName(o))], c.settings.interfaceFor(kind).name,
                 (v) => c.settings.setInterface(kind, InterfaceStyle.values.firstWhere((x) => x.name == v)));
           }, detail: _styleName(context.settings.interfaceFor(kind))),
+        TvEntry(tr('Clavier Kastideo'), (c) {
+          _choose(c, tr('Clavier Kastideo'), [('abc', tr('ABC (grille alphabétique)')), ('azerty', 'AZERTY')], c.settings.tvKeyboardLayout,
+              (v) => c.settings.setString('tv.keyboard.layout', v));
+        }, detail: context.settings.tvKeyboardLayout == 'azerty' ? 'AZERTY' : tr('ABC (grille alphabétique)')),
       ],
     ),
   );
@@ -512,7 +516,7 @@ class _TvTextPageState extends State<TvTextPage> with TvKeys<TvTextPage> {
           _index = 1;
         case TvKey.ok:
           if (_index == 0) {
-            tvEditText(_controller, _field, title: widget.title, hint: widget.hint, onDone: (_) {
+            tvEditText(context, _controller, _field, title: widget.title, hint: widget.hint, onDone: (_) {
               if (mounted) setState(() => _index = 1);
             });
           } else {

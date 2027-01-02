@@ -70,10 +70,11 @@ class Device {
 
   /// Saisie de texte dans une fenêtre Android native (le clavier virtuel du boîtier s'y ouvre toujours).
   /// `ok` faux : fenêtre indisponible (ordinateur, erreur) ; sinon `text` est le texte saisi, ou null si annulé.
-  static Future<({bool ok, String? text})> textInput({required String title, String text = '', String hint = '', String okLabel = 'OK', String cancelLabel = 'Annuler'}) async {
+  static Future<({bool ok, String? text})> textInput(
+      {required String title, String text = '', String hint = '', String okLabel = 'OK', String cancelLabel = 'Annuler', String keyboardLabel = ''}) async {
     if (!isAndroid) return (ok: false, text: null);
     try {
-      final value = await _channel.invokeMethod<String>('textInput', {'title': title, 'text': text, 'hint': hint, 'ok': okLabel, 'cancel': cancelLabel});
+      final value = await _channel.invokeMethod<String>('textInput', {'title': title, 'text': text, 'hint': hint, 'ok': okLabel, 'cancel': cancelLabel, 'keyboard': keyboardLabel});
       return (ok: true, text: value);
     } catch (e) {
       debugPrint('Saisie : $e');

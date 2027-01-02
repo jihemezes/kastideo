@@ -1368,4 +1368,11 @@ const Map<String, List<String>> kTranslations = {
   'Parlez…': ['Hable…', 'Sprechen Sie…', 'Parla…', 'Fale…', 'Fale…'],
   'Dictée': ['Dictado', 'Diktat', 'Dettatura', 'Ditado', 'Ditado'],
   'Titre, chaîne, acteur…': ['Título, canal, actor…', 'Titel, Sender, Schauspieler…', 'Titolo, canale, attore…', 'Título, canal, ator…', 'Título, canal, ator…'],
+  'Clavier Kastideo': ['Teclado Kastideo', 'Kastideo-Tastatur', 'Tastiera Kastideo', 'Teclado Kastideo', 'Teclado Kastideo'],
+  'ABC (grille alphabétique)': ['ABC (cuadrícula alfabética)', 'ABC (alphabetisches Raster)', 'ABC (griglia alfabetica)', 'ABC (grade alfabética)', 'ABC (grelha alfabética)'],
+  'Maj': ['Mayús', 'Umschalt', 'Maiusc', 'Shift', 'Shift'],
+  'Espace': ['Espacio', 'Leerzeichen', 'Spazio', 'Espaço', 'Espaço'],
+  'Taper': ['Escribir', 'Tippen', 'Digita', 'Digitar', 'Escrever'],
+  'Effacer une lettre': ['Borrar una letra', 'Buchstaben löschen', 'Cancella una lettera', 'Apagar uma letra', 'Apagar uma letra'],
+  'Fermer le clavier': ['Cerrar el teclado', 'Tastatur schließen', 'Chiudi la tastiera', 'Fechar o teclado', 'Fechar o teclado'],
 };

@@ -398,7 +398,7 @@ class _TvItemsPageState extends State<TvItemsPage> with TvKeys<TvItemsPage> {
       if (_zone == 0) {
         switch (key) {
           case TvKey.ok:
-            tvEditText(_query, _field, title: tr('Rechercher'), onDone: (t) {
+            tvEditText(context, _query, _field, title: tr('Rechercher'), search: true, onChanged: _search, onDone: (t) {
               _search(t);
               Future.delayed(const Duration(milliseconds: 350), () => mounted ? _toGrid() : null);
             });

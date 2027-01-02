@@ -163,6 +163,7 @@ class MainActivity : FlutterActivity() {
                             call.argument<String>("hint") ?: "",
                             call.argument<String>("ok") ?: "OK",
                             call.argument<String>("cancel") ?: "Annuler",
+                            call.argument<String>("keyboard") ?: "",
                             result
                         )
                         "voiceAvailable" -> result.success(voiceAvailable())
@@ -204,7 +205,7 @@ class MainActivity : FlutterActivity() {
 
     /// Saisie de texte dans une fenêtre Android (champ natif) : sur Android TV, c'est le seul moyen sûr d'obtenir le
     /// clavier virtuel du boîtier (Gboard, Leanback, Fire TV…), qui s'ouvre avec le champ. Renvoie le texte, ou null si annulé.
-    private fun textInput(title: String, text: String, hint: String, ok: String, cancel: String, result: MethodChannel.Result) {
+    private fun textInput(title: String, text: String, hint: String, ok: String, cancel: String, keyboard: String, result: MethodChannel.Result) {
         var answered = false
         fun answer(value: String?) {
             if (answered) return
@@ -224,13 +225,15 @@ class MainActivity : FlutterActivity() {
             setPadding(pad, pad / 2, pad, 0)
             addView(edit)
         }
-        val dialog = AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        val builder = AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle(title)
             .setView(box)
             .setPositiveButton(ok) { _, _ -> answer(edit.text.toString()) }
             .setNegativeButton(cancel) { _, _ -> answer(null) }
             .setOnCancelListener { answer(null) }
-            .create()
+        // « Clavier Kastideo » : secours quand le clavier du boîtier ne s'ouvre pas (Kastideo affiche le sien).
+        if (keyboard.isNotEmpty()) builder.setNeutralButton(keyboard) { _, _ -> answer("\u0001kastideo-keyboard\u0001" + edit.text.toString()) }
+        val dialog = builder.create()
         edit.setOnEditorActionListener { _, _, _ ->
             answer(edit.text.toString())
             dialog.dismiss()

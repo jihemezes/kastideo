@@ -144,7 +144,11 @@ class _TvSearchPageState extends State<TvSearchPage> with TvKeys<TvSearchPage> {
       _zone = _Zone.field;
       _fieldCol = 0;
     });
-    tvEditText(_query, _field, title: widget.scope == null ? tr('Rechercher') : '${tr('Rechercher')} · ${widget.scope}',
+    tvEditText(context, _query, _field, search: true, onChanged: (t) {
+      if (!mounted) return;
+      setState(() {});
+      _search(t);
+    }, title: widget.scope == null ? tr('Rechercher') : '${tr('Rechercher')} · ${widget.scope}',
         hint: tr('Titre, chaîne, acteur…'), onDone: (t) {
       if (!mounted) return;
       setState(() {});

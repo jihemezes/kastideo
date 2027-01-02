@@ -14,6 +14,7 @@ import '../core/log.dart';
 import '../core/models.dart';
 import '../core/tv_setup.dart';
 import '../l10n.dart';
+import 'tv_keyboard.dart';
 import '../main.dart' show mediaSync;
 import '../theme.dart';
 import '../core/settings.dart' show InterfaceStyle;
@@ -1620,21 +1621,42 @@ class TvLogShortcut {
   }
 }
 
-/// Saisie de texte à la télécommande. Android TV : fenêtre native du système, où le clavier virtuel s'ouvre toujours
-/// (donner le focus à une ligne de saisie Flutter ne l'ouvre pas sur tous les boîtiers). Ailleurs, ou si la fenêtre
-/// n'est pas disponible : la ligne de saisie prend le focus. [onDone] reçoit le texte validé.
-Future<void> tvEditText(TextEditingController controller, FocusNode focus, {required String title, String hint = '', void Function(String text)? onDone}) async {
+/// Saisie de texte à la télécommande. Android TV : fenêtre native du système, où le clavier du boîtier s'ouvre
+/// normalement ; son bouton « Clavier Kastideo » ouvre le clavier à l'écran de Kastideo (boîtiers dont le clavier ne
+/// s'affiche pas). Ailleurs, ou si la fenêtre n'est pas disponible sur TV : clavier Kastideo. [onChanged] : texte mis à
+/// jour à chaque lettre (recherche pendant la frappe) ; [onDone] : texte validé.
+Future<void> tvEditText(BuildContext context, TextEditingController controller, FocusNode focus,
+    {required String title, String hint = '', bool search = false, ValueChanged<String>? onChanged, void Function(String text)? onDone}) async {
+  void apply(String t) => controller.value = TextEditingValue(text: t, selection: TextSelection.collapsed(offset: t.length));
+  Future<void> kastideo(String start) async {
+    final before = controller.text;
+    final t = await showTvKeyboard(context, title: title, text: start, hint: hint, search: search, onChanged: (v) {
+      apply(v);
+      onChanged?.call(v);
+    });
+    if (t != null) {
+      apply(t);
+      onDone?.call(t);
+    } else if (!search) {
+      apply(before);
+    }
+  }
+
   if (Device.isAndroid) {
-    final r = await Device.textInput(title: title, text: controller.text, hint: hint, okLabel: tr('OK'), cancelLabel: tr('Annuler'));
+    final r = await Device.textInput(title: title, text: controller.text, hint: hint, okLabel: tr('OK'), cancelLabel: tr('Annuler'), keyboardLabel: tr('Clavier Kastideo'));
     if (r.ok) {
       final t = r.text;
-      if (t != null) {
-        controller.value = TextEditingValue(text: t, selection: TextSelection.collapsed(offset: t.length));
+      const mark = '\u0001kastideo-keyboard\u0001';
+      if (t != null && t.startsWith(mark)) {
+        if (context.mounted) await kastideo(t.substring(mark.length));
+      } else if (t != null) {
+        apply(t);
         onDone?.call(t);
       }
       return;
     }
   }
+  if (Device.isTv && context.mounted) return kastideo(controller.text);
   focus.requestFocus();
   Device.showKeyboard();
 }

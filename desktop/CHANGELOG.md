@@ -2,6 +2,10 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.29-desktop29 / android69] - 2027-01-02
+
+- **Clavier Kastideo (TV)** : bouton « Clavier Kastideo » dans la fenêtre de saisie Android pour les boîtiers dont le clavier ne s'affiche pas — clavier à l'écran parcouru aux flèches, majuscules, accents, chiffres et symboles, raccourcis 4K / FHD / HD / HDR / VF / VOSTFR / MULTI / VO dans les recherches, résultats mis à jour à chaque lettre, Menu efface une lettre ; disposition ABC ou AZERTY dans Réglages > Style d'affichage. Partout sur TV : recherches, Films, Séries, réglages (adresses, identifiants, clé TMDB).
+
 ## [1.19.28-desktop28 / android68] - 2027-01-02
 
 - **Android TV** : la saisie (recherche de l'accueil, de Films, Séries, Direct, Mes vidéos et champs des réglages) s'ouvre dans une fenêtre Android native avec le clavier virtuel du boîtier — le clavier ne s'ouvrait toujours pas sur certains boîtiers avec la ligne de saisie de Kastideo.

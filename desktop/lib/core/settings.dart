@@ -140,6 +140,9 @@ class AppSettings extends ChangeNotifier {
   /// Guide TV à l'ouverture : « now » (heure actuelle) ou « last » (heure et catégorie de la dernière visite).
   String get guideStart => _prefs.getString('guide.start') ?? 'now';
 
+  /// Disposition du clavier Kastideo à l'écran (TV) : « abc » (grille alphabétique, la plus rapide aux flèches) ou « azerty ».
+  String get tvKeyboardLayout => _prefs.getString('tv.keyboard.layout') ?? 'abc';
+
   /// Chaînes affichées à l'ouverture du guide : all, favorites ou recents.
   String get guideChannels => _prefs.getString('guide.channels') ?? 'all';
   int? get guideLastStart => _prefs.getInt('guide.last.start');
