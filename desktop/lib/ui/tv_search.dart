@@ -359,6 +359,11 @@ class _TvSearchPageState extends State<TvSearchPage> with TvKeys<TvSearchPage> {
                         Expanded(
                           child: Focus(
                             onKeyEvent: (node, event) {
+                              // OK dans la ligne déjà active : rouvre le clavier s'il a été fermé.
+                              if (event is KeyDownEvent && (event.logicalKey == LogicalKeyboardKey.select || event.logicalKey == LogicalKeyboardKey.gameButtonA)) {
+                                Device.showKeyboard();
+                                return KeyEventResult.handled;
+                              }
                               if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.arrowDown) {
                                 _leaveField();
                                 return KeyEventResult.handled;

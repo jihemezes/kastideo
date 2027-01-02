@@ -30,6 +30,7 @@ class UpdateBanner extends StatelessWidget {
         // Télévision : la mise à jour s'ouvre en page à part (TvUpdatePrompt), pas en bandeau que la télécommande ne peut pas atteindre.
         if (!updates.shouldPropose || watching || Device.isTv) return const SizedBox.shrink();
         final release = updates.latest!;
+        if (Device.isPhone) return _phone(context, updates, release);
         return Container(
           constraints: const BoxConstraints(maxWidth: 440),
           padding: const EdgeInsets.fromLTRB(14, 8, 4, 8),
@@ -63,6 +64,38 @@ class UpdateBanner extends StatelessWidget {
       },
     );
   }
+}
+
+/// Téléphone : fenêtre plus étroite, message sur plusieurs lignes, boutons en dessous (rien ne déborde de l'écran).
+Widget _phone(BuildContext context, UpdateService updates, ReleaseInfo release) {
+  final width = MediaQuery.sizeOf(context).width;
+  return Container(
+    width: (width - 24).clamp(200.0, 360.0),
+    padding: const EdgeInsets.fromLTRB(14, 12, 8, 6),
+    decoration: BoxDecoration(
+      color: KPalette.menuDark,
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: KPalette.accentDark.withValues(alpha: 0.6)),
+      boxShadow: const [BoxShadow(color: Colors.black54, blurRadius: 16)],
+    ),
+    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.system_update_alt_rounded, size: 20, color: KPalette.accentDark)),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('${tr('Kastideo')} ${release.version} ${tr('est disponible')}', style: kTextD(14, weight: FontWeight.w600), softWrap: true),
+            const SizedBox(height: 2),
+            Text('${tr('Version installée')} : $kVersion', style: kTextD(12, color: Colors.white60), softWrap: true),
+          ]),
+        ),
+      ]),
+      Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+        TextButton(onPressed: updates.dismiss, child: Text(tr('Plus tard'), style: kTextD(13, color: Colors.white70))),
+        TextButton(onPressed: () => showUpdateDialog(context), child: Text(tr('Voir'))),
+      ]),
+    ]),
+  );
 }
 
 /// Fenêtre de mise à jour : nouveautés de la version, Installer, Ignorer cette version, Plus tard.

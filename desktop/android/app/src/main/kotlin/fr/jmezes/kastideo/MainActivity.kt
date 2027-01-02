@@ -23,6 +23,8 @@ import android.os.Looper
 import android.provider.Settings
 import android.speech.RecognizerIntent
 import android.view.KeyEvent
+import android.view.View
+import android.view.inputmethod.InputMethodManager
 import androidx.core.app.NotificationCompat
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
@@ -145,6 +147,10 @@ class MainActivity : FlutterActivity() {
                             }
                             result.success(null)
                         }
+                        "showKeyboard" -> {
+                            showKeyboard()
+                            result.success(null)
+                        }
                         "voiceAvailable" -> result.success(voiceAvailable())
                         "dictate" -> dictate(call.argument<String>("language") ?: "", result)
                         "galleryStatus" -> result.success(galleryStatus())
@@ -161,6 +167,25 @@ class MainActivity : FlutterActivity() {
                 }
             }
         acquireMulticast()
+    }
+
+    /// Clavier virtuel forcé : sur Android TV, la télécommande compte comme un clavier physique et Android ignore la
+    /// demande normale de Flutter (le clavier ne s'ouvre jamais sans clavier branché).
+    private fun showKeyboard() {
+        Handler(Looper.getMainLooper()).postDelayed({
+            try {
+                val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                val view: View = currentFocus ?: window.decorView
+                view.requestFocus()
+                @Suppress("DEPRECATION")
+                val shown = imm.showSoftInput(view, InputMethodManager.SHOW_FORCED)
+                if (!shown) {
+                    @Suppress("DEPRECATION")
+                    imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, 0)
+                }
+            } catch (_: Exception) {
+            }
+        }, 180)
     }
 
     // MARK: Dictée vocale (service de reconnaissance du système : Google, opérateur…)

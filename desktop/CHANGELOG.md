@@ -2,6 +2,11 @@
 
 Préversions publiées sur GitHub avec les tags `vX.Y.Z-desktopN` (le numéro X.Y.Z est celui de la version Mac de référence).
 
+## [1.19.27-desktop27 / android67] - 2027-01-02
+
+- **Android TV** : le clavier virtuel s'ouvre maintenant vraiment dans la recherche et les autres champs de saisie (ouverture forcée côté Android : la télécommande était prise pour un clavier physique) ; OK dans la ligne active le rouvre.
+- **Téléphone Android** : bandeau « nouvelle version » plus étroit, message sur plusieurs lignes et boutons Plus tard / Voir en dessous (il débordait de l'écran) ; boutons Favoris, Récents, Guide TV… de l'accueil plus opaques et plus lisibles ; l'appui long sur un film de « Reprendre la lecture » ouvre bien le menu (Retirer, Vider) — l'infobulle captait l'appui long.
+
 ## [1.19.25-desktop26 / android66] - 2027-01-02
 
 - **Android TV** : OK sur la ligne de recherche ouvre enfin le clavier virtuel (aussi dans les autres champs de saisie TV) ; bouton **micro** à droite de la ligne pour la dictée sur les boîtiers qui en ont une (masqué sinon) ; touche Recherche / micro de la télécommande prise en charge quand le boîtier la laisse à l'appli ; **recherches récentes** sous la ligne (OK relance, Menu retire, Effacer l'historique).

@@ -674,9 +674,10 @@ class HomeSmallButton extends StatelessWidget {
         builder: (context, hovering) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: hovering ? 0.2 : 0.11),
+            // Téléphone : fond plus couvrant, lisible au-dessus des affiches de l'arrière-plan.
+            color: Device.isTouch ? KPalette.menuDark.withValues(alpha: hovering ? 0.98 : 0.9) : Colors.white.withValues(alpha: hovering ? 0.2 : 0.11),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white.withValues(alpha: hovering ? 0.4 : 0.12)),
+            border: Border.all(color: Colors.white.withValues(alpha: hovering ? 0.4 : (Device.isTouch ? 0.22 : 0.12))),
           ),
           child: Row(children: [
             SizedBox(width: 26, child: Icon(icon, color: KPalette.orange, size: 22)),

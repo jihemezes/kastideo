@@ -6,6 +6,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../core/device.dart';
 import '../core/epg.dart';
 import '../core/guide.dart';
 import '../core/models.dart';
@@ -490,6 +491,7 @@ class MediaCard extends StatelessWidget {
     return MenuTap(
       onMenu: (d) => _menu(context, d.globalPosition),
       child: Tooltip(
+        triggerMode: Device.isTouch ? TooltipTriggerMode.manual : TooltipTriggerMode.longPress,
         message: item.name,
         waitDuration: const Duration(milliseconds: 900),
         child: Hover(
@@ -628,6 +630,7 @@ class LiveCard extends StatelessWidget {
     return MenuTap(
       onMenu: (d) => g != null ? showGroupMenu(context, g, p, d.globalPosition) : showItemMenu(context, item, d.globalPosition),
       child: Tooltip(
+        triggerMode: Device.isTouch ? TooltipTriggerMode.manual : TooltipTriggerMode.longPress,
         message: p == null ? item.name : '${item.name}\n${p.title} · ${timeRange(p)}',
         waitDuration: const Duration(milliseconds: 900),
         child: Hover(
@@ -670,6 +673,7 @@ class ProgrammeCard extends StatelessWidget {
     return MenuTap(
       onMenu: (d) => showGroupMenu(context, group, p, d.globalPosition),
       child: Tooltip(
+        triggerMode: Device.isTouch ? TooltipTriggerMode.manual : TooltipTriggerMode.longPress,
         message: '${p.title}\n${item.displayName} · ${timeRange(p)}',
         waitDuration: const Duration(milliseconds: 900),
         child: Hover(

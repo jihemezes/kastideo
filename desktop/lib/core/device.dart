@@ -63,6 +63,9 @@ class Device {
   /// (sur téléphone, c'est le toucher qui l'ouvre).
   static void showKeyboard() {
     SystemChannels.textInput.invokeMethod<void>('TextInput.show').catchError((_) {});
+    // Android TV : la télécommande compte comme un clavier physique, Android ignore alors la demande de Flutter ;
+    // on force l'ouverture du clavier côté Android, un instant après que la ligne de saisie a pris le focus.
+    if (isAndroid) _channel.invokeMethod<void>('showKeyboard').catchError((_) {});
   }
 
   /// Dictée vocale disponible (service de reconnaissance de Google, d'un opérateur…). Faux sur ordinateur et sur les

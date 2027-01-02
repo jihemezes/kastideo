@@ -601,7 +601,7 @@ class _RootViewState extends State<RootView> {
               bottom: Device.isPhone ? 96 : 14,
               left: Device.isPhone ? 12 : null,
               right: Device.isPhone ? 12 : 14,
-              child: const Material(type: MaterialType.transparency, child: Align(alignment: Alignment.centerRight, child: UpdateBanner())),
+              child: Material(type: MaterialType.transparency, child: Align(alignment: Device.isPhone ? Alignment.center : Alignment.centerRight, child: UpdateBanner())),
             ),
             const TvUpdatePrompt(),
           ],
