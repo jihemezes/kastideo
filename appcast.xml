@@ -6,6 +6,17 @@
     <description>Mises à jour de Kastideo</description>
     <language>fr</language>
     <item>
+      <title>Kastideo 1.19.26</title>
+      <pubDate>Sat, 02 Jan 2027 07:14:20 GMT</pubDate>
+      <sparkle:version>118</sparkle:version>
+      <sparkle:shortVersionString>1.19.26</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;Correctif de compilation de la 1.19.24 (vignettes de l&amp;#x27;accueil manquantes) : contient la recherche classée par type avec qualité, langue, année et catégorie.&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.19.26/Kastideo-1.19.26.dmg" length="50619583" type="application/octet-stream" sparkle:edSignature="qiVoVVzl9vAtGG5nbfpv+vOBUkkwFD/B2Bw2Ooj2YvtKuEJXh0cK/C2sgEWAIgB0XUYgezXyOLEharu6faujBw==" />
+    </item>
+    <item>
       <title>Kastideo 1.19.23</title>
       <pubDate>Fri, 01 Jan 2027 20:11:37 GMT</pubDate>
       <sparkle:version>116</sparkle:version>
@@ -462,15 +473,6 @@
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description>&lt;p&gt;&lt;b&gt;Page de départ de Direct, Films et Séries.&lt;/b&gt; Réglages &amp;gt; Général &amp;gt; Page de départ : pour chaque section, choisissez ce qui s&amp;#x27;affiche en l&amp;#x27;ouvrant depuis une autre section (et au lancement) : la liste complète, les Favoris, les Récents, la dernière catégorie consultée ou une catégorie précise. Un clic droit sur une catégorie de la barre latérale propose aussi « Définir comme catégorie de départ ». Nouvelle page d&amp;#x27;aide « Page de départ ».&lt;/p&gt;</description>
       <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.8.0/Kastideo-1.8.0.dmg" length="47688165" type="application/octet-stream" sparkle:edSignature="ElKJ5pTB73SK+oqWhzy0VwLAniFxonc/wFienZtwmGzcm3CbUsMHtwjRuGPk2aJ8EWH+GD7kN5958z91V8mHAQ==" />
-    </item>
-    <item>
-      <title>Kastideo 1.7.10</title>
-      <pubDate>Sat, 31 Oct 2026 17:44:47 GMT</pubDate>
-      <sparkle:version>73</sparkle:version>
-      <sparkle:shortVersionString>1.7.10</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>&lt;p&gt;&lt;b&gt;Texte sur la gratuité.&lt;/b&gt; Kastideo est gratuit, mais la promesse qu&amp;#x27;il « le restera » est retirée partout (Réglages &amp;gt; À propos, info-bulle du bouton Ko-fi, aide, README).&lt;/p&gt;</description>
-      <enclosure url="https://github.com/jihemezes/kastideo/releases/download/v1.7.10/Kastideo-1.7.10.dmg" length="47684850" type="application/octet-stream" sparkle:edSignature="sDDDlEyblvu9XC1f/ERdqvxnmldqBvsQTZ3D0uwQh8qPI8H0iUzE/4XIg2jvKhuixDYnUxaOki/SurZpNyOlBg==" />
     </item>
   </channel>
 </rss>
